@@ -1,9 +1,0 @@
-{
-  "variant": "client_structured",
-  "model": "$HOME/rev078-work/rev078-artifact-kit/measurements/pl1-variants/client_structured.spthy",
-  "execution_status": "completed",
-  "exit_code": 0,
-  "wall_clock_s": 184.794276971,
-  "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day45-derivcheck/derivcheck-client_structured.stdout",
-  "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day45-derivcheck/derivcheck-client_structured.stderr"
-}

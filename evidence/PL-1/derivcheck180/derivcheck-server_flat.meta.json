@@ -1,9 +1,0 @@
-{
-  "variant": "server_flat",
-  "model": "$HOME/rev078-work/rev078-artifact-kit/measurements/pl1-variants/server_flat.spthy",
-  "execution_status": "completed",
-  "exit_code": 0,
-  "wall_clock_s": 183.829779712,
-  "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day45-derivcheck/derivcheck-server_flat.stdout",
-  "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day45-derivcheck/derivcheck-server_flat.stderr"
-}

@@ -1,9 +1,0 @@
-cell	variant	lemma	rep	outcome	rc	wall_s	rss_peak_gib
-B1v8_baseline_mutual_entity_authentication_rep2	baseline	mutual_entity_authentication	2	VERIFIED	0	3000.51	49.4427
-B1v8_baseline_mutual_entity_authentication_rep3	baseline	mutual_entity_authentication	3	VERIFIED	0	3005.1	49.4893
-B1v8_baseline_secret_session_keys_rep2	baseline	secret_session_keys	2	VERIFIED	0	213.75	10.5891
-B1v8_baseline_secret_session_keys_rep3	baseline	secret_session_keys	3	VERIFIED	0	199.16	10.2553
-B1v8_state_carrier_mutual_entity_authentication_rep2	state_carrier	mutual_entity_authentication	2	VERIFIED	0	3134.57	49.5174
-B1v8_state_carrier_mutual_entity_authentication_rep3	state_carrier	mutual_entity_authentication	3	VERIFIED	0	3110.34	49.5659
-B1v8_state_carrier_secret_session_keys_rep2	state_carrier	secret_session_keys	2	VERIFIED	0	196.23	10.4028
-B1v8_state_carrier_secret_session_keys_rep3	state_carrier	secret_session_keys	3	VERIFIED	0	192.56	10.1664

@@ -1,7 +1,0 @@
-variant=baseline
-source_root=$HOME/rev092-work/B1_KEMTLS/repos/baseline/src/kemtls
-repository_root=$HOME/rev092-work/B1_KEMTLS/repos/baseline
-commit=627744491482c497f853f69681dc67135ffa5e30
-remote=https://github.com/kemtls/KEMTLS-TLS13Tamarin.git
-status_begin
-status_end

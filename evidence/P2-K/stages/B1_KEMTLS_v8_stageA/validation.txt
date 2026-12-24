@@ -1,9 +1,0 @@
-VALIDATION: PASS
-rows=8/8
-missing=0
-extra=0
-uncontrolled_technical_failures=0
-verified=6
-falsified=0
-timeout_like=0
-heap_limit=2

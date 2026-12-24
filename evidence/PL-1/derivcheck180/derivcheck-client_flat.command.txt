@@ -1,1 +1,0 @@
-timeout --foreground 300s tamarin-prover +RTS -N4 -RTS --derivcheck-timeout=180 $HOME/rev078-work/rev078-artifact-kit/measurements/pl1-variants/client_flat.spthy 

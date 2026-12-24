@@ -1,6 +1,0 @@
-variant,execution_status,exit_code,wall_clock_s,validation,same_warning_signature_as_baseline,same_pattern_counts_as_baseline,wellformedness_failed,derivation_timeout,message_derivation_failure,fact_arity_issue,subterm_convergence_issue,generic_error
-baseline,completed,0,185.673317,warning_persisted,True,True,1,1,0,0,0,0
-client_flat,completed,0,186.298697,warning_persisted,True,True,1,1,0,0,0,0
-client_structured,completed,0,184.794277,warning_persisted,True,True,1,1,0,0,0,0
-server_flat,completed,0,183.829780,warning_persisted,True,True,1,1,0,0,0,0
-server_structured,completed,0,184.423085,warning_persisted,True,True,1,1,0,0,0,0

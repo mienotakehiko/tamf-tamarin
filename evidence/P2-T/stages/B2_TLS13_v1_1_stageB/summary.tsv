@@ -1,5 +1,0 @@
-cell	variant	lemma	rep	outcome	rc	wall_s	rss_peak_gib
-B2v1_1_baseline_secret_session_keys_rep2	baseline	secret_session_keys	2	VERIFIED	0	552.36	29.9277
-B2v1_1_baseline_secret_session_keys_rep3	baseline	secret_session_keys	3	VERIFIED	0	540.26	29.5922
-B2v1_1_state_carrier_secret_session_keys_rep2	state_carrier	secret_session_keys	2	VERIFIED	0	544.41	29.2289
-B2v1_1_state_carrier_secret_session_keys_rep3	state_carrier	secret_session_keys	3	VERIFIED	0	536.02	29.8318
