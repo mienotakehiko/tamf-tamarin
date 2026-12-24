@@ -1,105 +1,174 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """
-Rule-by-rule correspondence check between the raw two-encoding variants
-(A_raw, B_raw_priority) and the state-carrier variants (C_state_carrier,
-D_state_priority).
+Rule by rule correspondence check between a raw model and a carrier model.
 
-The manuscript reports (Section "Overall Outcomes") an offline check that
-the eleven rule pairs across representations are semantically equivalent
-up to multiset packaging (differences = 0).  This script re-computes that
-check by:
+The raw models (A_raw, B_raw_priority) keep the challenger state in eight
+linear facts. The carrier models (C_state_carrier, D_state_priority) keep the
+same state in one State_Progress fact. This script checks, without Tamarin,
+that the two encodings differ only in that packaging.
 
-  1. Parsing each ``.spthy`` file into a list of (rule_name, LHS_facts,
-     RHS_facts, action_facts) tuples using the same regex conventions as
-     ``audit_tool.py``.
-  2. Canonicalising each fact set by (a) stripping the state-carrier
-     packaging (``State_...`` on the carrier side is unfolded into the
-     tuple of components stored inside it), and (b) sorting the resulting
-     multiset lexicographically.
-  3. Diffing the canonicalised action-fact multisets pairwise.
+For every rule the script
 
-The output is a JSON document::
+  1. parses the let block, the premises, the action facts and the conclusions,
+  2. removes the priority annotations [+] and [-],
+  3. applies the projection alpha to the raw rule. Alpha replaces the eight
+     facts RawPhase, RawHistA, RawHistB, RawEpochA, RawEpochB, RawMarkA,
+     RawMarkB and RawBudget by one fact
+         State_Progress(kid, phase, histA, histB, epochA, epochB,
+                        markA, markB, budget),
+  4. compares premises, actions and conclusions of the projected raw rule
+     with the carrier rule as multisets, and compares the let blocks.
 
-    {"variant_pair": ["A_raw", "C_state_carrier"],
-     "n_rules_compared": 11,
-     "differences": 0,
-     "per_rule": [{"name": "IssueChallenge", "diff": 0}, ...]}
+The script also checks the invariant that makes alpha well defined: every
+side of a rule holds either all eight raw facts with the same first argument
+or none of them.
 
-Exit code 0 iff differences == 0 for every pair provided.
+The check is syntactic. It does not model the effect of the priority
+annotations and it is not a mechanized bisimulation proof.
+
+Usage:
+    python3 scripts/verify_correspondence.py --raw models/A_raw.spthy \
+        --carrier models/C_state_carrier.spthy [--output report.json]
+
+Exit status 0 means that every rule corresponds. Status 1 means a difference.
 """
-
 from __future__ import annotations
 
 import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
-RE_RULE = re.compile(
-    r"^\s*rule\s+([A-Za-z0-9_]+)\s*:?\s*(?:\[[^\]]*\])?\s*\n"
-    r"(?:let(.*?)in\s*)?"
-    r"\[(.*?)\]\s*--\[(.*?)\]->\s*\[(.*?)\]",
-    re.DOTALL | re.MULTILINE,
-)
-RE_STATE_CARRIER_UNFOLD = re.compile(r"State_[A-Za-z0-9_]*\s*\(([^)]*)\)")
+RAW_FACTS = ["RawPhase", "RawHistA", "RawHistB", "RawEpochA", "RawEpochB",
+             "RawMarkA", "RawMarkB", "RawBudget"]
+CARRIER_FACT = "State_Progress"
 
-
-def _canon_facts(text: str) -> List[str]:
-    text = RE_STATE_CARRIER_UNFOLD.sub(lambda m: m.group(1), text)
-    parts = [p.strip() for p in text.split(",") if p.strip()]
-    return sorted(parts)
+RE_RULE_HEAD = re.compile(r'^\s*rule\s+(\w+)\s*:', re.MULTILINE)
+RE_COMMENT = re.compile(r'//[^\n]*|/\*.*?\*/', re.DOTALL)
+RE_ANNOTATION = re.compile(r'\)\s*\[\s*[+-]\s*\]')
 
 
-def parse_rules(path: Path) -> Dict[str, Tuple[List[str], List[str], List[str]]]:
-    text = path.read_text()
-    rules = {}
-    for m in RE_RULE.finditer(text):
-        name = m.group(1)
-        lhs = _canon_facts(m.group(3))
-        act = _canon_facts(m.group(4))
-        rhs = _canon_facts(m.group(5))
-        rules[name] = (lhs, act, rhs)
+def split_top_level(text: str) -> List[str]:
+    """Split at commas that are outside parentheses and angle brackets."""
+    parts, depth, current = [], 0, []
+    for char in text:
+        if char in "(<":
+            depth += 1
+        elif char in ")>":
+            depth -= 1
+        if char == "," and depth == 0:
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(char)
+    parts.append("".join(current))
+    return [re.sub(r"\s+", "", part) for part in parts if part.strip()]
+
+
+def fact_name(fact: str) -> str:
+    return fact.split("(", 1)[0]
+
+
+def fact_args(fact: str) -> List[str]:
+    inner = fact[fact.index("(") + 1: fact.rindex(")")]
+    return split_top_level(inner)
+
+
+def parse_rules(path: Path) -> Dict[str, Dict[str, object]]:
+    text = RE_COMMENT.sub("", path.read_text(encoding="utf-8"))
+    text = RE_ANNOTATION.sub(")", text)
+    heads = list(RE_RULE_HEAD.finditer(text))
+    rules: Dict[str, Dict[str, object]] = {}
+    for index, head in enumerate(heads):
+        end = heads[index + 1].start() if index + 1 < len(heads) else len(text)
+        body = text[head.end():end]
+        let_block = ""
+        match_let = re.search(r'\blet\b(.*?)\bin\b', body, re.DOTALL)
+        if match_let:
+            let_block = re.sub(r"\s+", "", match_let.group(1))
+            body = body[match_let.end():]
+        match_rule = re.search(r'\[(.*?)\]\s*--\[(.*?)\]->\s*\[(.*?)\]', body, re.DOTALL)
+        if not match_rule:
+            raise ValueError(f"{path.name}: cannot parse rule {head.group(1)}")
+        rules[head.group(1)] = {
+            "let": let_block,
+            "premises": split_top_level(match_rule.group(1)),
+            "actions": split_top_level(match_rule.group(2)),
+            "conclusions": split_top_level(match_rule.group(3)),
+        }
     return rules
 
 
-def compare(raw: Path, carrier: Path) -> Dict:
-    a = parse_rules(raw)
-    c = parse_rules(carrier)
-    shared = sorted(set(a) & set(c))
+def project(facts: List[str]) -> Tuple[List[str], Optional[str]]:
+    """Apply alpha to one side of a raw rule. Return the facts and an error."""
+    raw = {fact_name(f): fact_args(f) for f in facts if fact_name(f) in RAW_FACTS}
+    others = [f for f in facts if fact_name(f) not in RAW_FACTS]
+    if not raw:
+        return others, None
+    missing = [name for name in RAW_FACTS if name not in raw]
+    if missing:
+        return others, "missing raw facts: " + " ".join(missing)
+    if any(len(args) != 2 for args in raw.values()):
+        return others, "a raw fact does not have two arguments"
+    keys = {args[0] for args in raw.values()}
+    if len(keys) != 1:
+        return others, "raw facts do not share the first argument"
+    packed = [keys.pop()] + [raw[name][1] for name in RAW_FACTS]
+    return others + [CARRIER_FACT + "(" + ",".join(packed) + ")"], None
+
+
+def compare(raw_path: Path, carrier_path: Path) -> Dict[str, object]:
+    raw_rules = parse_rules(raw_path)
+    carrier_rules = parse_rules(carrier_path)
     per_rule = []
-    diffs = 0
-    for name in shared:
-        # Compare action multisets only; LHS/RHS differ by construction.
-        diff = int(a[name][1] != c[name][1])
-        per_rule.append({"name": name, "diff": diff})
-        diffs += diff
+    only_raw = sorted(set(raw_rules) - set(carrier_rules))
+    only_carrier = sorted(set(carrier_rules) - set(raw_rules))
+    for name in sorted(set(raw_rules) & set(carrier_rules)):
+        raw_rule, carrier_rule = raw_rules[name], carrier_rules[name]
+        row = {"rule": name, "differences": []}
+        if raw_rule["let"] != carrier_rule["let"]:
+            row["differences"].append("let block")
+        for side in ("premises", "actions", "conclusions"):
+            projected, error = project(raw_rule[side])
+            if error:
+                row["differences"].append(f"{side}: {error}")
+            if Counter(projected) != Counter(carrier_rule[side]):
+                row["differences"].append(side)
+        row["status"] = "PASS" if not row["differences"] else "FAIL"
+        per_rule.append(row)
+    ok = not only_raw and not only_carrier and all(r["status"] == "PASS" for r in per_rule)
     return {
-        "variant_pair": [raw.stem, carrier.stem],
-        "n_rules_compared": len(shared),
-        "differences": diffs,
+        "raw": raw_path.name,
+        "carrier": carrier_path.name,
+        "rules_compared": len(per_rule),
+        "rules_only_in_raw": only_raw,
+        "rules_only_in_carrier": only_carrier,
+        "overall": "PASS" if ok else "FAIL",
         "per_rule": per_rule,
     }
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser()
-    p.add_argument("--raw", type=Path, required=True)
-    p.add_argument("--carrier", type=Path, required=True)
-    p.add_argument("--output", type=Path, default=None)
-    args = p.parse_args(argv)
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--raw", type=Path, required=True)
+    parser.add_argument("--carrier", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=None)
+    args = parser.parse_args(argv)
 
     report = compare(args.raw, args.carrier)
-    out = json.dumps(report, indent=2)
+    text = json.dumps(report, indent=2) + "\n"
     if args.output is None:
-        print(out)
+        sys.stdout.write(text)
     else:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(out)
-
-    return 0 if report["differences"] == 0 else 1
+        args.output.write_text(text, encoding="utf-8")
+        print(f"{report['raw']} vs {report['carrier']}: {report['overall']} "
+              f"({report['rules_compared']} rules)")
+    return 0 if report["overall"] == "PASS" else 1
 
 
 if __name__ == "__main__":

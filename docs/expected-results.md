@@ -1,128 +1,93 @@
 # Expected results
 
-The tables below reproduce the headline numbers reported in the
-manuscript.  If your local run deviates materially from these values,
-please compare your environment against `docs/artifact-metadata.md` and
-`external/frozen-commits.txt` before filing a reproduction issue.
+The tables repeat the numbers of the manuscript. `tests/test_tools.py`
+compares every static number below with the files of `measurements/`.
 
-## 1. Robustness battery (state-representation ablation, heuristic-scoped)
+## Static numbers (no Tamarin)
 
-Pre-registered budget = **300 s**, three counterbalanced repetitions per
-cell.  Supported heuristics are `{s, S, c, C}`; `p` is recorded as an
-invalid experimental factor (`Unknown proof method ranking 'p'`).
+### Audit marks
 
-| Variant / heuristic | verified | timeout | median wall-clock (s) | peak RSS |
-|---------------------|:--------:|:-------:|-----------------------:|---------:|
-| A_raw   `-s`        |  0/3     |  3/3    |  297.81                | ~4.89 GiB |
-| A_raw   `-S`        |  0/3     |  3/3    |  298.07                | ~5.14 GiB |
-| A_raw   `-c`        |  0/3     |  3/3    |  296.43                | ~4.87 GiB |
-| A_raw   `-C`        |  0/3     |  3/3    |  295.39                | ~5.09 GiB |
-| C_state_carrier `-s`|  3/3     |  0/3    |  **58.40**             | **~1.02 GiB** |
-| C_state_carrier `-S`|  0/3     |  3/3    |  297.22                | ~21.22 GiB |
-| C_state_carrier `-c`|  0/3     |  3/3    |  295.63                | ~22.08 GiB |
-| C_state_carrier `-C`|  0/3     |  3/3    |  294.96                | ~8.07 GiB  |
+| Population | Files | R1 | R2 | R3 | R4 | Any rule |
+|---|---:|---:|---:|---:|---:|---:|
+| KEMTLS, `src/kemtls` at 62774449 | 48 | 4 | 4 | 3 | 11 | 16 |
+| TLS13Tamarin, `src` at 67262370 | 101 | 3 | 38 | 14 | 13 | 58 |
+| TLS13Tamarin without the directories `proofs` | 81 | 3 | 18 | 8 | 13 | 38 |
+| 5G-AKA, `examples/ccs18-5G` of Tamarin 1.12.0 without `proofs` | 7 | 0 | 1 | 7 | 7 | 7 |
 
-Pre-registered verdict: **SECONDARY** (24 valid runs; C_timeout = 9,
-threshold = 8; A_verified = 0).  Deviation notice for the invalid `p`
-factor: [`measurements/robustness-battery/runs/deviation_notice_v3.md`](../measurements/robustness-battery/runs/deviation_notice_v3.md).
+KEMTLS by subsystem (files, R1, R2, R3, R4, any rule): `model` 18, 2, 0, 0, 9,
+9. `lemmas` 9, 0, 1, 0, 0, 1. `lemmas/includes` 12 and no mark. `attack` 5, 2,
+3, 2, 2, 5. `tests` 2, 0, 0, 1, 0, 1. Other 2 and no mark.
 
-Machine-readable evidence:
+### Rule name detector R1_v2
 
-- `measurements/robustness-battery/runs/summary.tsv`
-- `measurements/robustness-battery/runs/phase_evidence_v3.tsv`
-- `measurements/robustness-battery/runs/battery_report_v3.md`
-- `measurements/robustness-battery/runs/battery_validation_v3.txt`
-- `measurements/robustness-battery/runs/table_R1_v3.tex`
-- `measurements/robustness-battery/runs/table_R2_v3.tex`
+| Population | Files | R1 | R1_v2, both registries |
+|---|---:|---:|---:|
+| KEMTLS | 48 | 4 | 4 |
+| TLS13Tamarin | 101 | 3 | 4 |
+| 5G-AKA | 7 | 0 | 5 |
 
-## 2. KEMTLS engineering case (descendant scope)
+On 5G-AKA the detector marks 0 files with the registry of the TLS family
+alone and 4 files with comments removed.
 
-| Hotspot                        | flat lines | flat hunks (U0) | structured lines | structured hunks (U0) |
-|--------------------------------|-----------:|----------------:|-----------------:|----------------------:|
-| `model/client_basic.m4i`       |     57     |       21        |         **5**    |          **5**        |
-| `model/server_basic.m4i`       |     65     |       21        |         **5**    |          **5**        |
+### Lemma inventory
 
-Designated `[sources]`-tagged lemma subset (PL-1 preservation):
-**90/90** proof runs verified across variants on Tamarin 1.10.0 and 1.12.0.
+| Theory | m4 flags | Rules | Lemmas | `reuse` | `sources` |
+|---|---|---:|---:|---:|---:|
+| KEMTLS `lemmas/all.m4` | `-DPDK -DBASIC` | 52 | 145 | 112 | 18 |
+| Draft 21 `lemmas/lemma.m4` | `-DCOMPACT_LABELS` | 54 | 63 | 57 | 0 |
 
-Static patch-fidelity check (`scripts/verify_patch_fidelity.py`):
-- adversary interface: unchanged
-- `[sources]` lemma statements: unchanged
-- scope-locality: all diff hunks confined to
-  `client_basic.m4i`, `server_basic.m4i`, `state.m4i`.
+`reuse` lemmas in effect: KEMTLS `secret_session_keys` 108,
+`mutual_entity_authentication` 103, `injective_mutual_entity_authentication`
+110, `session_key_agreement` 97. Draft 21 `secret_session_keys` 44,
+`mutual_entity_authentication` 51.
 
-## 3. Cross-repository static audit (tool-reuse scope)
+### Distance between the draft 21 model and the KEMTLS model
 
-| Scope         | files | R1  | R2  | R3  | R4  | any-violation |
-|---------------|:-----:|:---:|:---:|:---:|:---:|:-------------:|
-| KEMTLS        |  48   |  4  |  4  |  3  | 11  | 16 (33.3%)    |
-| TLS13Tamarin  | 149   |  7  | 42  | 17  | 24  | 74 (49.7%)    |
-| 5G-AKA        |   7   |  0  |  1  |  7  |  7  | 7 (100%)      |
+| Layer | Files in draft 21 | Files in KEMTLS | Shared files that differ | New files | Changed lines |
+|---|---:|---:|---|---:|---:|
+| Model | 15 | 18 | 13 of 15 | 3 | 1036 |
+| Lemmas | 10 | 32 | 7 of 7 | 25 | 837 |
+| Tests | 3 | 4 | 3 of 3 | 1 | 216 |
+| Attack | 4 | 6 | 1 of 4 | 2 | 4 |
 
-On 5G-AKA the R1 pattern matches zero files because the models follow a
-different attacker-rule naming convention; the manuscript documents this as a
-disclosed R1 caveat, addressed by the R1_v2 detector in Phase-2 P2-A (see §4).
-R2 fires on one file (`5G_AKA.spthy`), while R3 and R4 fire on all seven, so
-every file raises at least one rule.
+The script counts every text file of a layer and ignores white space.
 
-## 4. Phase-2 resource-bounded triage layer
+### Correspondence of the benchmark variants
 
-All Phase-2 runs use Tamarin 1.12.0, heuristic `s`, GHC RTS `-N1 -M40G -c20`,
-and a common `sg <-> ClientSgState(sg)` normalisation where applicable.
-`HEAP_LIMIT` is an envelope-boundary outcome: neither falsification nor
-preservation. Per-cell archives with SHA-256 digests are indexed in
-[`evidence/EVIDENCE_MANIFEST.md`](../evidence/EVIDENCE_MANIFEST.md).
+A with C: 11 rules, no difference. B with D: 11 rules, no difference.
 
-### P2-K — KEMTLS-TLS13Tamarin security lemmas (4 h budget)
+## Dynamic numbers (Tamarin 1.12.0)
 
-16 cells (Stage-A 8, Stage-B-core 8): **14 VERIFIED, 2 HEAP_LIMIT**, 0
-falsified, 0 uncontrolled failures.
+### State ablation, ranking `s`, verified runs of 3
 
-| Lemma                                    | baseline | state-carrier |
-|------------------------------------------|:--------:|:-------------:|
-| `secret_session_keys`                    | VERIFIED (×3) | VERIFIED (×3) |
-| `mutual_entity_authentication`           | VERIFIED (×3) | VERIFIED (×3) |
-| `injective_mutual_entity_authentication` | VERIFIED (n=1) | VERIFIED (n=1) |
-| `session_key_agreement`                  | HEAP_LIMIT | HEAP_LIMIT |
+| Variant | 60 s | 120 s | 300 s | 600 s | Median time when verified (s) |
+|---|---|---|---|---|---|
+| A | 0 | 0 | 0 | 0 | none |
+| B | 0 | 0 | 0 | 0 | none |
+| C | 0 | 3 | 3 | 3 | 70.71, 71.68, 72.26 |
+| D | 0 | 3 | 3 | 3 | 75.35, 75.61, 77.07 |
 
-`session_key_agreement` reaches the 40 GiB bound in both variants at an
-identical 46.79 GiB peak RSS (a bit-identical cap-approach signature).
+### Heuristic experiment, time limit 300 s
 
-### P2-T — TLS13Tamarin `rev21` security lemmas (6 h budget)
+See `measurements/robustness-battery/README.md`.
 
-| Lemma                          | outcome |
-|--------------------------------|---------|
-| `secret_session_keys`          | preserved, 6/6 runs (3 per variant) |
-| `mutual_entity_authentication` | resource-bounded inconclusive (HEAP_LIMIT) |
+### Helper lemmas (PL-1)
 
-`mutual_entity_authentication` shows an asymmetric cap-approach: peak RSS
-42.49 GiB (baseline) vs 48.64 GiB (state-carrier). Static preflight over the
-three changed source files: rules 54/54, lemmas 63/63, wrappers 26/26, zero
-mismatches.
+90 of 90 runs verify: four lemmas on five model variants with three
+repetitions on Tamarin 1.12.0, and two lemmas on Tamarin 1.10.0.
 
-### P2-A — R1_v2 name-based detector
+### Bounded runs, heap limit 40 GiB
 
-The v2 audit tool adds one name-based detector for reveal-style vocabularies
-outside the TLS family. On 5G-AKA the R1_v2 flag rate is **5/7 = 71.4 %**,
-addressing the disclosed R1 zero-rate caveat of §3; the v1 rates are preserved
-historically.
+| Experiment | Model | Lemma | Time limit | Runs per variant | Baseline | Structured |
+|---|---|---|---|---:|---|---|
+| P2-K | KEMTLS | `secret_session_keys` | 4 h | 3 | VERIFIED | VERIFIED |
+| P2-K | KEMTLS | `mutual_entity_authentication` | 4 h | 3 | VERIFIED | VERIFIED |
+| P2-K | KEMTLS | `injective_mutual_entity_authentication` | 4 h | 1 | VERIFIED | VERIFIED |
+| P2-K | KEMTLS | `session_key_agreement` | 4 h | 1 | HEAP_LIMIT | HEAP_LIMIT |
+| P2-T | Draft 21 | `secret_session_keys` | 6 h | 3 | VERIFIED | VERIFIED |
+| P2-T | Draft 21 | `mutual_entity_authentication` | 6 h | 1 | HEAP_LIMIT | HEAP_LIMIT |
+| M-A1 | KEMTLS | `mutual_entity_authentication` | 6 h | 1 | VERIFIED | VERIFIED |
+| M-A2 | Draft 21 | `secret_session_keys` | 4 h | 3 | VERIFIED | VERIFIED |
 
-### P2-G — per-GC follow-up
-
-A per-GC trace on the B3 configuration shows peak RSS exceeding
-`max_observed_live` on **all 9 measured cells**, superseding the earlier
-"live-heap plus GC-watermark" upper-bound reading of the robustness battery.
-
-### Matched-configuration cross-check (M-A1 + M-A2)
-
-The two positive outcomes are budget-independent: the descendant
-`mutual_entity_authentication` verifies at both 4 h and 6 h, and the ancestor
-`secret_session_keys` verifies at both 6 h and 4 h. The two open cells remain
-`INCONCLUSIVE_RESOURCE_BOUND` at the 40 GiB cap under both budgets.
-
-## 5. Audit-tool validation
-
-KEMTLS audit-tool validation against an independent source-assisted
-classifier: **191/192** rule-level agreements (per-rule Cohen's κ = 1.00 for
-R1/R2/R4 and 0.846 for R3), macro-averaged κ = **0.962** — "almost perfect"
-agreement under the Landis--Koch scale.
+Every verified outcome holds relative to the earlier `reuse` lemmas of the
+theory. A lemma with the outcome `HEAP_LIMIT` is open.

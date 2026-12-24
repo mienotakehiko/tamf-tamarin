@@ -1,33 +1,35 @@
-# Models used by the state-representation ablation
+# Benchmark models
 
-The four `.spthy` files here are the primary benchmark of the manuscript
-(Section "Overall Outcomes").  They encode the same four-query
-observational-equivalence problem in four different ways so that a
-2 × 2 factor design can be run over them:
+The four files are the variants of the bounded benchmark of the manuscript.
+All four model the same game: a challenger with one key pair, a decryption
+oracle, four rounds and one challenge. Tamarin proves the observational
+equivalence of the two systems with the option `--diff`.
 
-| File                     | representation | rule priority |
-|--------------------------|:--------------:|:-------------:|
-| `A_raw.spthy`            |  raw (8 premises)          | default   |
-| `B_raw_priority.spthy`   |  raw (8 premises)          | prioritised |
-| `C_state_carrier.spthy`  |  one-carrier `State_Progress` | default   |
-| `D_state_priority.spthy` |  one-carrier `State_Progress` | prioritised |
+| File | State | Priority annotation |
+|---|---|---|
+| `A_raw.spthy` | eight state facts | none |
+| `B_raw_priority.spthy` | eight state facts | `[+]` on `RawPhase` |
+| `C_state_carrier.spthy` | one fact `State_Progress` | none |
+| `D_state_priority.spthy` | one fact `State_Progress` | `[+]` on the carrier |
 
-Each theory declares the same public key, adversary, and challenge
-oracle; the only differences are (a) whether the challenger-side state
-is exposed as eight separate premise facts or as a single
-`State_Progress` carrier fact, and (b) whether the modeller has manually
-annotated rule priorities.  The offline rule-by-rule correspondence
-check (`scripts/verify_correspondence.py`) shows that A and C (and B
-and D) are semantically equivalent up to multiset packaging.
+`scripts/verify_correspondence.py` compares A with C and B with D rule by
+rule. It applies the projection that maps the eight raw facts to the carrier
+fact and finds no difference in all 11 rules.
 
-## Reproduced results
+The benchmark is bounded. Its schedule admits four decryption queries, and
+the oracle answers only for a ciphertext of the same round. A proof of the
+benchmark is no proof of indistinguishability under adaptive chosen
+ciphertext attack.
 
-Under `--heuristic=s` and a 300-s outer budget, the manuscript reports:
+## Reported outcomes under the ranking `s`
 
-- A_raw:            0/3 verified, 3/3 timeout, ~5 GiB peak RSS
-- B_raw_priority:   0/3 verified, 3/3 timeout, ~5 GiB peak RSS
-- C_state_carrier:  3/3 verified, median 58.4 s, ~1 GiB peak RSS
-- D_state_priority: 3/3 verified, median 75.6 s, ~1 GiB peak RSS
+| Variant | 60 s | 120 s | 300 s | 600 s |
+|---|---|---|---|---|
+| A | 0 of 3 | 0 of 3 | 0 of 3 | 0 of 3 |
+| B | 0 of 3 | 0 of 3 | 0 of 3 | 0 of 3 |
+| C | 0 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
+| D | 0 of 3 | 3 of 3 | 3 of 3 | 3 of 3 |
 
-See [`../measurements/robustness-battery/runs/battery_report_v3.md`](../measurements/robustness-battery/runs/battery_report_v3.md)
-for the full 24-run supported-heuristic table.
+The cells give the verified runs. C needs about 71 s and D about 76 s.
+Under the rankings `S`, `c` and `C` variant C does not finish within 300 s,
+see `measurements/robustness-battery/`.

@@ -1,28 +1,25 @@
-name: tamf-artefact-ci
+name: static-checks
 on: [push, pull_request]
 jobs:
-  static-reproducibility:
+  static:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Audit-tool self-tests
-        run: python3 tests/test_audit_tool.py
-      - name: Audit tool on hotspot fixtures
+      - name: Self tests of the static tools
+        run: python3 tests/test_tools.py
+      - name: Digests
+        run: sha256sum --quiet -c SHA256SUMS
+      - name: Fetch the public sources at the pinned commits
+        run: bash scripts/fetch_external.sh
+      - name: Regenerate the static numbers and compare
         run: |
-          python3 scripts/audit_tool.py theories/kemtls_hotspots/flat       --registry registry/tls_family.json
-          python3 scripts/audit_tool.py theories/kemtls_hotspots/structured --registry registry/tls_family.json
-      - name: Diff-surface metric
-        run: python3 scripts/diff_surface.py theories/kemtls_hotspots/flat/client_basic.m4i theories/kemtls_hotspots/structured/client_basic.m4i
-      - name: Driver dry-runs (no Tamarin on CI)
+          sudo apt-get install -y --no-install-recommends m4
+          cp -r measurements /tmp/measurements-before
+          bash scripts/reproduce_static.sh
+          diff -r /tmp/measurements-before measurements
+      - name: Commands of the dynamic runs
         run: |
-          python3 scripts/run_ablation.py --dry-run
-          python3 scripts/run_robustness_battery.py --dry-run
-          python3 scripts/run_phase2.py --experiment P2-K --dry-run
-      - name: Pin + verify digests
-        run: |
-          bash scripts/pin_digests.sh
-          bash scripts/verify_all_evidence.sh
+          python3 scripts/run_ablation.py --dry-run | head -4
+          python3 scripts/run_bounded.py --label P2-K --variant baseline --theory all.spthy --lemma secret_session_keys --time-limit-h 4 --out-dir /tmp/p2k --dry-run

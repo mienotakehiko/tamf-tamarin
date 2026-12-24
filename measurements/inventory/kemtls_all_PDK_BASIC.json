@@ -1,0 +1,112 @@
+{
+  "annotation_counts": {
+    "reuse": 112,
+    "sources": 18,
+    "use_induction": 8
+  },
+  "input": {
+    "m4_flags": [
+      "-DPDK",
+      "-DBASIC"
+    ],
+    "m4_source": "all.m4"
+  },
+  "lemmas": 145,
+  "rules": 52,
+  "selected": {
+    "cert_req_origin": {
+      "hidden_by_hide_lemma": 0,
+      "own_annotations": [
+        "sources"
+      ],
+      "own_heuristic": "c",
+      "position": 1,
+      "present": true,
+      "reuse_lemmas_before": 0,
+      "reuse_lemmas_in_effect": 0,
+      "sources_lemmas_before": 0
+    },
+    "client_finished_running": {
+      "hidden_by_hide_lemma": 0,
+      "own_annotations": [
+        "sources"
+      ],
+      "own_heuristic": "s",
+      "position": 10,
+      "present": true,
+      "reuse_lemmas_before": 0,
+      "reuse_lemmas_in_effect": 0,
+      "sources_lemmas_before": 8
+    },
+    "injective_mutual_entity_authentication": {
+      "hidden_by_hide_lemma": 0,
+      "own_annotations": [
+        "reuse"
+      ],
+      "own_heuristic": null,
+      "position": 140,
+      "present": true,
+      "reuse_lemmas_before": 110,
+      "reuse_lemmas_in_effect": 110,
+      "sources_lemmas_before": 18
+    },
+    "mutual_entity_authentication": {
+      "hidden_by_hide_lemma": 5,
+      "own_annotations": [
+        "reuse"
+      ],
+      "own_heuristic": null,
+      "position": 138,
+      "present": true,
+      "reuse_lemmas_before": 108,
+      "reuse_lemmas_in_effect": 103,
+      "sources_lemmas_before": 18
+    },
+    "secret_session_keys": {
+      "hidden_by_hide_lemma": 3,
+      "own_annotations": [],
+      "own_heuristic": null,
+      "position": 141,
+      "present": true,
+      "reuse_lemmas_before": 111,
+      "reuse_lemmas_in_effect": 108,
+      "sources_lemmas_before": 18
+    },
+    "server_finished_running": {
+      "hidden_by_hide_lemma": 0,
+      "own_annotations": [
+        "sources"
+      ],
+      "own_heuristic": "s",
+      "position": 11,
+      "present": true,
+      "reuse_lemmas_before": 0,
+      "reuse_lemmas_in_effect": 0,
+      "sources_lemmas_before": 9
+    },
+    "session_key_agreement": {
+      "hidden_by_hide_lemma": 15,
+      "own_annotations": [],
+      "own_heuristic": null,
+      "position": 144,
+      "present": true,
+      "reuse_lemmas_before": 112,
+      "reuse_lemmas_in_effect": 97,
+      "sources_lemmas_before": 18
+    },
+    "unique_running_nonces_source": {
+      "hidden_by_hide_lemma": 0,
+      "own_annotations": [
+        "sources"
+      ],
+      "own_heuristic": null,
+      "position": 17,
+      "present": true,
+      "reuse_lemmas_before": 0,
+      "reuse_lemmas_in_effect": 0,
+      "sources_lemmas_before": 15
+    }
+  },
+  "tool": "lemma_inventory",
+  "version": "1.0.0"
+}

@@ -1,50 +1,65 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
+"""TAMF oracle: search guidance outside the theory, with a log of its calls.
+
+Tamarin starts an oracle once per proof state. It passes the name of the
+lemma as the first argument and the open constraints on standard input, one
+per line and each with a leading number. The oracle prints the numbers in
+the order in which Tamarin should try the constraints.
+
+Usage:
+    tamarin-prover --prove --heuristic=O --oraclename=oracle/tamf_oracle.py THEORY
+
+Policy: constraints on the state carrier come first, constraints on fresh
+values and on attacker knowledge of fresh values come last, and all other
+constraints keep their position in between.
+
+Log: when the environment variable TAMF_ORACLE_LOG names a file, the oracle
+appends one JSON line per call with the lemma name, the number of constraints
+and the returned order. A reviewer can read from this file what steered a
+proof. Without the variable the oracle writes no log.
+
+The paper reports that this oracle slows down every easy proof of its test
+suite and changes no outcome. It is a design element and not a recommendation.
 """
-TAMF callback-based oracle (external search guidance).
-
-Tamarin invokes an oracle by piping the list of open goals (one per line,
-each prefixed by an integer index) on stdin and expecting the reordered list
-of indices on stdout. This oracle implements the R2 "oracle-and-search-guidance
-separation" contract: guidance lives OUTSIDE the theory, as a reusable module.
-
-Usage (referenced from a theory or CLI):
-    tamarin-prover --prove --heuristic=O --oraclename=oracle/tamf_oracle.py theory.spthy
-
-Policy: prioritise goals that instantiate the State_Progress carrier and the
-kdf_ctx field early, deprioritise pure Fr/Out administrative goals. This is the
-oracle_only / full_tamf guidance layer; on already-solved easy rows it is
-reported as HARMFUL (10-25x slowdown), and as framework infrastructure for
-future hard-notion regimes -- exactly the scope the paper claims.
-"""
+import json
+import os
 import re
 import sys
 
-PRIORITISE = [re.compile(r'State_Progress'), re.compile(r'kdf_ctx'),
-              re.compile(r'State_\w+\(')]
-DEPRIORITISE = [re.compile(r'^\s*Fr\('), re.compile(r'!KU\(\s*~')]
+FIRST = [re.compile(r"State_Progress"), re.compile(r"State_\w+\(")]
+LAST = [re.compile(r"^\s*Fr\("), re.compile(r"!KU\(\s*~")]
 
 
-def rank(goal_line: str) -> int:
-    for p in PRIORITISE:
-        if p.search(goal_line):
-            return 0
-    for p in DEPRIORITISE:
-        if p.search(goal_line):
-            return 2
+def rank(constraint: str) -> int:
+    if any(p.search(constraint) for p in FIRST):
+        return 0
+    if any(p.search(constraint) for p in LAST):
+        return 2
     return 1
 
 
-def main() -> int:
-    lines = [ln.rstrip("\n") for ln in sys.stdin if ln.strip()]
-    indexed = []
-    for ln in lines:
-        m = re.match(r'\s*(\d+)\s*:\s*(.*)', ln)
+def order(lines):
+    """Return the constraint numbers in ranked order."""
+    numbered = []
+    for line in lines:
+        m = re.match(r"\s*(\d+)\s*:\s*(.*)", line)
         if m:
-            indexed.append((int(m.group(1)), m.group(2)))
-    indexed.sort(key=lambda t: (rank(t[1]), t[0]))
-    for idx, _goal in indexed:
-        print(idx)
+            numbered.append((int(m.group(1)), m.group(2)))
+    numbered.sort(key=lambda item: (rank(item[1]), item[0]))
+    return [number for number, _ in numbered]
+
+
+def main() -> int:
+    lines = [line.rstrip("\n") for line in sys.stdin if line.strip()]
+    result = order(lines)
+    for number in result:
+        print(number)
+    log = os.environ.get("TAMF_ORACLE_LOG")
+    if log:
+        entry = {"lemma": sys.argv[1] if len(sys.argv) > 1 else None,
+                 "constraints": len(lines), "order": result}
+        with open(log, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry) + "\n")
     return 0
 
 

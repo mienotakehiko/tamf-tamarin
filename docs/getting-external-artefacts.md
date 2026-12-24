@@ -1,81 +1,43 @@
-# Getting the external artefacts
+# The three public repositories
 
-The three cross-repository / descendant-artefact scopes referenced in the
-manuscript rely on upstream Tamarin projects that are **not vendored** in
-this repository (to respect their own licenses and to avoid staleness).
-This document is the deterministic retrieval procedure.  All commits are
-frozen in [`external/frozen-commits.txt`](../external/frozen-commits.txt).
+The manuscript audits three public collections of Tamarin models. This
+repository does not copy them.
 
-## Prerequisites
-
-- `git` >= 2.30
-- Approximately 200 MiB of free disk under `external/`.
-
-## 1. KEMTLS-TLS13Tamarin (descendant scope, §"KEMTLS Engineering Case")
+| Local directory | Repository | Commit | Audited path |
+|---|---|---|---|
+| `external/kemtls-tls13tamarin` | https://github.com/kemtls/KEMTLS-TLS13Tamarin | `627744491482c497f853f69681dc67135ffa5e30` | `src/kemtls` |
+| `external/tls13tamarin` | https://github.com/tls13tamarin/TLS13Tamarin | `67262370672b2cbcc461179e9d3e87eddcfcb999` | `src` |
+| `external/tamarin-prover` | https://github.com/tamarin-prover/tamarin-prover | `82780bbaf3328a45f624ddb41e51bf75425f851c` (release 1.12.0) | `examples/ccs18-5G` |
 
 ```bash
-cd external
-git clone https://github.com/kemtls/KEMTLS-TLS13Tamarin.git kemtls-tls13tamarin
-cd kemtls-tls13tamarin
-git checkout 627744491482c497f853f69681dc67135ffa5e30
+bash scripts/fetch_external.sh
 ```
 
-The two variant trees used by the hotspot comparator (`flat` and
-`structured` `kdf_context` propagation) are produced from this baseline
-by the patches under [`patches/`](../patches/):
+The script clones each repository, checks out the commit and compares the
+result with the pinned hash. It builds nothing and runs no file of the three
+repositories. The download needs about 600 MB.
 
-```bash
-cd external
-cp -r kemtls-tls13tamarin kemtls-tls13tamarin-structured
-cd kemtls-tls13tamarin-structured
-git apply ../../patches/kemtls-kdfctx-structured.patch
-```
+## Notes on the populations
 
-## 2. TLS13Tamarin `rev21` (tool-reuse scope, §"TLS13Tamarin Ancestor")
+- KEMTLS-TLS13Tamarin keeps copies of the four draft models of TLS13Tamarin
+  next to its own model. The audit of the manuscript reads the TLS13Tamarin
+  files from the TLS13Tamarin repository. The copies give the same marks.
+- The directory `examples/ccs18-5G` holds seven model files and 46 stored
+  proof files. The audit covers the seven model files. The option
+  `--exclude-dir proofs` leaves out the stored proofs.
+- `scripts/lemma_inventory.py` expands m4 sources. m4 can run shell commands
+  through the macros `syscmd` and `esyscmd`. The script refuses to expand a
+  tree that mentions these macros.
 
-```bash
-cd external
-git clone https://github.com/tls13tamarin/TLS13Tamarin.git tls13tamarin
-cd tls13tamarin
-# The manuscript targets the rev21 subtree under master
-git checkout master
-```
+## Model variants for the dynamic runs
 
-The audit reads files under `src/rev21/`; other subtrees are ignored by
-`scripts/audit_tool.py` by default because they do not match the
-`.spthy`/`.m4i` extension filter.
+The bounded runs compare the baseline of each model with a structured
+variant. The structured variant results from the structured patch of
+`patches/`. For the draft 21 model both variants also receive the renaming of
+the term `sg` of the client state to `ClientSgState(sg)`, which the manuscript
+describes. The patch files and the renaming are not yet in this tree.
 
-## 3. Tamarin `ccs18-5G` (portability scope, §"5G-AKA Portability")
+## Licences
 
-```bash
-cd external
-mkdir -p 5g-aka
-git clone --depth=1 --branch develop \
-    https://github.com/tamarin-prover/tamarin-prover.git \
-    tamarin-prover-tmp
-cp -r tamarin-prover-tmp/examples/ccs18-5G/* 5g-aka/
-rm -rf tamarin-prover-tmp
-```
-
-Only the seven `.spthy` files under `examples/ccs18-5G/` are audited.
-
-## Sanity check
-
-After completing the three steps above:
-
-```bash
-python3 scripts/audit_tool.py --root external/kemtls-tls13tamarin  --output measurements/kemtls/audit.json --quiet
-python3 scripts/audit_tool.py --root external/tls13tamarin         --output measurements/tls13tamarin/audit.json --quiet
-python3 scripts/audit_tool.py --root external/5g-aka               --output measurements/5g-aka/audit.json --quiet
-```
-
-Expected orders of magnitude (see also `docs/expected-results.md`):
-
-| Scope           | files | any-violation | rate  |
-|-----------------|-------|---------------|-------|
-| KEMTLS          |  48   | 16            | 33.3% |
-| TLS13Tamarin    | 149   | 74            | 49.7% |
-| 5G-AKA          |   7   |  7            | 100%  |
-
-Deviations from these ranges are expected if you audit against a different
-commit than the one recorded in `frozen-commits.txt`.
+KEMTLS-TLS13Tamarin and TLS13Tamarin ship no licence file. The Tamarin Prover
+is under the GNU General Public License, version 3.

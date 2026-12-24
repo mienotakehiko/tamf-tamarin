@@ -1,95 +1,53 @@
-# Robustness Battery — Artefact Metadata
+# Settings of the runs
 
-## Model file provenance
+## Command lines
 
-All four `.spthy` models are byte-identical copies from the frozen evidence bundle
-(the frozen evidence bundle distributed with the manuscript).
-
-| File                       | Purpose                                                   |
-|----------------------------|-----------------------------------------------------------|
-| `A_raw.spthy`              | eight-premise raw encoding, no priority annotation         |
-| `B_raw_priority.spthy`     | eight-premise raw + `RawPhase[+]` priority annotation      |
-| `C_state_carrier.spthy`    | one-carrier `State_Progress` encoding, no priority         |
-| `D_state_priority.spthy`   | one-carrier `State_Progress` + `State_Progress[+]` priority |
-
-All four models encode the same bounded four-query pre/post-challenge
-observational-equivalence obligation. The rule-by-rule correspondence check
-(§3.4 in the manuscript, `scripts/verify_correspondence.py`)
-reports `overall = PASS` for A↔C and B↔D with `diff = 0` on all 11 rules.
-
-## Reproducing the timeout-curve command line
-
-The exact command line used for the timeout-curve baseline was:
+State ablation and heuristic experiment, with `H` for the ranking:
 
 ```
-tamarin-prover \
-    --diff \
-    --prove \
-    --heuristic=s \
-    --stop-on-trace=dfs \
-    --derivcheck-timeout=30 \
-    <model>.spthy \
-    +RTS -N2 -RTS
+tamarin-prover --diff --prove --heuristic=H --stop-on-trace=dfs \
+    --derivcheck-timeout=30 MODEL.spthy +RTS -N2 -RTS
 ```
 
-The Robustness Battery reproduces this command byte-for-byte, changing only
-the `--heuristic` argument (sweep of `s S c C p`) and repeating each cell 3
-times. All other flags and RTS options are held constant.
+These runs set no heap limit.
 
-## Tamarin heuristic letters (from `tamarin-prover --help`)
-
-Tamarin 1.12.0 exposes the following heuristic letters:
+Bounded runs on single lemmas:
 
 ```
---heuristic[=(C|I|O|P|S|c|i|o|p|s|{.})+]
+tamarin-prover --prove=LEMMA --heuristic=s --derivcheck-timeout=30 \
+    THEORY.spthy +RTS -N1 -M40G -c20 -RTS
 ```
 
-| Letter | Meaning                                                | Used in Battery?                                |
-|--------|--------------------------------------------------------|------------------------------------------------|
-| `s`    | Smart (default for most benchmarks)                    | Yes                                             |
-| `S`    | Smart, "consecutive" variant                           | Yes                                             |
-| `c`    | Consecutive, no look-ahead                             | Yes                                             |
-| `C`    | Fair-goals, "consecutive" variant                      | Yes                                             |
-| `p`    | Priority-driven                                        | Yes                                             |
-| `i`    | Only-injective ranking                                 | Excluded: not defined for `--diff` mode        |
-| `I`    | Only-injective, alternative                            | Excluded: not defined for `--diff` mode        |
-| `o`    | Oracle-driven                                          | Excluded: requires a `.oracle` file which the benchmark does not ship |
-| `O`    | Oracle-driven, alternative                             | Excluded: same reason as `o`                    |
-| `p`    | Priority-driven                                        | Included above                                  |
-| `P`    | Priority-driven, alternative                           | Excluded to keep the sweep at 5 distinct policies |
+`-M40G` sets the heap limit of the GHC runtime to 40 GiB. The peak resident
+set size of the process can exceed this value.
 
-Reference: Tamarin Prover manual §11 "Search heuristics",
-`https://tamarin-prover.com/manual/`.
+## Rankings
 
-## GHC RTS options
+The Tamarin manual defines the rankings in its section on heuristics
+(https://tamarin-prover.com/manual/). In short:
 
-Every run uses `+RTS -N2 -RTS`. This matches the frozen baseline. No memory cap
-(`+RTS -M`) is imposed; peak RSS is therefore an upper bound on
-live-heap-plus-GC-watermark. The B3 disclosure documents this bound
-in the manuscript.
+| Letter | Meaning according to the manual | Used |
+|---|---|---|
+| `s` | the default ranking, delays premises that are loop breakers | yes |
+| `S` | as `s`, without the delay of loop breakers | yes |
+| `c` | solves constraints in the order in which they occur | yes |
+| `C` | as `c`, without the delay of loop breakers | yes |
+| `p` | ranking for models from the SAPIC front end | planned, rejected by Tamarin 1.12.0 for the benchmark |
+| `i`, `I` | rankings for injective stateful protocols | no |
+| `o`, `O` | pass the constraints to an oracle program | only in the experiment on the oracle |
 
-## Environment recording
+The command line of a run overrides a `heuristic=` attribute of a lemma.
 
-At the start of each run, `run_battery.sh` writes to `battery.log`:
+## What the driver of the heuristic experiment records
 
-- UTC timestamp
-- hostname
-- `tamarin-prover --version` output
-- `maude --version` output
-- kernel `uname -srm`
-- `nproc` core count
-- `/proc/meminfo` MemTotal / MemAvailable
-- battery configuration (BUDGET, DERIVCHECK, RTS_CORES, HEURISTICS, REPS)
+`scripts/run_battery.sh` writes the time, the host name, the versions of
+Tamarin and Maude, the kernel, the number of cores and the memory of the host
+to `battery.log`. It reads the peak resident set size and the wall clock time
+of every run from `/usr/bin/time -v`.
 
-At the end of each run, per-cell peak RSS and wall-clock are captured from
-`/usr/bin/time -v` output in each `<tag>.meta` file.
+## Consistency between the two experiments on the benchmark
 
-## What "same as the frozen baseline" means
-
-The Battery is designed to be a **strict superset** of the timeout-curve
-data at the 300 s budget: the (A, `s`) and (C, `s`) cells reproduce the frozen baseline
-cell values within GC/scheduler noise, providing an internal consistency
-check between the two experiments. If those two cells deviate materially
-from the frozen-baseline medians (71.68 s for C, 300 s TIMEOUT for A), the
-battery result should be treated as suspect and the environmental delta
-should be investigated before manuscript integration.
+The cell of variant C under `s` at 300 s occurs in both experiments. Its
+median is 71.68 s in the state ablation and 58.40 s in the heuristic
+experiment. The outcomes agree. The manuscript reports the difference as
+variation between two sessions on the same host.

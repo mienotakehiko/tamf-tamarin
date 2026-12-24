@@ -15,13 +15,16 @@ Emits:
   runs/table_R2.tex           LaTeX fragment for Table R2 (phase-timing split)
   runs/battery_verdict.txt    one of PRIMARY / SECONDARY / NULL
 
-Verdict rubric (as pre-registered in preregistration/robustness_battery.md):
-  the representation-level separation "holds" under a supported ranking when
-  every A cell TIMEOUTs and every C cell VERIFIEs for that ranking. Counting
-  over the supported set {s, S, c, C} (the invalid `p` factor is excluded):
-    PRIMARY   : separation holds under >= 2 supported rankings
-    SECONDARY : separation holds under exactly 1 supported ranking
-    NULL      : separation holds under none
+Decision rule (the table of preregistration/pre-registration.md):
+
+    PRIMARY          A times out in every run and C verifies in every run
+    PARTIAL_PRIMARY  A times out in every run and C times out in 1 or 2 runs
+    MIXED            A verifies in some run, or C times out in 3 or more runs
+    SECONDARY        A verifies in 8 or more runs, or C times out in 8 or more runs
+
+The least favourable verdict whose condition holds applies. The counts refer
+to the valid runs. The six runs with the ranking `p` are invalid, because
+Tamarin 1.12.0 rejected that ranking, and they do not enter the counts.
 """
 from __future__ import annotations
 import argparse
@@ -37,6 +40,17 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
         return []
     with path.open("r") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def decide(a_verified: int, c_timeout: int) -> str:
+    """Verdict for the number of verified runs of A and of timed out runs of C."""
+    if a_verified >= 8 or c_timeout >= 8:
+        return "SECONDARY"
+    if a_verified > 0 or c_timeout >= 3:
+        return "MIXED"
+    if c_timeout > 0:
+        return "PARTIAL_PRIMARY"
+    return "PRIMARY"
 
 
 def main() -> int:
@@ -104,28 +118,22 @@ def main() -> int:
                 all_walls_c.extend(walls if outcomes.count("VERIFIED") == len(outcomes) else [])
 
     # ------------------------------------------------------------------
-    # Verdict (pre-registered rubric: count supported rankings under which
-    # the A-timeout / C-verified separation holds; `p` is excluded).
+    # Verdict (decision rule of preregistration/pre-registration.md)
     # ------------------------------------------------------------------
     supported = ["s", "S", "c", "C"]
-    separation_rankings = []
-    for h in supported:
-        a_cell = per_cell.get(f"A_h{h}")
-        c_cell = per_cell.get(f"C_h{h}")
-        if not a_cell or not c_cell:
-            continue
-        a_all_to = a_cell["n_reps"] > 0 and a_cell["n_timeout"] == a_cell["n_reps"]
-        c_all_ver = c_cell["n_reps"] > 0 and c_cell["n_verified"] == c_cell["n_reps"]
-        if a_all_to and c_all_ver:
-            separation_rankings.append(h)
-
+    n_a_verified_valid = sum(per_cell[f"A_h{h}"]["n_verified"] for h in supported
+                             if f"A_h{h}" in per_cell)
+    n_c_timeout_valid = sum(per_cell[f"C_h{h}"]["n_timeout"] for h in supported
+                            if f"C_h{h}" in per_cell)
+    separation_rankings = [
+        h for h in supported
+        if per_cell.get(f"A_h{h}", {}).get("n_reps", 0) > 0
+        and per_cell[f"A_h{h}"]["n_timeout"] == per_cell[f"A_h{h}"]["n_reps"]
+        and per_cell.get(f"C_h{h}", {}).get("n_reps", 0) > 0
+        and per_cell[f"C_h{h}"]["n_verified"] == per_cell[f"C_h{h}"]["n_reps"]
+    ]
     n_separation = len(separation_rankings)
-    if n_separation >= 2:
-        verdict = "PRIMARY"
-    elif n_separation == 1:
-        verdict = "SECONDARY"
-    else:
-        verdict = "NULL"
+    verdict = decide(n_a_verified_valid, n_c_timeout_valid)
 
     a_verified_cells = [k for k, v in per_cell.items()
                         if v["variant"] == "A" and v["n_verified"] > 0]
@@ -250,17 +258,17 @@ C timeout cells:  {c_timeout_cells or 'none'}
     md.append("")
     md.append(f"**Verdict**: `{verdict}`")
     md.append("")
-    md.append(f"- A (raw) verifications across all 15 attempts: **{n_a_verified}**")
-    md.append(f"- C (carrier) timeouts across all 15 attempts: **{n_c_timeout}**")
+    md.append(f"- A (raw) verified runs among the valid runs: **{n_a_verified_valid}**")
+    md.append(f"- C (carrier) timed out runs among the valid runs: **{n_c_timeout_valid}**")
     md.append("")
     md.append("## Interpretation guide")
     md.append("")
     md.append("| Verdict | Meaning | Manuscript impact |")
     md.append("|---|---|---|")
-    md.append("| `PRIMARY`         | A all timeout (15/15) AND C all verified (15/15) | C2 upgrades to heuristic-robust bounded claim |")
-    md.append("| `PARTIAL_PRIMARY` | A all timeout AND C fails in ≤2 cells             | C2 keeps causal reading; add narrow disclosure |")
-    md.append("| `MIXED`           | Some A verify or ≥3 C timeout                     | C2 narrows to specific heuristic subset {…}     |")
-    md.append("| `SECONDARY`       | Both sides largely flip                            | Redesign required, discuss with reviewer         |")
+    md.append("| `PRIMARY`         | A times out in every run and C verifies in every run | The separation holds under all tested rankings |")
+    md.append("| `PARTIAL_PRIMARY` | A times out in every run and C times out in 1 or 2 runs | The separation holds with named exceptions |")
+    md.append("| `MIXED`           | A verifies in some run, or C times out in 3 or more runs | The separation holds for a subset of the rankings |")
+    md.append("| `SECONDARY`       | A verifies in 8 or more runs, or C times out in 8 or more runs | Report the separation as specific to a ranking |")
     md.append("")
     md.append("## Per-cell breakdown")
     md.append("")

@@ -1,0 +1,8 @@
+path	subsystem	R1	R2	R3	R4	any
+5G-AKA-bindingChannel/5G_AKA.spthy	other	0	0	1	1	1
+5G-AKA-bindingChannel/5G_AKA_fix.spthy	other	0	0	1	1	1
+5G-AKA-nonBindingChannel/5G_AKA.spthy	other	0	0	1	1	1
+5G-AKA-nonBindingChannel/5G_AKA_fix.spthy	other	0	0	1	1	1
+5G-AKA-untraceability/5G_AKA_passive_privacy_game.spthy	other	0	0	1	1	1
+5G-AKA-untraceability/5G_AKA_priv.spthy	other	0	1	1	1	1
+5G-AKA-untraceability/5G_AKA_simplified_privacy_active.spthy	other	0	0	1	1	1

@@ -1,42 +1,34 @@
-# Phase-2 Evidence Manifest
+# Records of the dynamic experiments
 
-Top-level index of the reproducibility archives. Every reported number is
-traceable to one archive here; full SHA-256 digests are pinned in `SHA256SUMS`
-at the release tag. The manuscript quotes short (8-hex) identifiers for
-readability; this repository is the authoritative source for full-digest
-verification.
+This directory is the place for the records of the runs that need Tamarin.
+A record of one run consists of the command line, the standard output, the
+standard error, the report of GNU time and one line of a summary table.
 
-| Archive | Scope | Declared configuration | Internal files | Key outcomes |
+| Directory | Experiment | Configuration | Runs | Records in this tree |
 |---|---|---|---|---|
-| `P2-K/` | KEMTLS-TLS13Tamarin security-lemma triage | Tamarin 1.12.0, heuristic `s`, 4 h outer, 40 GiB heap (`-N1 -M40G -c20`) | 274 | 4 lemmas × 2 variants; 14 VERIFIED, 2 ENVELOPE_BOUNDARY, 0 falsified |
-| `P2-T/` | TLS13Tamarin rev21 security-lemma triage | Tamarin 1.12.0, heuristic `s`, 6 h outer, 40 GiB heap; `sg↔ClientSgState(sg)` normalisation; commit `67262370` | 113 | `secret_session_keys` VERIFIED (6/6); `mutual_entity_authentication` ENVELOPE_BOUNDARY |
-| `P2-G/` | Per-GC follow-up to the B3 RSS-bound verdict | GC trace on the robustness-battery B3 configuration | 9 cells | peak RSS > observed live-heap bound on every cell (supersedes B3 upper-bound reading) |
-| `P2-A/` | R1_v2 name-based attacker-rule detector | audit tool v2 + per-repository TSV | — | 5G-AKA R1_v2 = 5/7 = 71.4% (closes the disclosed R1 zero-rate caveat) |
-| `matched-config/` | Matched-configuration cross-check (M-A1 + M-A2) | same heap cap; 4 h and 6 h both run | — | budget substitution ruled out for the two positive lemmas |
+| `PL-1/` | Four helper lemmas on five model variants | Tamarin 1.12.0 (60 runs) and 1.10.0 (30 runs), derivation check limit 30 s | 90 | not yet |
+| `P2-G/` | Variants A and C with a trace of the garbage collector | time limit 300 s, runtime option `-S` | 9 | not yet |
+| `P2-K/` | Four security lemmas of KEMTLS, baseline and structured variant | heuristic `s`, time limit 4 h, `-N1 -M40G -c20` | 16 | not yet |
+| `P2-T/` | Two security lemmas of draft 21, baseline and structured variant | heuristic `s`, time limit 6 h, `-N1 -M40G -c20`, renaming of `sg` | 8 | not yet |
+| `matched-config/` | M-A1 and M-A2 | as P2-K and P2-T with the time limits exchanged | 8 | not yet |
 
-## Outcome schema (Phase-2)
+The static outputs of experiment P2-A are in `measurements/audit/`.
 
-`VERIFIED` · `HEAP_LIMIT` (≡ `ENVELOPE_BOUNDARY` under the triage terminology) ·
-`TIMEOUT` · `FALSIFIED`.
+## Outcome classes
 
-`ENVELOPE_BOUNDARY` is **neither** preservation **nor** falsification: it is a
-limit-behaviour data point under a declared envelope. TAMF is a **triage layer,
-not a completion layer** — completion of large-scale core security-lemma
-verification on a large-memory host is a separate research question, deferred to
-infrastructure-scaled follow-up work.
+`VERIFIED`, `FALSIFIED`, `HEAP_LIMIT` and `TIMEOUT`. Earlier records use the
+label `INCONCLUSIVE_RESOURCE_BOUND` for a lemma that reaches the heap limit in
+every repetition. A lemma with this label is open. It is neither proved nor
+refuted.
 
-## Regenerating the evidence
+## What every record set should state
 
-```bash
-# Static, no Tamarin required:
-python3 scripts/audit_tool.py    external/kemtls-tls13tamarin/src/kemtls \
-        --registry registry/tls_family.json --json evidence/kemtls_audit.json
-python3 scripts/audit_tool_v2.py external/tamarin-ccs18-5g \
-        --registry registry/5g_aka_family.json --json evidence/P2-A/5gaka_r1v2.json
+- the Tamarin version and the Maude version,
+- the theory file, the m4 flags and the commit of the model,
+- the selected lemma and the number of earlier `reuse` lemmas in effect
+  (`scripts/lemma_inventory.py`),
+- the heuristic, the limit of the derivation check, the time limit and the
+  runtime options,
+- the host: processor, memory and operating system.
 
-# Dynamic, requires tamarin-prover (+ a large-memory host for Phase-2):
-python3 scripts/run_ablation.py           --out evidence/summary.tsv
-python3 scripts/run_robustness_battery.py --out evidence/battery_report_v3.json
-python3 scripts/run_phase2.py --experiment P2-K --outer-hours 4
-python3 scripts/run_phase2.py --experiment P2-T --outer-hours 6
-```
+`scripts/run_bounded.py` writes records in this form.

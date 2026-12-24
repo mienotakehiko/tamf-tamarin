@@ -1,32 +1,34 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
+# SPDX-License-Identifier: Apache-2.0
 """
-TAMF audit tool (v2) -- Phase-2 P2-A maintenance re-implementation.
+TAMF audit tool, detector R1_v2.
 
-v2 re-implements the file-collection walker and rule regexes and ADDS one
-name-based extension detector, R1_v2, for reveal-style adversary vocabularies
-OUTSIDE the TLS family. It is a MAINTENANCE EXTENSION of the v1 tool
-(scripts/audit_tool.py), NOT a replacement:
+Version 1 of rule R1 matches the whole words Reveal, Corrupt, Compromise and
+Leak. For a regular expression an identifier such as Reveal_Ltk is one word,
+so version 1 matches a comment that describes a reveal rule and it misses the
+rule itself. It marks no file in the 5G-AKA models, whose attacker rules are
+named reveal_Ltk_Sym, reveal_Ltk_Sqn and so on.
 
-  * v1 R1 (structural) is language-independent and runs unchanged on any
-    Tamarin theory.
-  * v2 R1_v2 (lexical) is calibrated PER PROTOCOL FAMILY via an explicit
-    vocabulary registry (ATTACKER_RULE_PATTERNS). New families extend the
-    registry, not the code.
+R1_v2 reads rule names instead. It marks a file when the file declares at
+least one rule such that
 
-Disclosed discrepancy (as in the paper): because v2 uses a re-implemented
-walker and regexes, v2 R1 numbers do NOT necessarily reproduce v1 R1 numbers
-on identical file sets (e.g. KEMTLS n=48: v2 R1 = 0 vs. v1 R1 = 4). v1 numbers
-remain historically frozen; v2 numbers stand as an independent measurement.
+  * the rule name matches a pattern of the vocabulary registry, and
+  * the conclusions of the rule hold an output fact (a fact whose name ends
+    in Out) or a fact whose name starts with State_.
 
-R1_v2 fires iff a file contains at least one rule whose NAME matches the union
-of lineage-calibrated attacker-rule patterns AND whose RHS routes attacker
-knowledge either via Out(...) or via a linear State_ fact whose name matches
-the attacker family.
+The vocabulary is data. A new protocol family adds a registry file under
+registry/ and leaves this script unchanged. R1_v2 does not replace the
+version 1 counts. The paper reports both.
+
+Like version 1, the detector reads text. By default it does not remove
+comments, so a rule inside a block comment counts. The option
+--strip-comments removes comments first.
 
 Usage:
-    python3 scripts/audit_tool_v2.py <root> --registry registry/5g_aka_family.json \
-            [--json out.json] [--tsv out.tsv]
+    python3 scripts/audit_tool_v2.py ROOT --registry registry/tls_family.json
+                                     [--registry registry/5g_aka_family.json]
+                                     [--exclude-dir NAME ...]
+                                     [--json OUT.json] [--tsv OUT.tsv]
 """
 from __future__ import annotations
 
@@ -36,112 +38,121 @@ import json
 import os
 import re
 import sys
-from typing import Dict, List, Tuple
+from typing import Dict, Iterable, List, Tuple
 
+TOOL_VERSION = "2.1.0"
 AUDITABLE_EXT = (".spthy", ".m4", ".m4i")
 
-# A single Tamarin rule block:  rule NAME: [ lhs ]--[ act ]-> [ rhs ]
-RULE_BLOCK = re.compile(
-    r'rule\s+(?P<name>\w+)\s*:(?P<body>.*?)(?=(?:\n\s*rule\s+\w+\s*:)|\Z)',
-    re.DOTALL,
-)
-OUT_FACT = re.compile(r'\bOut\s*\(')
-STATE_FACT = re.compile(r'\bState_\w+\s*\(')
+RE_COMMENT = re.compile(r'//[^\n]*|/\*.*?\*/', re.DOTALL)
+RE_RULE_BLOCK = re.compile(
+    r'^\s*rule\s+(?P<name>\w+)\s*:(?P<body>.*?)(?=^\s*rule\s+\w+\s*:|\Z)',
+    re.DOTALL | re.MULTILINE)
+RE_OUTPUT_FACT = re.compile(r'\b\w*Out\s*\(')
+RE_STATE_FACT = re.compile(r'\bState_\w+\s*\(')
 
 
-def _load_patterns(path: str) -> List[str]:
-    if not path or not os.path.isfile(path):
-        # Default TLS-family calibration (matches v1's structural token set).
-        return ["Reveal_", "Corrupt_", "reveal_", "Rev_", "Leak_", "leak_", "Compromise"]
-    with open(path, "r", encoding="utf-8") as fh:
-        return list(json.load(fh).get("ATTACKER_RULE_PATTERNS", []))
+def load_patterns(paths: Iterable[str]) -> List[re.Pattern]:
+    """Read every registry file and return the union of their patterns."""
+    patterns: List[str] = []
+    for path in paths:
+        with open(path, "r", encoding="utf-8") as handle:
+            found = json.load(handle).get("ATTACKER_RULE_PATTERNS", [])
+        if not found:
+            raise ValueError(f"{path}: ATTACKER_RULE_PATTERNS is empty")
+        patterns.extend(p for p in found if p not in patterns)
+    return [re.compile(p) for p in patterns]
 
 
-def _name_matches(name: str, patterns: List[str]) -> bool:
-    for p in patterns:
-        # Support the *_compromised_(in|out) shape declared in the registry.
-        if p.startswith("*"):
-            core = p.lstrip("*")
-            if re.search(re.escape(core).replace(r"\(in\|out\)", "(in|out)"), name):
-                return True
-        elif p in name:
-            return True
-    return False
-
-
-def r1_v2_file(text: str, patterns: List[str]) -> Tuple[bool, List[str]]:
-    """Return (fires, matched_rule_names)."""
+def matching_rules(text: str, patterns: List[re.Pattern],
+                   strip_comments: bool = False) -> List[str]:
+    """Return the names of the rules that satisfy both conditions."""
     hits = []
-    for m in RULE_BLOCK.finditer(text):
-        name, body = m.group("name"), m.group("body")
-        if _name_matches(name, patterns):
-            # RHS routing check: Out(...) OR a linear State_ fact.
-            rhs = body.split("]->", 1)[-1] if "]->" in body else body
-            if OUT_FACT.search(rhs) or STATE_FACT.search(rhs):
-                hits.append(name)
-    return (len(hits) > 0, hits)
+    if strip_comments:
+        text = RE_COMMENT.sub("", text)
+    for match in RE_RULE_BLOCK.finditer(text):
+        name, body = match.group("name"), match.group("body")
+        if not any(p.search(name) for p in patterns):
+            continue
+        conclusions = body.split("]->", 1)[1] if "]->" in body else ""
+        if RE_OUTPUT_FACT.search(conclusions) or RE_STATE_FACT.search(conclusions):
+            hits.append(name)
+    return hits
 
 
-def collect_files(root: str) -> List[str]:
-    out = []
-    for dp, _d, fs in os.walk(root):
-        for f in sorted(fs):
-            if f.endswith(AUDITABLE_EXT):
-                out.append(os.path.join(dp, f))
-    return sorted(out)
+def collect_files(root: str, exclude_dirs: Iterable[str] = ()) -> List[str]:
+    excluded = set(exclude_dirs) | {".git"}
+    found = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in excluded)
+        for name in sorted(filenames):
+            if name.endswith(AUDITABLE_EXT):
+                found.append(os.path.join(dirpath, name))
+    return sorted(found)
 
 
 def self_sha256() -> str:
-    with open(__file__, "rb") as fh:
-        return hashlib.sha256(fh.read()).hexdigest()
+    with open(os.path.abspath(__file__), "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()
 
 
-def run(root: str, registry: str) -> Dict:
-    patterns = _load_patterns(registry)
-    files = collect_files(root)
-    per_file, r1v2_count = [], 0
-    for ab in files:
-        rel = os.path.relpath(ab, root)
-        with open(ab, "r", encoding="utf-8", errors="replace") as fh:
-            text = fh.read()
-        fires, hits = r1_v2_file(text, patterns)
-        r1v2_count += int(fires)
-        per_file.append({"path": rel, "R1_v2": fires, "matched_rules": hits})
-    n = max(len(files), 1)
+def run(root: str, registries: List[str], exclude_dirs: Iterable[str] = (),
+        strip_comments: bool = False) -> Dict:
+    patterns = load_patterns(registries)
+    per_file: List[Dict] = []
+    for path in collect_files(root, exclude_dirs):
+        with open(path, "r", encoding="utf-8", errors="replace") as handle:
+            hits = matching_rules(handle.read(), patterns, strip_comments)
+        per_file.append({"path": os.path.relpath(path, root).replace("\\", "/"),
+                         "R1_v2": bool(hits), "matched_rules": hits})
     return {
-        "root": root,
-        "registry": registry or "(default TLS-family)",
-        "patterns": patterns,
-        "n_files": len(files),
-        "R1_v2_files": r1v2_count,
-        "R1_v2_rate_percent": round(100.0 * r1v2_count / n, 2),
-        "files": per_file,
+        "tool_version": TOOL_VERSION,
         "tool_sha256": self_sha256(),
+        "root": os.path.basename(os.path.normpath(root)),
+        "registries": [os.path.basename(r) for r in registries],
+        "patterns": [p.pattern for p in patterns],
+        "excluded_dirs": sorted(set(exclude_dirs)),
+        "strip_comments": strip_comments,
+        "n_files": len(per_file),
+        "R1_v2_files": sum(1 for row in per_file if row["R1_v2"]),
+        "files": per_file,
     }
 
 
 def main(argv: List[str]) -> int:
-    ap = argparse.ArgumentParser(description="TAMF P2-A audit tool v2 (R1_v2 detector).")
-    ap.add_argument("root")
-    ap.add_argument("--registry", default="")
-    ap.add_argument("--json", default="")
-    ap.add_argument("--tsv", default="")
-    a = ap.parse_args(argv)
-    if not os.path.isdir(a.root):
-        print(f"error: root not found: {a.root}", file=sys.stderr)
+    parser = argparse.ArgumentParser(description="TAMF detector R1_v2.")
+    parser.add_argument("root")
+    parser.add_argument("--registry", action="append", required=True,
+                        help="JSON file with the key ATTACKER_RULE_PATTERNS. "
+                             "Repeat the option to use the union of several files.")
+    parser.add_argument("--exclude-dir", action="append", default=[], metavar="NAME")
+    parser.add_argument("--strip-comments", action="store_true",
+                        help="Remove comments before the search. The counts in the "
+                             "paper use the default, which keeps comments.")
+    parser.add_argument("--json", default="")
+    parser.add_argument("--tsv", default="")
+    args = parser.parse_args(argv)
+
+    if not os.path.isdir(args.root):
+        print(f"error: directory not found: {args.root}", file=sys.stderr)
         return 2
-    rep = run(a.root, a.registry)
-    if a.json:
-        with open(a.json, "w", encoding="utf-8") as fh:
-            json.dump(rep, fh, indent=2, sort_keys=True)
-    if a.tsv:
-        with open(a.tsv, "w", encoding="utf-8") as fh:
-            fh.write("path\tR1_v2\tmatched_rules\n")
-            for r in rep["files"]:
-                fh.write(f'{r["path"]}\t{int(r["R1_v2"])}\t{";".join(r["matched_rules"])}\n')
-    print(json.dumps({k: rep[k] for k in
-                      ("root", "registry", "n_files", "R1_v2_files",
-                       "R1_v2_rate_percent", "tool_sha256")},
+    for registry in args.registry:
+        if not os.path.isfile(registry):
+            print(f"error: registry not found: {registry}", file=sys.stderr)
+            return 2
+
+    report = run(args.root, args.registry, args.exclude_dir, args.strip_comments)
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as handle:
+            json.dump(report, handle, indent=2, sort_keys=True)
+            handle.write("\n")
+    if args.tsv:
+        with open(args.tsv, "w", encoding="utf-8") as handle:
+            handle.write("path\tR1_v2\tmatched_rules\n")
+            for row in report["files"]:
+                handle.write(f'{row["path"]}\t{int(row["R1_v2"])}\t'
+                             f'{" ".join(row["matched_rules"])}\n')
+    print(json.dumps({key: report[key] for key in
+                      ("root", "registries", "n_files", "R1_v2_files", "tool_version")},
                      indent=2, sort_keys=True))
     return 0
 

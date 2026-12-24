@@ -1,100 +1,119 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Four-condition 2x2 ablation driver + four-budget timeout curve.
+"""State representation ablation over four time limits.
 
-Reproduces the state-representation ablation (paper Section: Controlled /
-Overall Outcomes). Runs each of the four conditions on the bounded
-observational-equivalence benchmark under --heuristic=s across the budget
-curve {60,120,300,600}s, three counterbalanced repetitions per cell, and
-emits summary.tsv.
+Runs the four benchmark variants of models/ (A raw, B raw with priority,
+C carrier, D carrier with priority) under the heuristic s for the time limits
+60, 120, 300 and 600 seconds, three repetitions per cell. The order of the
+variants alternates between repetitions.
 
-Expected pattern (from the paper):
-  * raw / oracle_only (8-premise)  -> TIMEOUT at every budget (24/24 raw)
-  * state_only / full_tamf carrier -> VERIFIED at budgets >= 120s (18/18)
-  * carrier peak RSS flat ~1.1-1.4 GiB; raw peak RSS grows 1.72 -> 5.91 GiB
+Each run uses the command line of the paper:
 
-Requires tamarin-prover on PATH. Without it, use --dry-run to print the exact
-commands (and, if evidence/ is populated, to validate against pinned results).
+    tamarin-prover --diff --prove --heuristic=s --stop-on-trace=dfs \
+        --derivcheck-timeout=30 MODEL +RTS -N2 -RTS
+
+The script writes one line per run with the outcome, the wall clock time and,
+when GNU time is available, the peak resident set size. An outcome is VERIFIED
+only when the summary of Tamarin reports no unfinished and no falsified lemma.
 
 Usage:
-    python3 scripts/run_ablation.py --tamarin tamarin-prover \
-        --budgets 60 120 300 600 --reps 3 --out evidence/summary.tsv
+    python3 scripts/run_ablation.py --out measurements/ablation/runs.tsv
     python3 scripts/run_ablation.py --dry-run
 """
 from __future__ import annotations
 
 import argparse
-import os
+import pathlib
+import re
 import shutil
 import subprocess
+import sys
+import tempfile
 import time
 
-CONDITIONS = {
-    "raw":         "theories/notion_bench/raw/obseq_raw.spthy",
-    "state_only":  "theories/notion_bench/state_only/obseq_state.spthy",
-    "oracle_only": "theories/notion_bench/oracle_only/obseq_oracle.spthy",
-    "full_tamf":   "theories/notion_bench/full_tamf/obseq_full.spthy",
+VARIANTS = {
+    "A": "models/A_raw.spthy",
+    "B": "models/B_raw_priority.spthy",
+    "C": "models/C_state_carrier.spthy",
+    "D": "models/D_state_priority.spthy",
 }
-ORACLE = "oracle/tamf_oracle.py"
+SUMMARY_LINE = re.compile(r"\((all-traces|exists-trace)\):\s*(verified|falsified|analysis incomplete)")
+DIFF_LINE = re.compile(r"DiffLemma:\s*\w+\s*:\s*(verified|falsified|analysis incomplete)")
 
 
-def build_cmd(tamarin: str, cond: str, theory: str, budget: int) -> list[str]:
-    cmd = [tamarin, "--prove", "--diff", "--heuristic=s",
-           f"--derivcheck-timeout=30", "--stop-on-trace=dfs"]
-    if cond in ("oracle_only", "full_tamf"):
-        cmd += ["--heuristic=O", f"--oraclename={ORACLE}"]
-    cmd += [theory]
-    return cmd
+def command(tamarin: str, model: str, heuristic: str) -> list[str]:
+    return [tamarin, "--diff", "--prove", f"--heuristic={heuristic}",
+            "--stop-on-trace=dfs", "--derivcheck-timeout=30", model,
+            "+RTS", "-N2", "-RTS"]
 
 
-def run_cell(tamarin: str, cond: str, theory: str, budget: int, rep: int, dry: bool):
-    cmd = build_cmd(tamarin, cond, theory, budget)
-    printable = " ".join(cmd) + f"   # budget={budget}s rep={rep}"
-    if dry:
-        print(printable)
-        return {"cond": cond, "budget": budget, "rep": rep,
-                "status": "DRY_RUN", "wall_s": "", "cmd": printable}
-    t0 = time.time()
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=budget)
-        wall = round(time.time() - t0, 2)
-        status = "VERIFIED" if "verified" in proc.stdout.lower() else "UNVERIFIED"
-    except subprocess.TimeoutExpired:
-        wall = float(budget)
-        status = "TIMEOUT"
-    return {"cond": cond, "budget": budget, "rep": rep,
-            "status": status, "wall_s": wall, "cmd": printable}
+def classify(stdout: str) -> str:
+    """Outcome of a finished run, read from the summary of Tamarin."""
+    states = [m.group(2) for m in SUMMARY_LINE.finditer(stdout)]
+    states += [m.group(1) for m in DIFF_LINE.finditer(stdout)]
+    if not states:
+        return "ERROR"
+    if "falsified" in states:
+        return "FALSIFIED"
+    if "analysis incomplete" in states:
+        return "INCOMPLETE"
+    return "VERIFIED"
+
+
+def run_once(cmd: list[str], limit_s: int) -> tuple[str, float, str]:
+    gnu_time = shutil.which("time") and pathlib.Path("/usr/bin/time").exists()
+    rss = ""
+    with tempfile.NamedTemporaryFile("r", suffix=".time") as tf:
+        full = (["/usr/bin/time", "-v", "-o", tf.name] if gnu_time else []) + cmd
+        start = time.time()
+        try:
+            done = subprocess.run(full, capture_output=True, text=True, timeout=limit_s)
+            outcome = classify(done.stdout)
+        except subprocess.TimeoutExpired:
+            outcome = "TIMEOUT"
+        wall = round(time.time() - start, 2)
+        if gnu_time:
+            m = re.search(r"Maximum resident set size \(kbytes\):\s*(\d+)", tf.read())
+            if m:
+                rss = f"{int(m.group(1)) / 1024 / 1024:.2f}"
+    return outcome, wall, rss
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--tamarin", default="tamarin-prover")
-    ap.add_argument("--budgets", type=int, nargs="+", default=[60, 120, 300, 600])
+    ap.add_argument("--limits", type=int, nargs="+", default=[60, 120, 300, 600])
     ap.add_argument("--reps", type=int, default=3)
-    ap.add_argument("--out", default="evidence/summary.tsv")
+    ap.add_argument("--heuristic", default="s")
+    ap.add_argument("--out", default="measurements/ablation/runs.tsv")
     ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args()
+    args = ap.parse_args()
 
-    have_tamarin = shutil.which(a.tamarin) is not None
-    if not have_tamarin and not a.dry_run:
-        print(f"[warn] '{a.tamarin}' not on PATH; falling back to --dry-run.")
-        a.dry_run = True
+    if not args.dry_run and shutil.which(args.tamarin) is None:
+        sys.exit(f"{args.tamarin} is not on the PATH. Use --dry-run to print the commands.")
 
     rows = []
-    for cond, theory in CONDITIONS.items():
-        for budget in a.budgets:
-            for rep in range(1, a.reps + 1):
-                rows.append(run_cell(a.tamarin, cond, theory, budget, rep, a.dry_run))
-
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as fh:
-        fh.write("condition\tbudget_s\trep\tstatus\twall_s\n")
-        for r in rows:
-            fh.write(f'{r["cond"]}\t{r["budget"]}\t{r["rep"]}\t{r["status"]}\t{r["wall_s"]}\n')
-    print(f"[ok] wrote {a.out} ({len(rows)} cells)")
+    for limit in args.limits:
+        for rep in range(1, args.reps + 1):
+            order = list(VARIANTS) if rep % 2 else list(reversed(VARIANTS))
+            for variant in order:
+                cmd = command(args.tamarin, VARIANTS[variant], args.heuristic)
+                if args.dry_run:
+                    print(" ".join(cmd), f"  # limit {limit} s, repetition {rep}")
+                    continue
+                outcome, wall, rss = run_once(cmd, limit)
+                rows.append((variant, limit, rep, outcome, wall, rss))
+                print(variant, limit, rep, outcome, wall, rss, flush=True)
+    if args.dry_run:
+        return 0
+    out = pathlib.Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8") as fh:
+        fh.write("variant\tlimit_s\trepetition\toutcome\twall_s\tpeak_rss_gib\n")
+        for row in rows:
+            fh.write("\t".join(str(x) for x in row) + "\n")
+    print(f"wrote {out} ({len(rows)} runs)")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

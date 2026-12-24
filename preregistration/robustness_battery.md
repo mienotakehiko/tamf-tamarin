@@ -1,19 +1,46 @@
-# Pre-registration: Heuristic Robustness Battery
+# Heuristic experiment: summary of the plan
 
-**Registered before execution. Not amended post hoc.**
+The full plan is [`pre-registration.md`](pre-registration.md). This page
+repeats its design and its decision rule in short form. It states nothing
+that the full plan does not state.
 
-## Factors
-- Variants: `A` (raw, 8-premise) and `C` (state carrier, 1-premise).
-- Heuristics (search rankings): `s`, `S`, `c`, `C` (supported) and `p` (registered but **rejected** by Tamarin 1.12.0 as an unknown ranking).
-- Outer budget: 300 s. Repetitions: 3 per cell (counterbalanced order).
-- Fixed flags: `--diff --derivcheck-timeout=30 --stop-on-trace=dfs`.
+## Design
 
-## Registered thresholds
-- Primary: does the representation-level separation (A timeout vs C verified) hold under a given ranking?
-- Verdict rubric: `PRIMARY` if the separation holds under >= 2 supported rankings; `SECONDARY` if it holds under exactly one; `NULL` if under none.
+- Variants: `A` (raw encoding, eight state facts) and `C` (carrier encoding).
+- Rankings: `s`, `S`, `c`, `C` and `p`.
+- Time limit: 300 s. Repetitions: 3 per variant and ranking, with the order of
+  the two variants alternating.
+- Options: `--diff --prove --stop-on-trace=dfs --derivcheck-timeout=30` and
+  the runtime option `-N2`.
 
-## Registered handling of the `p` factor
-`p` is retained as an **invalid-factor record** (the six runs are NOT classified as VERIFIED/TIMEOUT/FALSIFIED). No substitute heuristic is introduced. Only the supported subset `{s,S,c,C}` (24 valid runs) is analysed.
+## Decision rule
 
-## Result (for reference; see evidence/)
-Separation holds under `s` only (C: 3/3 verified; A: 12/12 timeout; C under S/c/C: 9/9 timeout). **Verdict: SECONDARY.** A 21–22 GiB peak-RSS shoulder on the carrier under `S`/`c` is disclosed as future work; P2-G later refines the RSS upper-bound reading.
+The plan covers 15 runs per variant. The least favourable verdict whose
+condition holds applies.
+
+| Verdict | Condition |
+|---|---|
+| `PRIMARY` | A times out in every run and C verifies in every run |
+| `PARTIAL_PRIMARY` | A times out in every run and C times out in 1 or 2 runs |
+| `MIXED` | A verifies in some run, or C times out in 3 or more runs |
+| `SECONDARY` | A verifies in 8 or more runs, or C times out in 8 or more runs |
+
+## Deviation
+
+Tamarin 1.12.0 rejected the ranking `p` in all six runs with the message
+`Unknown proof method ranking 'p'`. These six runs are invalid. They count
+neither as verified nor as timed out, and no other ranking replaces `p`.
+
+## Result
+
+A times out in 12 of 12 valid runs. C verifies in the 3 runs under `s` and
+times out in the 9 runs under `S`, `c` and `C`. Nine timeouts of C reach the
+threshold of 8, so the verdict is `SECONDARY`.
+
+## Note on the order of plan and data
+
+The plan and the results entered this repository on the same day, 22 July
+2026. No third party registered the plan. Earlier revisions of this page and
+of the README of the measurement directory stated the decision rule in two
+other forms. The table above is the form of the full plan, and
+`scripts/analyse_battery.py` implements it.

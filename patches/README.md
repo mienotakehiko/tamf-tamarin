@@ -1,46 +1,28 @@
 # Patches
 
-Each patch here is one KEMTLS-TLS13Tamarin edit whose static properties
-are measured in the manuscript.  Apply them against the baseline tree
-checked out per `docs/getting-external-artefacts.md`
-(commit `627744491482c497f853f69681dc67135ffa5e30`).
+The manuscript measures two encodings of one change in KEMTLS-TLS13Tamarin at
+commit `627744491482c497f853f69681dc67135ffa5e30`. The change adds the context
+tuple `<'kdf_context', ess, nc, ns>` to the handshake.
 
-## `kemtls-kdfctx-flat.patch`
+| File | Encoding | Reported size |
+|---|---|---|
+| `kemtls-kdfctx-flat.patch` | new fact `KdfContext` on the rules of client and server | client 57 changed lines and 21 hunks without context, server 65 changed lines and 21 hunks |
+| `kemtls-kdfctx-structured.patch` | new field `kdf_ctx` in `state.m4i` | 5 changed lines and 5 hunks without context per hotspot, 6 added lines in 3 files in total |
 
-Flat encoding of `kdf_context` metadata propagation.  Introduces
-per-rule `KdfContext(...)` facts on both client and server sides.
-Reported hunk shape at U0: 21 hunks / 57 lines on the client, 21 hunks
-/ 65 lines on the server.
+**The patch files are not yet in this tree.** A reader needs them to check the
+reported sizes and the static check of the manuscript.
 
-Applying:
-
-```bash
-cd external/kemtls-tls13tamarin
-git apply ../../patches/kemtls-kdfctx-flat.patch
-```
-
-## `kemtls-kdfctx-structured.patch`
-
-Structured encoding of `kdf_context` propagation.  Adds a single field
-`kdf_ctx` to the existing `state.m4i` macro; no new fact families are
-introduced and the key schedule is unchanged.  Reported hunk shape at
-U0: **5** hunks / **5** lines on each of the two hotspots.  Patch-fidelity
-check via `scripts/verify_patch_fidelity.py` returns PASS on adversary
-interface, `[sources]` lemma statements, and scope locality.
-
-Applying:
+Once the files are here, the following commands regenerate the numbers.
 
 ```bash
-cd external
-cp -r kemtls-tls13tamarin kemtls-tls13tamarin-structured
-cd kemtls-tls13tamarin-structured
-git apply ../../patches/kemtls-kdfctx-structured.patch
+git -C external/kemtls-tls13tamarin apply --numstat ../../patches/kemtls-kdfctx-flat.patch
+git -C external/kemtls-tls13tamarin apply --numstat ../../patches/kemtls-kdfctx-structured.patch
+python3 scripts/check_patch.py \
+    --flat patches/kemtls-kdfctx-flat.patch \
+    --structured patches/kemtls-kdfctx-structured.patch \
+    --only client_basic.m4i --only state.m4i
 ```
 
-## Note on distribution
-
-The patch bodies themselves are not committed to this reproduction
-repository until the manuscript is accepted, in order to respect the
-KEMTLS upstream authors' review process.  Reviewers who need the patch
-bodies for artefact evaluation should contact the corresponding author
-listed in `CITATION.cff`.
+A patch in unified diff format repeats lines of the upstream files.
+KEMTLS-TLS13Tamarin ships no licence file. Ask its authors before you publish
+patches that contain their lines.

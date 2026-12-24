@@ -1,0 +1,86 @@
+{
+  "R1_v2_files": 4,
+  "excluded_dirs": [
+    "proofs"
+  ],
+  "files": [
+    {
+      "R1_v2": true,
+      "matched_rules": [
+        "secureChannel_compromised_out",
+        "reveal_Ltk_Sym",
+        "reveal_Ltk_Sqn",
+        "reveal_Ltk_supi",
+        "reveal_sk_HN"
+      ],
+      "path": "5G-AKA-bindingChannel/5G_AKA.spthy"
+    },
+    {
+      "R1_v2": true,
+      "matched_rules": [
+        "secureChannel_compromised_out",
+        "reveal_Ltk_Sym",
+        "reveal_Ltk_Sqn",
+        "reveal_Ltk_supi",
+        "reveal_sk_HN"
+      ],
+      "path": "5G-AKA-bindingChannel/5G_AKA_fix.spthy"
+    },
+    {
+      "R1_v2": true,
+      "matched_rules": [
+        "secureChannel_compromised_out",
+        "reveal_Ltk_Sym",
+        "reveal_Ltk_Sqn",
+        "reveal_Ltk_supi",
+        "reveal_sk_HN"
+      ],
+      "path": "5G-AKA-nonBindingChannel/5G_AKA.spthy"
+    },
+    {
+      "R1_v2": true,
+      "matched_rules": [
+        "secureChannel_compromised_out",
+        "reveal_Ltk_Sym",
+        "reveal_Ltk_Sqn",
+        "reveal_Ltk_supi",
+        "reveal_sk_HN"
+      ],
+      "path": "5G-AKA-nonBindingChannel/5G_AKA_fix.spthy"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "5G-AKA-untraceability/5G_AKA_passive_privacy_game.spthy"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "5G-AKA-untraceability/5G_AKA_priv.spthy"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "5G-AKA-untraceability/5G_AKA_simplified_privacy_active.spthy"
+    }
+  ],
+  "n_files": 7,
+  "patterns": [
+    "^Reveal_",
+    "^Corrupt_",
+    "^Leak_",
+    "Compromise",
+    "^reveal_",
+    "^Rev_",
+    "^leak_",
+    "_compromised_(in|out)$"
+  ],
+  "registries": [
+    "tls_family.json",
+    "5g_aka_family.json"
+  ],
+  "root": "ccs18-5G",
+  "strip_comments": true,
+  "tool_sha256": "c071e3b4dcd746fe3572ee9402d4d7dc4e07b1c5799c739d6ad8a999d8971f95",
+  "tool_version": "2.1.0"
+}

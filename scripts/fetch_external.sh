@@ -1,28 +1,24 @@
 #!/usr/bin/env bash
-# Deterministically retrieve the three non-vendored external artefacts at
-# their frozen commits, as recorded in external/frozen-commits.txt. Tool
-# binaries (Tamarin, Maude) are installed globally and are not fetched here;
-# see docs/getting-external-artefacts.md for the full manual procedure.
+# Fetch the three public repositories at the commits of external/frozen-commits.txt.
+# The script only clones and checks out. It builds and runs nothing.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Only the three artefact trees are cloned. Path-style entries such as
-# "master:src/rev21" name a branch and a sub-tree; the sub-tree is left in
-# place after checkout and the manuscript's audited file set is scoped to it.
 fetch() {
-  local name="$1" url="$2" ref="$3"
-  echo "== ${name} @ ${ref} =="
-  [[ -d "external/${name}/.git" ]] || git clone "${url}" "external/${name}"
-  ( cd "external/${name}" \
-      && git fetch --all --quiet \
-      && git checkout --quiet "${ref%%:*}" ) \
-    || echo "  [warn] verify the frozen ref for ${name} in external/frozen-commits.txt"
+  local name="$1" url="$2" commit="$3"
+  echo "== ${name} at ${commit}"
+  if [[ ! -d "external/${name}/.git" ]]; then
+    git clone --quiet --no-checkout --filter=blob:none "${url}" "external/${name}"
+  fi
+  git -C "external/${name}" fetch --quiet origin "${commit}" 2>/dev/null \
+    || git -C "external/${name}" fetch --quiet --tags origin
+  git -C "external/${name}" checkout --quiet "${commit}"
+  local head
+  head="$(git -C "external/${name}" rev-parse HEAD)"
+  [[ "${head}" == "${commit}" ]] || { echo "commit mismatch for ${name}: ${head}" >&2; exit 1; }
 }
 
-fetch kemtls-tls13tamarin https://github.com/kemtls/KEMTLS-TLS13Tamarin.git      627744491482c497f853f69681dc67135ffa5e30
-fetch tls13tamarin        https://github.com/tls13tamarin/TLS13Tamarin.git       master
-fetch 5g-aka              https://github.com/tamarin-prover/tamarin-prover.git   develop
-
-echo
-echo "Retrieved. Next: follow docs/getting-external-artefacts.md to apply the"
-echo "flat/structured patches (patches/) and to scope each audited file set."
+grep -v '^#' external/frozen-commits.txt | while read -r name url commit _path; do
+  [[ -n "${name}" ]] && fetch "${name}" "${url}" "${commit}"
+done
+echo "All three repositories are at their pinned commits."

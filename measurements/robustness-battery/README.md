@@ -1,56 +1,51 @@
-# Robustness battery -- measurements
+# Heuristic experiment (robustness battery)
 
-This directory holds the pre-registered heuristic robustness battery
-(Section "Robustness Battery" of the manuscript).  It measures whether
-the state-representation ablation reported in the primary benchmark
-(scope A) generalises across Tamarin's supported `--diff` rankings.
+This directory holds the records of the heuristic experiment of the
+manuscript. The experiment asks whether the separation between the raw
+encoding and the carrier encoding holds under other rankings than `s`.
 
-## Design (as pre-registered)
+## Design
 
-- Factors: variant ∈ {A_raw, C_state_carrier} × heuristic ∈ {s, S, c, C, p}
-- Repetitions per cell: 3
-- Outer wall-clock budget: 300 s
-- Tamarin: 1.12.0
-- Total: 2 × 5 × 3 = **30** runs
+- Variants `A` (raw) and `C` (carrier), rankings `s`, `S`, `c`, `C` and `p`
+- Three repetitions per variant and ranking, time limit 300 s, Tamarin 1.12.0
+- 30 runs in total
 
-`p` is not a supported ranking in Tamarin 1.12.0.  All six `A/C × p`
-runs terminate before main proof search with
-`Unknown proof method ranking 'p'` and are recorded as an
-**invalid experimental factor** rather than TIMEOUT/VERIFIED.  See
-[`../../docs/deviation_notice_v3.md`](../../docs/deviation_notice_v3.md).
+Tamarin 1.12.0 rejected the ranking `p` in all six runs with the message
+`Unknown proof method ranking 'p'`. These runs are invalid and stay in
+`runs/summary.tsv`. The analysis covers the 24 remaining runs.
 
-The pre-registered analysis targets the **24-run supported subset**
-{s, S, c, C}.
+## Decision rule
 
-## Pre-registered verdict thresholds
+The rule is the table of
+[`../../preregistration/pre-registration.md`](../../preregistration/pre-registration.md).
+[`../../preregistration/robustness_battery.md`](../../preregistration/robustness_battery.md)
+repeats it.
 
-| Verdict          | Rule                                                |
-|------------------|-----------------------------------------------------|
-| PRIMARY          | C_timeout ≤ 3 AND A_verified ≤ 3                    |
-| PARTIAL_PRIMARY  | 3 < C_timeout ≤ 8 AND A_verified ≤ 3                |
-| MIXED            | A_verified > 3                                      |
-| **SECONDARY**    | **C_timeout ≥ 8 AND A_verified ≤ 3**                |
+## Outcome
 
-## Observed outcome
+| Variant | `s` | `S` | `c` | `C` |
+|---|---|---|---|---|
+| A, verified runs | 0 of 3 | 0 of 3 | 0 of 3 | 0 of 3 |
+| A, median time (s) and peak RSS (GiB) | 297.81, 4.89 | 298.07, 5.14 | 296.43, 4.87 | 295.39, 5.09 |
+| C, verified runs | 3 of 3 | 0 of 3 | 0 of 3 | 0 of 3 |
+| C, median time (s) and peak RSS (GiB) | 58.40, 1.02 | 297.22, 21.22 | 295.63, 22.08 | 294.96, 8.07 |
 
-- Valid runs: **24/24**
-- C_timeout = **9** (C times out under S, c, C in every repetition)
-- A_verified = **0** (A always times out)
-- Verdict: **SECONDARY**
+C times out in 9 of its 12 valid runs. The verdict is `SECONDARY`: the
+separation appears under `s` and under no other tested ranking.
 
 ## Files
 
-- `runs/summary.tsv` -- one line per run (variant, heuristic, rep, wall,
-  outcome, peak RSS)
-- `runs/phase_evidence_v3.tsv` -- derivation-check vs main-proof timing
-  where extractable from stderr
-- `runs/battery_report_v3.md` -- human-readable report
-- `runs/battery_validation_v3.txt` -- machine-checked validation
-  (`PASS_WITH_REGISTERED_DEVIATION`)
-- `runs/table_R1_v3.tex`, `runs/table_R2_v3.tex` -- LaTeX-ready tables
-  cited by the manuscript
-- `runs/deviation_notice_v3.md` -- registered deviation record for the
-  invalid `p` factor
+- `runs/summary.tsv`: one line per run with the outcome, the wall clock time
+  and the peak resident set size
+- `runs/phase_evidence_v3.tsv`: markers of the derivation checks and of the
+  proof search in the logs
+- `runs/battery_report_v3.md`, `runs/battery_validation_v3.txt`,
+  `runs/deviation_notice_v3.md`: reports as recorded after the runs
+- `runs/table_R1*.tex`, `runs/table_R2*.tex`: tables as recorded after the runs
 
-Re-running the battery is described in
-[`../../README.md#3-reproducing-the-robustness-battery`](../../README.md).
+The recorded reports use the wording of July 2026. Where their wording of the
+decision rule differs from the table of the plan, the plan holds.
+
+The logs of the single runs are not in this tree.
+
+`tests/test_tools.py` recomputes the medians above from `runs/summary.tsv`.

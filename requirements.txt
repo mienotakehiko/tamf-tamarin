@@ -1,10 +1,4 @@
-# Static checks (audit tool, drivers, self-tests) use only the Python 3
-# standard library, so a bare Python 3.8+ interpreter suffices for the
-# quick-start path (scripts/verify_all_evidence.sh).
-#
-# The following are needed only for the full dynamic reproduction with
-# Tamarin (scripts/reproduce_all.sh):
-psutil>=5.9        # peak-RSS sampling in the robustness battery
-#
-# Optional developer tooling:
-pytest>=7.0 ; python_version >= "3.8"   # the self-tests also run standalone
+# The static tools and the self tests need only the Python 3 standard library
+# (Python 3.8 or later).
+# scripts/run_battery.sh, scripts/run_ablation.py and scripts/run_bounded.py
+# read the peak resident set size from GNU time (/usr/bin/time -v).

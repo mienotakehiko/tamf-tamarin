@@ -1,270 +1,142 @@
-# TAMF — Tamarin Attacker-Modelling Framework
+# TAMF: Tamarin Attacker-Modeling Framework
 
-Reproduction artefact for the manuscript
-Manuscript: *TAMF: A Reusable Attacker-Modeling Framework for Practical Tamarin-Based Cryptographic Verification* 
-Author: Takehiko Mieno
-&nbsp;·&nbsp;
-[ORCID 0009-0002-1646-2333](https://orcid.org/0009-0002-1646-2333)
+Reproduction repository for the manuscript
 
-License: Apache-2.0 (see [`LICENSE`](LICENSE))
+> Takehiko Mieno. *TAMF: A Reusable Attacker-Modeling Framework for Practical
+> Tamarin-Based Cryptographic Verification.* Manuscript, December 2026.
 
-Status: Reproduction artifact bundle for peer review.
+Author: Takehiko Mieno, EPSON AVASYS Corporation
+([ORCID 0009-0002-1646-2333](https://orcid.org/0009-0002-1646-2333)).
+License of this repository: Apache-2.0, see [`LICENSE`](LICENSE).
 
----
+## What TAMF is
 
-## 1. Overview
+TAMF is a set of conventions and checks for the reuse of attacker models in the
+[Tamarin Prover](https://tamarin-prover.com/). It has three parts.
 
-TAMF is an audit-first packaging discipline for attacker-centric
-[Tamarin](https://tamarin-prover.com/) theories, paired with a
-resource-bounded pre-verification triage layer. This repository holds every
-model, script, measurement, and pre-registration document behind the
-manuscript, arranged so that a reviewer can reproduce each headline number
-without guesswork.
+1. A **state carrier** keeps the state of a security game in one fact.
+2. Four **audit rules**, R1 to R4, mark source files by syntactic criteria.
+   `scripts/audit_tool.py` checks them and never starts Tamarin.
+3. A **bounded run** is a Tamarin run on one lemma under a declared time limit
+   and a declared heap limit. Every run ends as `VERIFIED`, `FALSIFIED`,
+   `HEAP_LIMIT` or `TIMEOUT`.
 
-Two properties define the scope precisely:
+TAMF changes neither Tamarin nor its proof procedure, and it proves no new
+security property.
 
-- **A per-family authoring-convention checker.** The R1–R4 rules are a single
-  250-line grep-class classifier that runs unchanged on any Tamarin theory;
-  family-specific attacker vocabulary is supplied through a declared registry
-  (`registry/`), never by editing the classifier.
-- **A triage layer, not a completion layer.** The Phase-2 experiments report
-  whether attacker paths are surfaced within a declared 40 GiB heap envelope,
-  under fully declared per-experiment configurations. Completion of
-  large-scale core security-lemma verification on a large-memory host is a
-  separate research question and is left to infrastructure-scaled follow-up
-  work.
+## What this repository holds today
 
-Scope is a deliberate design choice. Every result reproduced here is bound to
-a stated measurement configuration (Tamarin version, heuristic, timeouts, heap
-cap, normalisation); a later evaluation under a larger envelope can be reported
-alongside these results, never on top of them.
+The paper names, for every experiment, the directory that holds its records.
+`python3 scripts/release_check.py` prints the directories that are still empty.
 
----
+| Experiment of the paper | Directory | State in this tree |
+|---|---|---|
+| Audit rules R1 to R4 on three repositories | `measurements/audit/` | complete, regenerates from the public sources |
+| Rule name detector R1_v2 (P2-A) | `measurements/audit/` | complete, regenerates from the public sources |
+| Lemma inventory | `measurements/inventory/` | complete, regenerates from the public sources |
+| Distance between draft 21 and KEMTLS | `measurements/adaptation/` | complete, regenerates from the public sources |
+| Correspondence of the benchmark variants | `measurements/ablation/` | complete, regenerates from `models/` |
+| Heuristic experiment (30 runs) | `measurements/robustness-battery/` | summary of all runs and reports, no raw logs |
+| State ablation over four time limits (48 runs) | `measurements/ablation/` | **records not yet in this tree** |
+| Manual classification of 48 files | `measurements/labels/` | **records not yet in this tree** |
+| Five easy notions and the oracle | `measurements/notions/` | **models and records not yet in this tree** |
+| Flat and structured patches | `patches/` | **patch files not yet in this tree** |
+| Helper lemma regression (PL-1) | `evidence/PL-1/` | **records not yet in this tree** |
+| Trace of the garbage collector (P2-G) | `evidence/P2-G/` | **records not yet in this tree** |
+| KEMTLS security lemmas (P2-K) | `evidence/P2-K/` | **records not yet in this tree** |
+| Draft 21 security lemmas (P2-T) | `evidence/P2-T/` | **records not yet in this tree** |
+| Matched configuration (M-A1, M-A2) | `evidence/matched-config/` | **records not yet in this tree** |
 
-## 2. Repository layout
+A reader can therefore check every static number of the paper today. The
+dynamic numbers of the rows in bold rest on records that the author still has
+to add.
 
-```
-tamf/
-├── README.md                     This file.
-├── LICENSE                       Apache-2.0 (external artefacts keep their own licences).
-├── CITATION.cff                  Citation metadata.
-├── requirements.txt              Python dependencies (psutil for the dynamic path).
-├── SHA256SUMS                    Digests for every reproducible file in this tree.
-│
-├── scripts/                      All executable tooling.
-│   ├── reproduce_all.sh          Full dynamic reproduction driver (three scopes).
-│   ├── verify_all_evidence.sh    Static verification, no Tamarin required.
-│   ├── preflight.sh              Environment and capacity check.
-│   ├── audit_tool.py             R1–R4 discipline audit (v1).
-│   ├── audit_tool_v2.py          P2-A maintenance re-implementation (adds R1_v2).
-│   ├── run_battery.sh            Heuristic robustness battery {s,S,c,C}.
-│   ├── analyse_battery.py        Aggregates battery runs into the reported figures.
-│   ├── extract_phase_timing.py   Phase-timing extractor for the battery.
-│   ├── run_ablation.py           Four-condition notion-benchmark ablation.
-│   ├── run_phase2.py             Phase-2 triage harness (P2-K, P2-T).
-│   ├── verify_correspondence.py  Rule-by-rule A↔C / B↔D equivalence check.
-│   ├── verify_patch_fidelity.py  Static patch-fidelity check for the hotspots.
-│   ├── diff_surface.py           Objective diff-surface deltas (57→5, 65→5).
-│   ├── fetch_external.sh         Deterministic retrieval of external artefacts.
-│   └── pin_digests.sh            Regenerates SHA256SUMS.
-│
-├── models/                       2×2 observational-equivalence ablation (A/B/C/D).
-├── theories/                     Notion-benchmark conditions and KEMTLS hotspot pair.
-│   ├── notion_bench/             raw · state_only · oracle_only · full_tamf
-│   └── kemtls_hotspots/          flat (rule-local) vs structured (carrier field)
-├── oracle/tamf_oracle.py         Callback oracle: search guidance kept outside theories (R2).
-├── tactics/heuristic_s.tactic    The `s` co-design contract, documented.
-├── registry/                     Per-family attacker vocabularies (config, not code).
-│
-├── measurements/                 Machine-readable evidence, one directory per scope.
-│   ├── robustness-battery/runs/  summary.tsv, battery_report_v3.md, table_R1/R2_v3.tex, …
-│   ├── kemtls/                    Descendant-scope run outputs and expected values.
-│   ├── tls13tamarin/              Ancestor cross-repository outputs.
-│   └── 5g-aka/                    Lineage-unrelated cross-repository outputs.
-│
-├── evidence/                     Phase-2 archives and manifest (SHA-256 pinned).
-│   └── EVIDENCE_MANIFEST.md       P2-K · P2-T · P2-A · P2-G · matched-config
-│
-├── patches/                      flat/structured kdf_context patches for the hotspots.
-├── preregistration/              Pre-registered protocols, frozen before measurement.
-├── docs/                         Reproduction guidance.
-│   ├── expected-results.md        Headline numbers to check a local run against.
-│   ├── getting-external-artefacts.md
-│   └── artifact-metadata.md
-├── external/frozen-commits.txt   Frozen commits for the non-vendored upstream trees.
-└── tests/test_audit_tool.py      Self-test for the audit classifier.
-```
+## Check the static numbers (no Tamarin)
 
----
-
-## 3. Requirements
-
-| Component | Needed for | Notes |
-|-----------|------------|-------|
-| Python ≥ 3.8 | everything | Standard library only for the quick-start path. |
-| `psutil` | dynamic reproduction | Peak-RSS sampling in the battery; `pip install -r requirements.txt`. |
-| Tamarin Prover 1.12.0 | dynamic proof runs | Primary release for every reported number. |
-| Tamarin Prover 1.10.0 | cross-release check | Two protocol-central lemmas only. |
-| Maude 3.4 | Tamarin back-end | Required by Tamarin. |
-| `git` ≥ 2.30 | external artefacts | Clones upstream trees at frozen commits. |
-| RAM | dynamic runs | ≥ 8 GiB for the ablation; ≥ 40 GiB for the Phase-2 envelope and the RSS-shoulder measurement. |
-
-The exact upstream revisions of Tamarin, Maude, and the three evaluated
-repositories are pinned in [`external/frozen-commits.txt`](external/frozen-commits.txt).
-The quick-start path in §4 needs none of the Tamarin toolchain.
-
----
-
-## 4. Quick start (no Tamarin)
-
-Everything that can be checked without proof search runs from a clean clone in
-under a minute:
+Requirements: git, m4 and Python 3.8 or later. No Python package is needed.
 
 ```bash
 git clone https://github.com/mienotakehiko/tamf-tamarin.git
-cd tamf
-pip install -r requirements.txt        # optional; pytest only
-bash scripts/verify_all_evidence.sh
+cd tamf-tamarin
+python3 tests/test_tools.py          # 17 self tests, a few seconds
+bash scripts/fetch_external.sh       # three public repositories at pinned commits
+bash scripts/reproduce_static.sh     # regenerates measurements/ and reruns the tests
+git status --short measurements      # prints nothing when all numbers reproduce
 ```
 
-The script runs the audit-tool self-tests, classifies the flat/structured
-hotspot pair, computes the diff-surface deltas, and verifies every file in
-`SHA256SUMS`. Expected tail:
+`scripts/fetch_external.sh` only clones and checks out. The pinned commits are
+in [`external/frozen-commits.txt`](external/frozen-commits.txt).
 
-```
-[1/3] Audit tool self-test ............ PASS
-[2/3] Hotspot diff-surface deltas ..... PASS
-[3/3] SHA-256 digest verification ..... PASS
-All available evidence checks passed.
-```
+| Number in the paper | Command | Output |
+|---|---|---|
+| Audit marks, KEMTLS 48 files: 4, 4, 3, 11, any 16 | `scripts/audit_tool.py` | `measurements/audit/kemtls_r1r4.json` |
+| Audit marks, TLS13Tamarin 101 files: 3, 38, 14, 13, any 58 | `scripts/audit_tool.py` | `measurements/audit/tls13tamarin_r1r4.json` |
+| The same without stored proofs, 81 files: R2 18, any 38 | `scripts/audit_tool.py --exclude-dir proofs` | `measurements/audit/tls13tamarin_r1r4_without_proofs.json` |
+| Audit marks, 5G-AKA 7 files: 0, 1, 7, 7, any 7 | `scripts/audit_tool.py --exclude-dir proofs` | `measurements/audit/5g_aka_r1r4.json` |
+| R1_v2: 4 of 48, 4 of 101, 5 of 7 | `scripts/audit_tool_v2.py` | `measurements/audit/*_r1v2_union.json` |
+| R1_v2 on 5G-AKA with the TLS registry alone: 0 | `scripts/audit_tool_v2.py` | `measurements/audit/5g_aka_r1v2_tls_registry_only.json` |
+| R1_v2 on 5G-AKA with comments removed: 4 | `scripts/audit_tool_v2.py --strip-comments` | `measurements/audit/5g_aka_r1v2_union_comments_stripped.json` |
+| KEMTLS theory: 52 rules, 145 lemmas, 112 with `reuse` | `scripts/lemma_inventory.py` | `measurements/inventory/kemtls_all_PDK_BASIC.json` |
+| Draft 21 theory: 54 rules, 63 lemmas, 57 with `reuse` | `scripts/lemma_inventory.py` | `measurements/inventory/tls13_rev21_lemma_COMPACT_LABELS.json` |
+| Changed lines per layer: 1036, 837, 216, 4 | `scripts/adaptation_surface.py` | `measurements/adaptation/kemtls_vs_rev21.json` |
+| Correspondence of A with C and of B with D, 11 rules each | `scripts/verify_correspondence.py` | `measurements/ablation/correspondence_*.json` |
+| Heuristic experiment, medians of 8 cells | `tests/test_tools.py` | `measurements/robustness-battery/runs/summary.tsv` |
 
----
+## Rerun the dynamic experiments (Tamarin needed)
 
-## 5. Full reproduction (with Tamarin)
-
-### 5.1 Retrieve the external artefacts
-
-The three evaluated repositories are not vendored. Fetch them at their frozen
-commits, then follow the manual notes for the two KEMTLS variant trees:
+The paper used Tamarin 1.12.0 with Maude 3.4 on one host with Linux under the
+Windows Subsystem for Linux. The security lemma runs need more than 40 GiB of
+memory.
 
 ```bash
-bash scripts/fetch_external.sh                 # clones into external/<name>/
-# then see docs/getting-external-artefacts.md for the flat/structured patches
+python3 scripts/run_ablation.py --dry-run     # prints the 48 commands
+bash scripts/run_battery.sh                   # heuristic experiment
+python3 scripts/run_bounded.py --label P2-K --variant baseline \
+    --theory PATH/all.spthy --lemma secret_session_keys \
+    --time-limit-h 4 --heap-gib 40 --reps 3 --out-dir evidence/P2-K
 ```
 
-### 5.2 Run the three core scopes
+A bounded run proves one lemma and assumes every earlier lemma with the
+annotation `reuse` that the lemma does not hide. `scripts/lemma_inventory.py`
+counts these lemmas. State the count next to every outcome.
 
-`reproduce_all.sh` drives the three scopes in order and writes self-contained
-outputs under `measurements/<scope>/runs/`. Each stage is independent and can
-be skipped:
+## Layout
 
-```bash
-bash scripts/reproduce_all.sh                  # all stages
-SKIP_KEMTLS=1 SKIP_XREPO=1 bash scripts/reproduce_all.sh   # battery only
+```
+scripts/        audit tools, inventory, correspondence check, drivers, release check
+registry/       attacker rule name patterns per protocol family (for R1_v2)
+models/         the four variants A to D of the bounded benchmark
+oracle/         oracle program with an optional log of its calls
+measurements/   outputs of the static tools and of the heuristic experiment
+evidence/       records of the bounded runs (see the table above)
+patches/        flat and structured patches (see the table above)
+preregistration/ plan of the heuristic experiment and labeling protocol
+external/       pinned commits of the three public repositories
+tests/          self tests of the static tools
+docs/           expected results, external sources, settings of the runs
 ```
 
-| Stage | Scope | Driver | Budget / resource |
-|-------|-------|--------|-------------------|
-| 0 | preflight | `preflight.sh` | environment + RAM check |
-| 1 | state-representation ablation | `run_battery.sh` → `analyse_battery.py` | 300 s/cell, ≥ 8 GiB (≥ 40 GiB for the RSS shoulder) |
-| 2 | KEMTLS descendant | `verify_patch_fidelity.py`, `audit_tool.py` | static; needs `external/kemtls-tls13tamarin` |
-| 3 | cross-repository audit | `audit_tool.py` | static; needs TLS13Tamarin and 5G-AKA trees |
+## Known limits of the audit rules
 
-### 5.3 Run the Phase-2 triage layer
+The paper reports four limits. R1 matches whole words, also in comments, and
+misses a rule name such as `Reveal_Ltk`. The exception of R1 for the text
+`State_{...}` applies to no audited file. R2 matches only the exact
+annotations `[reuse]` and `[use_induction]`. R3 misses a lemma name that an m4
+macro generates. `scripts/audit_tool_v2.py` repairs the first limit with a
+registry of rule names. The other limits stay, because a repair after the
+measurement would change the rules that produced the reported counts.
 
-The resource-bounded core-lemma experiments run under the declared 40 GiB heap
-envelope and require a large-memory host:
+## Acknowledgment
 
-```bash
-python3 scripts/run_phase2.py --experiment P2-K --budget 4h --heap 40
-python3 scripts/run_phase2.py --experiment P2-T --budget 6h --heap 40
-```
+The author used the generative AI tools ChatGPT and Claude to edit parts of the text and check consistency with the recorded verification evidence.
+The author checked the models, the proofs, the interpretation of the experiments and the final text and takes full responsibility for the content.
 
-Outcomes are classified under a fixed schema — `VERIFIED`, `HEAP_LIMIT`,
-`TIMEOUT`, `FALSIFIED`, `envelope-boundary` — and archived per cell with
-SHA-256 pinning; see [`evidence/EVIDENCE_MANIFEST.md`](evidence/EVIDENCE_MANIFEST.md).
+## Third party sources
 
----
+This repository contains no file of KEMTLS-TLS13Tamarin, TLS13Tamarin or the
+Tamarin Prover. `scripts/fetch_external.sh` fetches them from their own
+repositories. KEMTLS-TLS13Tamarin and TLS13Tamarin ship no licence file.
 
-## 6. Expected results
+## Citation
 
-Compare any local run against [`docs/expected-results.md`](docs/expected-results.md),
-which reproduces the manuscript's headline tables. The summary:
-
-| Scope | Quantity | Expected |
-|-------|----------|----------|
-| Ablation | raw encodings (2×2, four budgets) | time out, 24/24 |
-| Ablation | carrier encodings (≥ 120 s) | verify, 18/18; median wall 71.68 s |
-| Battery | pre-registered verdict | **SECONDARY** (carrier verifies under `s` only) |
-| KEMTLS | client / server diff surface | 57→5 / 65→5 changed lines; U₀ hunks 21→5 |
-| KEMTLS | designated lemma subset | 90/90 (60/60 on 1.12.0, 30/30 on 1.10.0) |
-| Audit | KEMTLS discipline baseline | 16/48 files (33.3 %) |
-| Audit | TLS13Tamarin | 149 files, 49.7 % any-violation |
-| Audit | 5G-AKA | 7 files, 100 % any-violation |
-| Audit | independent agreement | 191/192 (κ = 0.962) |
-| P2-K | KEMTLS security lemmas | 14/16 VERIFIED, 2 HEAP_LIMIT; three lemmas verify in both variants |
-| P2-T | TLS13Tamarin | `secret_session_keys` 6/6; `mutual_entity_authentication` inconclusive |
-| P2-A | 5G-AKA R1_v2 detector | flag rate 5/7 = 71.4 % |
-
-If a local figure deviates materially, compare the environment against
-`docs/artifact-metadata.md` and `external/frozen-commits.txt` before filing an
-issue: proof-search wall-clock and peak RSS depend on the Tamarin/Maude build
-and the host.
-
----
-
-## 7. Claim → artefact map
-
-| Manuscript claim | Reproduced by |
-|------------------|---------------|
-| R1–R4 discipline; 33.3 % KEMTLS baseline | `scripts/audit_tool.py` + `registry/tls_family.json` |
-| Byte-for-byte tool reuse across three repositories | same tool, three registries; `scripts/fetch_external.sh` |
-| P2-A: R1_v2 closes the 5G-AKA R1 caveat (71.4 %) | `scripts/audit_tool_v2.py` + `registry/5g_aka_family.json` |
-| Independent labelling; κ = 0.962 | `preregistration/P3a_labeling_protocol.md`, `measurements/kemtls/` |
-| 2×2 ablation and four-budget timeout curve | `models/`, `scripts/run_ablation.py`, `scripts/verify_correspondence.py` |
-| Robustness battery; SECONDARY verdict | `scripts/run_battery.sh`, `preregistration/robustness_battery.md` |
-| Hotspot diff surface (57→5, 65→5, 21→5) | `scripts/diff_surface.py`, `scripts/verify_patch_fidelity.py`, `theories/kemtls_hotspots/` |
-| Phase-2 P2-K / P2-T triage; envelope-boundary outcomes | `scripts/run_phase2.py`, `evidence/EVIDENCE_MANIFEST.md` |
-| Matched-configuration cross-check (budget-independence) | `evidence/matched-config/` |
-| SHA-256 pinning; end-to-end verification | `SHA256SUMS`, `scripts/verify_all_evidence.sh` |
-
----
-
-## 8. Reproducibility guarantees
-
-- **A repository-agnostic classifier.** `audit_tool.py` carries no
-  repository-specific string; `tests/test_audit_tool.py` asserts this and that
-  the flat/structured pair classifies as a matched rule-violating /
-  rule-compliant pair.
-- **Pinned digests.** `SHA256SUMS` covers every reproducible file;
-  `verify_all_evidence.sh` checks them from a clean clone, and `pin_digests.sh`
-  regenerates them.
-- **Declared configurations on the record.** Every dynamic result carries its
-  full Tamarin and GHC-RTS configuration, so results under different envelopes
-  compose additively.
-- **An honest outcome schema.** A cell that reaches the heap cap is reported as
-  an envelope-boundary outcome, never relabelled as preservation or silently
-  dropped.
-
----
-
-## 9. External artefacts
-
-The three evaluated repositories keep their upstream licences and are not
-copied into this tree. Their frozen commits, tool versions, and the retrieval
-procedure are in [`external/frozen-commits.txt`](external/frozen-commits.txt)
-and [`docs/getting-external-artefacts.md`](docs/getting-external-artefacts.md).
-The flat and structured KEMTLS variant trees are produced from the frozen
-baseline by the patches under [`patches/`](patches/).
-
-
----
-
-## 10. Citing and licence
-
-Citation metadata is in [`CITATION.cff`](CITATION.cff). This artefact is
-released under [Apache-2.0](LICENSE); the external Tamarin artefacts retain
-their upstream licences (`external/frozen-commits.txt`).
-
-
-(C) 2026 Takehiko Mieno
+See [`CITATION.cff`](CITATION.cff).
