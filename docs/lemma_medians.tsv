@@ -1,0 +1,47 @@
+series	version	variant	lemma	n	verified	heap_limit	derivcheck_timeout_messages	median_wall_s	median_peak_rss_gib
+M-A1	1.12.0	baseline	mutual_entity_authentication	1	1	0	1	3160.82	49.45
+M-A1	1.12.0	state_carrier	mutual_entity_authentication	1	1	0	1	3021.23	49.52
+M-A2	1.12.0	baseline	secret_session_keys	3	3	0	3	482.72	29.92
+M-A2	1.12.0	state_carrier	secret_session_keys	3	3	0	3	498.70	29.92
+P2-K	1.12.0	baseline	injective_mutual_entity_authentication	1	1	0	1	40.89	0.38
+P2-K	1.12.0	baseline	mutual_entity_authentication	3	3	0	3	3000.51	49.44
+P2-K	1.12.0	baseline	secret_session_keys	3	3	0	3	209.61	10.26
+P2-K	1.12.0	baseline	session_key_agreement	1	0	1	0	12602.00	46.79
+P2-K	1.12.0	state_carrier	injective_mutual_entity_authentication	1	1	0	1	42.84	0.33
+P2-K	1.12.0	state_carrier	mutual_entity_authentication	3	3	0	3	3110.34	49.52
+P2-K	1.12.0	state_carrier	secret_session_keys	3	3	0	3	196.23	10.23
+P2-K	1.12.0	state_carrier	session_key_agreement	1	0	1	0	11983.00	46.79
+P2-T	1.12.0	baseline	mutual_entity_authentication	1	0	1	0	10144.00	42.49
+P2-T	1.12.0	baseline	secret_session_keys	3	3	0	3	540.26	29.59
+P2-T	1.12.0	state_carrier	mutual_entity_authentication	1	0	1	0	10126.00	48.64
+P2-T	1.12.0	state_carrier	secret_session_keys	3	3	0	3	536.02	29.76
+PL-1	1.10.0	baseline	client_finished_running	3	3	0	3	35.20	
+PL-1	1.10.0	baseline	server_finished_running	3	3	0	3	35.08	
+PL-1	1.10.0	client_flat	client_finished_running	3	3	0	3	35.42	
+PL-1	1.10.0	client_flat	server_finished_running	3	3	0	3	35.48	
+PL-1	1.10.0	client_structured	client_finished_running	3	3	0	3	35.06	
+PL-1	1.10.0	client_structured	server_finished_running	3	3	0	3	35.08	
+PL-1	1.10.0	server_flat	client_finished_running	3	3	0	3	35.26	
+PL-1	1.10.0	server_flat	server_finished_running	3	3	0	3	35.18	
+PL-1	1.10.0	server_structured	client_finished_running	3	3	0	3	35.11	
+PL-1	1.10.0	server_structured	server_finished_running	3	3	0	3	35.11	
+PL-1	1.12.0	baseline	cert_req_origin	3	3	0	3	35.60	
+PL-1	1.12.0	baseline	client_finished_running	3	3	0	3	35.78	
+PL-1	1.12.0	baseline	server_finished_running	3	3	0	3	35.49	
+PL-1	1.12.0	baseline	unique_running_nonces_source	3	3	0	3	38.09	
+PL-1	1.12.0	client_flat	cert_req_origin	3	3	0	3	36.01	
+PL-1	1.12.0	client_flat	client_finished_running	3	3	0	3	36.08	
+PL-1	1.12.0	client_flat	server_finished_running	3	3	0	3	35.93	
+PL-1	1.12.0	client_flat	unique_running_nonces_source	3	3	0	3	38.22	
+PL-1	1.12.0	client_structured	cert_req_origin	3	3	0	3	35.65	
+PL-1	1.12.0	client_structured	client_finished_running	3	3	0	3	35.79	
+PL-1	1.12.0	client_structured	server_finished_running	3	3	0	3	35.63	
+PL-1	1.12.0	client_structured	unique_running_nonces_source	3	3	0	3	37.93	
+PL-1	1.12.0	server_flat	cert_req_origin	3	3	0	3	35.83	
+PL-1	1.12.0	server_flat	client_finished_running	3	3	0	3	35.98	
+PL-1	1.12.0	server_flat	server_finished_running	3	3	0	3	35.75	
+PL-1	1.12.0	server_flat	unique_running_nonces_source	3	3	0	3	38.06	
+PL-1	1.12.0	server_structured	cert_req_origin	3	3	0	3	35.65	
+PL-1	1.12.0	server_structured	client_finished_running	3	3	0	3	35.80	
+PL-1	1.12.0	server_structured	server_finished_running	3	3	0	3	35.64	
+PL-1	1.12.0	server_structured	unique_running_nonces_source	3	3	0	3	37.82	

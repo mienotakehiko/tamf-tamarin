@@ -1,0 +1,51 @@
+{
+  "decision": "PASS_RESOURCE_ASYMMETRY_WITH_LIMITATION",
+  "configuration_scope": "Diagnostic only: --precompute-only, open-chains=1, saturation=1, derivcheck disabled.",
+  "raw": {
+    "variant": "raw",
+    "status": "timeout",
+    "exit_code": 124,
+    "wall_clock_s": 615.603032133,
+    "model": "$HOME/rev078-work/rev078-artifact-kit/models/ind_cca2_adaptive_raw.spthy",
+    "multiset_rewriting_rules": null,
+    "sources": {},
+    "max_rss_kbytes": null,
+    "signals": {
+      "open_chain_limit_warning": false,
+      "saturation_limit_warning": false,
+      "partial_deconstruction_text": false,
+      "killed_text": false,
+      "out_of_memory_text": false
+    },
+    "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day5-oom-fallback/precompute-raw.stdout",
+    "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day5-oom-fallback/precompute-raw.stderr",
+    "time_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day5-oom-fallback/precompute-raw.time.txt"
+  },
+  "state_only": {
+    "variant": "state_only",
+    "status": "completed",
+    "exit_code": 0,
+    "wall_clock_s": 172.157831616,
+    "model": "$HOME/rev078-work/rev078-artifact-kit/models/ind_cca2_adaptive_state_only.spthy",
+    "multiset_rewriting_rules": null,
+    "sources": {},
+    "max_rss_kbytes": 2366848,
+    "signals": {
+      "open_chain_limit_warning": true,
+      "saturation_limit_warning": true,
+      "partial_deconstruction_text": true,
+      "killed_text": false,
+      "out_of_memory_text": false
+    },
+    "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day5-oom-fallback/precompute-state_only.stdout",
+    "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day5-oom-fallback/precompute-state_only.stderr",
+    "time_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day5-oom-fallback/precompute-state_only.time.txt"
+  },
+  "conclusion": "State-only completed while raw did not complete under the same limited-precomputation configuration. This supports a resource-asymmetry observation, but does not provide a matched raw interactive proof state.",
+  "claim_limit": [
+    "Do not call this the 300-second timeout boundary.",
+    "Do not claim exponential growth.",
+    "Do not claim unbounded IND-CCA2.",
+    "Do not compare diagnostic wall-clock with Day-2 proof time."
+  ]
+}

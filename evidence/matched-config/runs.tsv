@@ -1,0 +1,9 @@
+run_id	variant	lemma	rep	release	maude	outcome	rc	wall_s	peak_rss_gib	budget_s	heap_gib	cli_heuristic	steps	derivcheck_timeout_message	theory_key
+MA1_baseline_mutual_entity_authentication_rep1	baseline	mutual_entity_authentication	1	1.12.0	3.5.1	VERIFIED	0	3160.82	49.45058059692383	21600	40	s	5445	1	baseline.spthy
+MA1_state_carrier_mutual_entity_authentication_rep1	state_carrier	mutual_entity_authentication	1	1.12.0	3.5.1	VERIFIED	0	3021.23	49.51676559448242	21600	40	s	5445	1	structured.spthy
+MA2_baseline_secret_session_keys_rep1	baseline	secret_session_keys	1	1.12.0	3.5.1	VERIFIED	0	533.39	30.159530639648438	14400	40	s	372	1	tls_baseline.spthy
+MA2_baseline_secret_session_keys_rep2	baseline	secret_session_keys	2	1.12.0	3.5.1	VERIFIED	0	481.65	29.148681640625	14400	40	s	372	1	tls_baseline.spthy
+MA2_baseline_secret_session_keys_rep3	baseline	secret_session_keys	3	1.12.0	3.5.1	VERIFIED	0	482.72	29.915599822998047	14400	40	s	372	1	tls_baseline.spthy
+MA2_state_carrier_secret_session_keys_rep1	state_carrier	secret_session_keys	1	1.12.0	3.5.1	VERIFIED	0	538.19	30.34558868408203	14400	40	s	372	1	tls_structured.spthy
+MA2_state_carrier_secret_session_keys_rep2	state_carrier	secret_session_keys	2	1.12.0	3.5.1	VERIFIED	0	493.19	29.724651336669922	14400	40	s	372	1	tls_structured.spthy
+MA2_state_carrier_secret_session_keys_rep3	state_carrier	secret_session_keys	3	1.12.0	3.5.1	VERIFIED	0	498.7	29.917991638183594	14400	40	s	372	1	tls_structured.spthy

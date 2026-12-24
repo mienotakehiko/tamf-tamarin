@@ -1,3 +1,19 @@
+## 2026-12-24 FAC candidate v4, unreleased
+
+Recovered the 20 initial Table 19 model and log sets, parse checks, oracle wrappers and reports from two original bundles. Three standalone files replicate existing ZIP members. Added independent recomputation of the printed values, included the checks in CI, and separated later timing and memory/status observations. Retired the search tools from this snapshot. Added a four-job A2 preparation and review workflow. No new proof results are included.
+
+## 2026-12-24 FAC candidate v3, unreleased
+
+Reviewed six additional archives. Added a draft comparison, 624 historical audit decisions, the earlier patch checks and a note on the two diagnostic snapshots. The 20 cell values in docs/history are search references. The release check still requires the underlying suite. The author archive holds the original drafts separately from the public candidate.
+
+## 2026-12-24 FAC candidate v2, unreleased
+
+Added the 48 P2-a trials, remaining 20 battery stream sets, five independent derivation-check commands and warnings, the Day 3 edit counts and the pinned KEMTLS inventory. Flagged a rounding correction in Table 6. Removed two superseded battery tables from the candidate. The input snapshot remains unchanged. Table 19 is still missing.
+
+## 2026-12-24 FAC candidate v1, unreleased
+
+Added selected historical records, six edit recipes, model hashes, reproducible comparison scripts and follow-up plans. Preserved current static outputs. Split private archives from review material. Release status now checks integrity and the two missing evidence series separately. See docs/coverage.md for the open items.
+
 # Changelog
 
 ## 2026-12-22

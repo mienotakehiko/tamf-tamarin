@@ -1,0 +1,17 @@
+{
+  "variant": "A_raw",
+  "budget_s": 60,
+  "rep": 1,
+  "status": "timeout",
+  "verified": false,
+  "falsified": false,
+  "exit_code": 124,
+  "elapsed_s": 61.404003831,
+  "maxrss_kib": 1762680,
+  "proof_steps": null,
+  "spthy": "$HOME/rev079-work/rev079-p2a-kit/models/A_raw.spthy",
+  "stdout_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/A_raw-60s-rep1.stdout",
+  "stderr_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/A_raw-60s-rep1.stderr",
+  "time_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/A_raw-60s-rep1.time.txt",
+  "command_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/A_raw-60s-rep1.command.txt"
+}

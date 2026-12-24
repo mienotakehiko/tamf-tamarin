@@ -1,0 +1,36 @@
+series	variant	heuristic	limit_s	n	verified	timeout	invalid	median_wall_s	median_peak_rss_gib	median_max_live_gib	median_oldest_live_gib	median_gc_pct
+Table6	A	s	60	3	0	3	0		1.72			
+Table6	A	s	120	3	0	3	0		2.11			
+Table6	A	s	300	3	0	3	0		3.33			
+Table6	A	s	600	3	0	3	0		5.92			
+Table6	B	s	60	3	0	3	0		1.85			
+Table6	B	s	120	3	0	3	0		2.18			
+Table6	B	s	300	3	0	3	0		3.49			
+Table6	B	s	600	3	0	3	0		5.74			
+Table6	C	s	60	3	0	3	0		1.36			
+Table6	C	s	120	3	3	0	0	70.71	1.09			
+Table6	C	s	300	3	3	0	0	71.68	1.27			
+Table6	C	s	600	3	3	0	0	72.26	1.18			
+Table6	D	s	60	3	0	3	0		1.09			
+Table6	D	s	120	3	3	0	0	75.35	1.15			
+Table6	D	s	300	3	3	0	0	75.61	1.19			
+Table6	D	s	600	3	3	0	0	77.07	1.29			
+Day55_separate	A	s	300	3	0	3	0		3.30			
+Day55_separate	B	s	300	3	0	3	0		3.21			
+Day55_separate	C	s	300	3	3	0	0	73.21	1.36			
+Day55_separate	D	s	300	3	3	0	0	81.79	1.27			
+Table7	A	s	300	3	0	3	0	297.81	4.89			
+Table7	A	S	300	3	0	3	0	298.07	5.14			
+Table7	A	c	300	3	0	3	0	296.43	4.87			
+Table7	A	C	300	3	0	3	0	295.39	5.09			
+excluded_p	A	p	300	3	0	0	3					
+Table7	C	s	300	3	3	0	0	58.40	1.02			
+Table7	C	S	300	3	0	3	0	297.22	21.22			
+Table7	C	c	300	3	0	3	0	295.63	22.08			
+Table7	C	C	300	3	0	3	0	294.96	8.07			
+excluded_p	C	p	300	3	0	0	3					
+Table8	A	s	300	1	0	1	0		3.96	2.65	1.33	22.4
+Table8	C	s	300	1	1	0	0		1.06	0.79	0.40	20.3
+Table8	C	S	300	3	0	3	0		16.17	11.71	6.04	32.2
+Table8	C	c	300	3	0	3	0		18.55	11.28	6.88	30.7
+Table8	C	C	300	1	0	1	0		7.29	4.69	2.43	33.3

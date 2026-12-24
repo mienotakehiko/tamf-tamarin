@@ -1,0 +1,1 @@
+/usr/bin/time -v -o $HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/B_raw_priority-120s-rep3.time.txt timeout --kill-after=5s 120s tamarin-prover --diff --prove --heuristic=s --stop-on-trace=dfs --derivcheck-timeout=30 $HOME/rev079-work/rev079-p2a-kit/models/B_raw_priority.spthy +RTS -N2 -RTS 

@@ -1,0 +1,75 @@
+{
+  "raw_path": "models/B_raw_priority.spthy",
+  "carrier_path": "models/D_state_priority.spthy",
+  "expected_rules": [
+    "Setup",
+    "RegisterPre1",
+    "DecryptPre1",
+    "RegisterPre2",
+    "DecryptPre2",
+    "IssueChallenge",
+    "RegisterPost1",
+    "DecryptPost1",
+    "RegisterPost2",
+    "DecryptPost2",
+    "Finish"
+  ],
+  "rules": [
+    {
+      "rule": "Setup",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "RegisterPre1",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "DecryptPre1",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "RegisterPre2",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "DecryptPre2",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "IssueChallenge",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "RegisterPost1",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "DecryptPost1",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "RegisterPost2",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "DecryptPost2",
+      "diffs": [],
+      "status": "OK"
+    },
+    {
+      "rule": "Finish",
+      "diffs": [],
+      "status": "OK"
+    }
+  ],
+  "overall": "PASS"
+}

@@ -1,0 +1,205 @@
+import json, os, re, glob, sys
+from pathlib import Path
+
+ROOT = Path('RESULT_ROOT')
+PARSED = ROOT / 'tamf_eval_package' / 'parsed'
+LOGS = ROOT / 'tamf_eval_package' / 'logs'
+TLS = ROOT / 'c1_tls_replay'
+OUT = ROOT / 'rev025_metrics'
+OUT.mkdir(exist_ok=True)
+
+
+def read_json(path):
+    with open(path, 'r', encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def read_text(path):
+    try:
+        return Path(path).read_text(encoding='utf-8', errors='ignore')
+    except FileNotFoundError:
+        return ''
+
+
+def parse_mmss(s):
+    s = str(s).strip()
+    if not s:
+        return None
+    if s.count(':') == 1:
+        m, sec = s.split(':')
+        return int(m) * 60 + float(sec)
+    if s.count(':') == 2:
+        h, m, sec = s.split(':')
+        return int(h) * 3600 + int(m) * 60 + float(sec)
+    try:
+        return float(s)
+    except Exception:
+        return None
+
+
+def count_occ(text, marker):
+    return text.count(marker)
+
+
+def extract_peak_mb(text):
+    m = re.search(r'Maximum resident set size \(kbytes\):\s*([0-9]+)', text)
+    if not m:
+        return None
+    return round(int(m.group(1)) / 1024.0, 2)
+
+
+def extract_elapsed_sec(text):
+    m = re.search(r'Elapsed \(wall clock\) time .*?:\s*([0-9:.]+)', text)
+    if not m:
+        return None
+    return parse_mmss(m.group(1))
+
+
+def parse_postauth_steps(out_text):
+    rows = []
+    for line in out_text.splitlines():
+        m = re.search(r'\s*([A-Za-z0-9_]+) \((?:all-traces|exists-trace)\): verified \(([0-9]+) steps\)', line)
+        if m:
+            rows.append({'lemma': m.group(1), 'steps': int(m.group(2))})
+    return rows
+
+
+def parse_spthy_inventory(path):
+    txt = read_text(path)
+    rules = re.findall(r'^rule\s+([A-Za-z0-9_]+):', txt, flags=re.M)
+    lemmas = re.findall(r'^lemma\s+([A-Za-z0-9_]+)', txt, flags=re.M)
+    return rules, lemmas
+
+
+def build_notion_metrics():
+    notion = read_json(PARSED / 'review_round2_notion_results.json')
+    structural = {row['benchmark']: row for row in read_json(PARSED / 'review_round2_structural_metrics_precise.json')}
+    grouped = {}
+    for row in notion:
+        grouped.setdefault(row['benchmark'], {})[row['condition']] = row
+    out = []
+    for bench, conds in sorted(grouped.items()):
+        rec = {'benchmark': bench, 'conditions': {}, 'structural': structural.get(bench, {})}
+        for cond, row in conds.items():
+            stderr = read_text(row['stderr_log'])
+            stdout = read_text(row['stdout_log'])
+            oracle_calls = count_occ(stderr, 'END Oracle call')
+            sat_steps = count_occ(stderr, '[Saturating Sources] Step')
+            rec['conditions'][cond] = {
+                'status': row['status'],
+                'wall_clock_sec': parse_mmss(row['wall_clock']),
+                'peak_memory_mb': row.get('peak_memory_mb'),
+                'oracle_calls': oracle_calls,
+                'saturating_steps': sat_steps,
+                'lemma_count': len(row.get('lemma_results', [])),
+                'stdout_lines': len(stdout.splitlines()),
+                'stderr_lines': len(stderr.splitlines()),
+            }
+        out.append(rec)
+    with open(OUT / 'notion_metrics.json', 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2)
+
+
+def build_protocol_metrics():
+    protocol_results = read_json(PARSED / 'protocol_results.json')
+    transfer_metrics = {row['case']: row for row in read_json(PARSED / 'protocol_transfer_metrics.json')}
+    parse_results = {row['benchmark']: row for row in read_json(PARSED / 'protocol_parse_results.json')}
+    out = []
+    for row in protocol_results:
+        case = row['benchmark']
+        tm = transfer_metrics.get(case, {})
+        pr = parse_results.get(case, {})
+        out.append({
+            'case': case,
+            'display_name': tm.get('display_name', case),
+            'verified_wall_clock_sec': parse_mmss(row['wall_clock']),
+            'verified_peak_memory_mb': row.get('peak_memory_mb'),
+            'parse_wall_clock_sec': parse_mmss(pr.get('wall_clock')) if pr else None,
+            'parse_peak_memory_mb': pr.get('peak_memory_mb') if pr else None,
+            'new_rules': tm.get('new_rules'),
+            'new_lemmas': tm.get('new_lemmas'),
+            'manual_edit_events': tm.get('manual_edit_events'),
+            'adaptation_cost_minutes': tm.get('adaptation_cost_minutes'),
+            'oracle_retuning': tm.get('oracle_retuning'),
+            'oracle_retuning_note': tm.get('oracle_retuning_note'),
+            'reused_modules': tm.get('reused_modules', []),
+        })
+    with open(OUT / 'protocol_metrics.json', 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2)
+
+
+def build_tls_focus_metrics():
+    out = {'postauth': {}, 'keyupdate': {}}
+    # Post-auth family
+    for cond in ['raw', 'state', 'oracle', 'full']:
+        prefix = {
+            'raw': 'tls13_postauth_raw_focus',
+            'state': 'tls13_postauth_state_focus',
+            'oracle': 'tls13_postauth_oracle_focus',
+            'full': 'tls13_postauth_full_focus',
+        }[cond]
+        spthy = TLS / f'{prefix}.spthy'
+        out_file = TLS / f'{prefix}.out'
+        err_file = TLS / f'{prefix}.err'
+        rules, lemmas = parse_spthy_inventory(spthy)
+        out_txt = read_text(out_file)
+        err_txt = read_text(err_file)
+        pt = re.search(r'processing time:\s*([0-9.]+)s', out_txt)
+        out['postauth'][cond] = {
+            'rules': rules,
+            'lemmas': lemmas,
+            'processing_time_sec': float(pt.group(1)) if pt else None,
+            'peak_memory_mb': extract_peak_mb(err_txt),
+            'guidance_events': count_occ(err_txt, 'END Tactic call'),
+            'proof_steps': parse_postauth_steps(out_txt),
+        }
+    # Keyupdate family
+    mapping = {
+        'raw': ('tls13_keyupdate_raw_focus.spthy', 'tls13_keyupdate_raw_focus.out', 'tls13_keyupdate_raw_focus.err', 'tls13_keyupdate_raw_focus.poll.log'),
+        'state': ('tls13_keyupdate_state_focus.spthy', 'tls13_keyupdate_state_focus.out', 'tls13_keyupdate_state_focus.err', 'tls13_keyupdate_state_focus.poll.log'),
+        'oracle': ('tls13_keyupdate_oracle_focus.spthy', 'tls13_keyupdate_oracle_focus.out', 'tls13_keyupdate_oracle_focus.err', 'tls13_keyupdate_oracle_focus.poll.log'),
+        'full': ('tls13_keyupdate_full_focus.spthy', 'keyupdate_full_focus.out', 'keyupdate_full_focus.err', None),
+    }
+    for cond, files in mapping.items():
+        spthy, out_name, err_name, poll_name = files
+        rules, lemmas = parse_spthy_inventory(TLS / spthy)
+        out_txt = read_text(TLS / out_name)
+        err_txt = read_text(TLS / err_name)
+        poll_txt = read_text(TLS / poll_name) if poll_name else ''
+        pt = re.search(r'processing time:\s*([0-9.]+)s', out_txt)
+        out['keyupdate'][cond] = {
+            'rules': rules,
+            'lemmas': lemmas,
+            'processing_time_sec': float(pt.group(1)) if pt else None,
+            'peak_memory_mb': extract_peak_mb(err_txt),
+            'elapsed_sec': extract_elapsed_sec(err_txt),
+            'guidance_events': count_occ(err_txt, 'END Tactic call'),
+            'signal9': 'signal 9' in err_txt.lower(),
+            'poll_points': len([ln for ln in poll_txt.splitlines() if ln.strip()]),
+            'stable_completed_run': bool(pt) and ('signal 9' not in err_txt.lower()),
+        }
+    with open(OUT / 'tls_focus_metrics.json', 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2)
+
+
+def build_summary():
+    notion = read_json(OUT / 'notion_metrics.json')
+    protocol = read_json(OUT / 'protocol_metrics.json')
+    tls = read_json(OUT / 'tls_focus_metrics.json')
+    summary = {
+        'notion_benchmarks': len(notion),
+        'protocol_cases': len(protocol),
+        'postauth_al3_ready': True,
+        'keyupdate_al3_ready': all(v.get('stable_completed_run') for v in tls['keyupdate'].values()),
+        'keyupdate_notes': tls['keyupdate'],
+    }
+    with open(OUT / 'summary.json', 'w', encoding='utf-8') as fh:
+        json.dump(summary, fh, ensure_ascii=False, indent=2)
+
+
+if __name__ == '__main__':
+    build_notion_metrics()
+    build_protocol_metrics()
+    build_tls_focus_metrics()
+    build_summary()
+    print(str(OUT))

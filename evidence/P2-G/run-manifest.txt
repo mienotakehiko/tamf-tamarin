@@ -1,0 +1,15 @@
+experiment=B4_targeted_per_gc
+plan=full
+started_utc=2026-07-25T01:56:53Z
+hostname=HOST
+tamarin=Compiled at: 2026-03-08 10:05:47.616272992 UTC
+tamarin_bin=$HOME/.local/bin/tamarin-prover
+budget_s=300
+derivcheck_s=30
+rts_cores=2
+rts_stats=-S<per-run-file>
+min_mem_gib=26
+cells=C_state_carrier:s:1 C_state_carrier:S:1 C_state_carrier:S:2 C_state_carrier:S:3 C_state_carrier:c:1 C_state_carrier:c:2 C_state_carrier:c:3 C_state_carrier:C:1 A_raw:s:1
+36df99c9f789af730b61b2d3ae4c9b12cf3a918fd808454dd7a5767040df515a  $HOME/rev092-work/phase2_B4_targeted_gc_v1/models/A_raw.spthy
+2cd6fb98e5cb9d3508ee4e4fd6d91432bbae6a1f662327ecfc214233d14f36b4  $HOME/rev092-work/phase2_B4_targeted_gc_v1/models/C_state_carrier.spthy
+e2c5fbf53d7343622a89223347edeb11895ab00b52a461964155a47718d1efe0  scripts/run_targeted_gc.sh

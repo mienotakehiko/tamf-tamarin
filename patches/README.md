@@ -1,28 +1,18 @@
-# Patches
+# Six edits on pinned upstream trees
 
-The manuscript measures two encodings of one change in KEMTLS-TLS13Tamarin at
-commit `627744491482c497f853f69681dc67135ffa5e30`. The change adds the context
-tuple `<'kdf_context', ess, nc, ns>` to the handshake.
+Run `bash scripts/fetch_external.sh` then `python3 scripts/materialize_variants.py` in a clean repository root. The script reads [edits.json](edits.json), verifies every input, applies edits to fresh copies and checks all generated hashes and [reference results](checks.json). It never modifies an upstream clone. The output is local to `work/variants/`. Pass a fresh `--out` if that path already exists.
 
-| File | Encoding | Reported size |
-|---|---|---|
-| `kemtls-kdfctx-flat.patch` | new fact `KdfContext` on the rules of client and server | client 57 changed lines and 21 hunks without context, server 65 changed lines and 21 hunks |
-| `kemtls-kdfctx-structured.patch` | new field `kdf_ctx` in `state.m4i` | 5 changed lines and 5 hunks without context per hotspot, 6 added lines in 3 files in total |
+| Variant | Target | Files | Added | Removed | U0 | U3 |
+|---|---|---:|---:|---:|---:|---:|
+| client_flat | PL-1 | 1 | 38 | 19 | 21 | 16 |
+| client_structured | PL-1 | 2 | 5 | 0 | 5 | 5 |
+| server_flat | PL-1 | 1 | 44 | 21 | 21 | 17 |
+| server_structured | PL-1 | 2 | 5 | 0 | 5 | 5 |
+| structured | P2-K and M-A1, both sides | 3 | 6 | 0 | 6 | 6 |
+| tls_structured | P2-T and M-A2, both sides | 3 | 6 | 0 | 6 | 6 |
 
-**The patch files are not yet in this tree.** A reader needs them to check the
-reported sizes and the static check of the manuscript.
+The flat client adds 19 fact occurrences and rewrites 19 lines with a comma. The flat server adds 21 occurrences and rewrites 21 lines. Two closing brackets move to lines of their own, so 21 + 42 + 2 gives 65. The four single edits reproduce Table 15 and Table 16. Both structured endpoints share the same four edits to the state definition. Applying the two patches in sequence would attempt those edits twice.
 
-Once the files are here, the following commands regenerate the numbers.
+The baseline state has 32 fields and the combined KEMTLS state has 33. The writer is `client_recv_server_hello`. The 12-rule client file keeps the same SessionKey line. L3 covers the net counts of In, Out, !Ltk and Fr. These are syntactic checks.
 
-```bash
-git -C external/kemtls-tls13tamarin apply --numstat ../../patches/kemtls-kdfctx-flat.patch
-git -C external/kemtls-tls13tamarin apply --numstat ../../patches/kemtls-kdfctx-structured.patch
-python3 scripts/check_patch.py \
-    --flat patches/kemtls-kdfctx-flat.patch \
-    --structured patches/kemtls-kdfctx-structured.patch \
-    --only client_basic.m4i --only state.m4i
-```
-
-A patch in unified diff format repeats lines of the upstream files.
-KEMTLS-TLS13Tamarin ships no licence file. Ask its authors before you publish
-patches that contain their lines.
+The distributed edits describe original line numbers, punctuation operations and new content. They omit upstream context lines. The local .patch files are regenerated with Git and may have different headers and order from the archived patches. The immutable identifiers for the original patches and the modified files are in edits.json. Keep the local diffs, upstream trees and generated theories out of version control. Draft 21 also uses the archived normalizer for both generated theories.

@@ -24,44 +24,41 @@ TAMF is a set of conventions and checks for the reuse of attacker models in the
 TAMF changes neither Tamarin nor its proof procedure, and it proves no new
 security property.
 
-## What this repository holds today
+## FAC candidate, 24 December 2026
 
-The paper names, for every experiment, the directory that holds its records.
-`python3 scripts/release_check.py` prints the directories that are still empty.
+**Candidate v4.** All 209 attempts in the trial-based series of Table 5 are documented, including six invalid ranking attempts. Table 19 has its own denominator of 20 cells. The [initial results](measurements/notions/runs.tsv) now have matching model files, lemma lists, commands, logs and times. Later repeats survive as [100 JSON observations](measurements/notions/repeats.tsv) with less detail. See [Table 19 methods](measurements/notions/README.md), [archive history](docs/history/README.md) and [edits for author review](docs/revision_notes.md). Archive checks do not rerun proofs. The later A2–B4 work and publication are pending.
+ 
+| Experiment | Records in this tree |
+|---|---|
+| Static audits, inventory, correspondence and adaptation | Original fixed-source outputs under measurements/ |
+| Table 6 | 48 runs under [four budgets](measurements/ablation/runs.tsv), plus a separate 12-run session |
+| Tables 7 and 8 | 30 battery entries, 30 stream sets, nine complete per-GC records |
+| Table 10 | 48 source-assisted labels, decision trace and kappa report |
+| Tables 14–16 | Six hash-checked edit recipes in patches/, four single and two combined |
+| Table 17 | 90 PL-1 results with warnings, plus five separate [diagnostics](evidence/PL-1/derivcheck180/) |
+| Table 18 | 16 P2-K, eight P2-T, two M-A1 and six M-A2 records |
+| Table 19 | [20 initial cells](measurements/notions/table19.tsv), 40 timing repeats and 60 separate memory/status observations |
 
-| Experiment of the paper | Directory | State in this tree |
-|---|---|---|
-| Audit rules R1 to R4 on three repositories | `measurements/audit/` | complete, regenerates from the public sources |
-| Rule name detector R1_v2 (P2-A) | `measurements/audit/` | complete, regenerates from the public sources |
-| Lemma inventory | `measurements/inventory/` | complete, regenerates from the public sources |
-| Distance between draft 21 and KEMTLS | `measurements/adaptation/` | complete, regenerates from the public sources |
-| Correspondence of the benchmark variants | `measurements/ablation/` | complete, regenerates from `models/` |
-| Heuristic experiment (30 runs) | `measurements/robustness-battery/` | summary of all runs and reports, no raw logs |
-| State ablation over four time limits (48 runs) | `measurements/ablation/` | **records not yet in this tree** |
-| Manual classification of 48 files | `measurements/labels/` | **records not yet in this tree** |
-| Five easy notions and the oracle | `measurements/notions/` | **models and records not yet in this tree** |
-| Flat and structured patches | `patches/` | **patch files not yet in this tree** |
-| Helper lemma regression (PL-1) | `evidence/PL-1/` | **records not yet in this tree** |
-| Trace of the garbage collector (P2-G) | `evidence/P2-G/` | **records not yet in this tree** |
-| KEMTLS security lemmas (P2-K) | `evidence/P2-K/` | **records not yet in this tree** |
-| Draft 21 security lemmas (P2-T) | `evidence/P2-T/` | **records not yet in this tree** |
-| Matched configuration (M-A1, M-A2) | `evidence/matched-config/` | **records not yet in this tree** |
+Read [coverage](docs/coverage.md), [settings](docs/artifact-metadata.md) and [the evidence manifest](evidence/EVIDENCE_MANIFEST.md). The offline checks below do not run a proof.
 
-A reader can therefore check every static number of the paper today. The
-dynamic numbers of the rows in bold rest on records that the author still has
-to add.
+```bash
+python3 scripts/release_check.py --integrity-only
+python3 scripts/release_check.py   # expected status 0 on the unmodified candidate
+python3 scripts/check_notions.py   # recompute the Table 19 figures
+```
+
+Use the extracted candidate root for local checks. The public branch may be older. Keep the original private archive outside this repository.
 
 ## Check the static numbers (no Tamarin)
 
-Requirements: git, m4 and Python 3.8 or later. No Python package is needed.
+Requirements: git, m4 and Python 3.10 or later. No Python package is needed.
 
 ```bash
-git clone https://github.com/mienotakehiko/tamf-tamarin.git
-cd tamf-tamarin
 python3 tests/test_tools.py          # 17 self tests, a few seconds
 bash scripts/fetch_external.sh       # three public repositories at pinned commits
 bash scripts/reproduce_static.sh     # regenerates measurements/ and reruns the tests
-git status --short measurements      # prints nothing when all numbers reproduce
+sha256sum --quiet -c SHA256SUMS      # no output if all listed bytes match
+python3 scripts/materialize_variants.py  # six edits and nine expanded theories
 ```
 
 `scripts/fetch_external.sh` only clones and checks out. The pinned commits are
@@ -82,39 +79,9 @@ in [`external/frozen-commits.txt`](external/frozen-commits.txt).
 | Correspondence of A with C and of B with D, 11 rules each | `scripts/verify_correspondence.py` | `measurements/ablation/correspondence_*.json` |
 | Heuristic experiment, medians of 8 cells | `tests/test_tools.py` | `measurements/robustness-battery/runs/summary.tsv` |
 
-## Rerun the dynamic experiments (Tamarin needed)
+## Author workflow
 
-The paper used Tamarin 1.12.0 with Maude 3.4 on one host with Linux under the
-Windows Subsystem for Linux. The security lemma runs need more than 40 GiB of
-memory.
-
-```bash
-python3 scripts/run_ablation.py --dry-run     # prints the 48 commands
-bash scripts/run_battery.sh                   # heuristic experiment
-python3 scripts/run_bounded.py --label P2-K --variant baseline \
-    --theory PATH/all.spthy --lemma secret_session_keys \
-    --time-limit-h 4 --heap-gib 40 --reps 3 --out-dir evidence/P2-K
-```
-
-A bounded run proves one lemma and assumes every earlier lemma with the
-annotation `reuse` that the lemma does not hide. `scripts/lemma_inventory.py`
-counts these lemmas. State the count next to every outcome.
-
-## Layout
-
-```
-scripts/        audit tools, inventory, correspondence check, drivers, release check
-registry/       attacker rule name patterns per protocol family (for R1_v2)
-models/         the four variants A to D of the bounded benchmark
-oracle/         oracle program with an optional log of its calls
-measurements/   outputs of the static tools and of the heuristic experiment
-evidence/       records of the bounded runs (see the table above)
-patches/        flat and structured patches (see the table above)
-preregistration/ plan of the heuristic experiment and labeling protocol
-external/       pinned commits of the three public repositories
-tests/          self tests of the static tools
-docs/           expected results, external sources, settings of the runs
-```
+The [Japanese guide](START_HERE_JA.md) covers offline checks and the A2 pilot, later experiments, review steps and Git staging. No new experiment is counted in a historical ledger. Use a new directory under work/ for fresh runs. The bounded-run results are conditional on earlier reuse lemmas.
 
 ## Known limits of the audit rules
 

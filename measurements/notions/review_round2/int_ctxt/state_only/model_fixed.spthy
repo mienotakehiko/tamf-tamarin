@@ -1,0 +1,49 @@
+// Review round 2: reusable state abstraction for INT-CTXT.
+theory INTCTXT_symmetric_aead_state_only_v3
+begin
+builtins: symmetric-encryption
+functions: tag/2
+
+rule Setup:
+  [Fr(~kE), Fr(~kT)]
+  --[OnlyOnce(), Setup($A)]->
+  [!Kenc($A, ~kE), !Ktag($A, ~kT)]
+
+rule Sender_encrypt:
+  [Fr(~m_s), Fr(~n_s), !Kenc($A, kE), !Ktag($A, kT)]
+  --[CipherIssued(senc(<<~m_s, ~n_s>, tag(<~m_s, ~n_s>, kT)>, kE)), Secret(<~m_s, ~n_s>), Role('Sender')]->
+  [Out(senc(<<~m_s, ~n_s>, tag(<~m_s, ~n_s>, kT)>, kE)), St_Aead('issued', senc(<<~m_s, ~n_s>, tag(<~m_s, ~n_s>, kT)>, kE), <~m_s, ~n_s>)]
+
+rule Oracle_encrypt:
+  [In(payload_o), !Kenc($A, kE), !Ktag($A, kT)]
+  --[OracleQuery(payload_o), OracleCipherIssued(senc(<payload_o, tag(payload_o, kT)>, kE))]->
+  [Out(senc(<payload_o, tag(payload_o, kT)>, kE)), St_Aead('oracle', senc(<payload_o, tag(payload_o, kT)>, kE), payload_o)]
+
+rule Receiver_verify_sender:
+  [In(c), St_Aead('issued', c, payload)]
+  --[VerifiedCipher(c), Authentic(payload)]->
+  []
+
+rule Receiver_verify_oracle:
+  [In(c_o), St_Aead('oracle', c_o, payload_o)]
+  --[OracleVerifiedCipher(c_o)]->
+  [St_Aead('oracle', c_o, payload_o), St_Flag('oracle_verified', c_o)]
+
+rule Intctxt_witness:
+  [St_Aead('issued', c_s, payload_s), St_Aead('oracle', c_o, payload_o), St_Flag('oracle_verified', c_o)]
+  --[Notequalvalue(<c_s, c_o>), ForeignCipherPair(<c_s, c_o>)]->
+  []
+
+restriction OnlyOnceRestriction:
+  "All #i #j. OnlyOnce() @ #i & OnlyOnce() @ #j ==> #i = #j"
+
+lemma intctxt_value_notequal:
+  "All #i #j x. Notequalvalue(x)@#i & Notequalvalue(x)@#j ==> #i = #j"
+
+lemma ciphertext_integrity:
+  "All c #i. VerifiedCipher(c)@#i ==> (Ex #j. CipherIssued(c)@#j & #j < #i)"
+
+lemma payload_secrecy:
+  "All p #i. Secret(p)@#i ==> not (Ex #j. K(p)@#j)"
+
+end

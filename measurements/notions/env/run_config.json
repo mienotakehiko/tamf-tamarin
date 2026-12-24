@@ -1,0 +1,19 @@
+{
+  "default_timeout_sec": 3600,
+  "protocol_timeout_sec": 7200,
+  "tamarin_command": "tamarin-prover",
+  "time_command": "/usr/bin/time -v",
+  "default_heuristic": null,
+  "oracle_heuristic_flag": "O",
+  "status_detection": {
+    "verified_pattern": "verified",
+    "falsified_pattern": "falsified"
+  },
+  "loc_policy": {
+    "skip_empty_lines": true,
+    "skip_double_slash_comments": true,
+    "skip_block_comments": false
+  },
+  "manual_edits_policy": "count rows in adaptation_log.csv",
+  "adaptation_cost_policy": "sum minutes column in adaptation_log.csv"
+}

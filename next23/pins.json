@@ -1,0 +1,131 @@
+{
+  "commit": "627744491482c497f853f69681dc67135ffa5e30",
+  "m4_sha256": {
+    "at_most_of.m4i": "81ef1c06614e3cbad92bb578d27328041a83f402ed458da41a46b743ac90ee9e",
+    "lemmas/all.m4": "63703f3a1d2c0838a5ffc0c28adbcaa46d4ef2f19d0c3c3fe8e8fb13b7243314",
+    "lemmas/all_lemmas.m4i": "7fa6541356cef20073fc87d387d648f1ca2c11945967e6eacaf2068be73388fd",
+    "lemmas/auth_helpers.m4": "7c4bd6bcb78af8f9ce3c6d76fbfd388f6c23b8832c75fdc2eb0ddf121d89ea15",
+    "lemmas/includes/authentication.m4i": "bb0be644009433bd1f3a9d1f2d10f8f6cf009adde38b97aaf1c5544049290cc7",
+    "lemmas/includes/derive.m4i": "fbd79fb45380e9dd9c2f3ceb31d2432b4c08dbec6cc82bfae9c561e3f45983af",
+    "lemmas/includes/experiments.m4i": "fe317b4e887642011df67fb3f32a1389403c4af45f6c7952d96d32c3f3cf1bcb",
+    "lemmas/includes/invariants.m4i": "39c32ce2721f6e4b37fe7ab4d60a05426f28fca148c8da793f95e52e421838e1",
+    "lemmas/includes/kems.m4i": "13feabe1dd61694f59cbbe85703cecab2a73177628992be6f958988a1ff269d5",
+    "lemmas/includes/ku.m4i": "a8f055800adcee7845fdb92060744bf2cdf5a5432ff56a9bf1e2d4c608cba4a6",
+    "lemmas/includes/matching.m4i": "4a55930c4d07ffa1c39b5b324b214dd80e2f3e084ea545816b98c0468acedfd5",
+    "lemmas/includes/nonces.m4i": "7b48d9118d4baeabf858fcb50fe8c1c98afde6aad9b1de876295c189c8340c6e",
+    "lemmas/includes/properties.m4i": "6edaa7e1f2b73ade26efc4b4e6bfb3544b3fbf3952219e1fa465fe54ae8d4c1c",
+    "lemmas/includes/secrets.m4i": "976521c70763ec8cfdd16d854c71b9b38cb4317d9e134afd2e8170175ddfe9d7",
+    "lemmas/includes/sources.m4i": "0e4c82e7dba36d49b9091ee70024cc24bc40c3be0bfbd4340987a4da064270f4",
+    "lemmas/includes/uniqueness.m4i": "461feefc85654ae7725b4b8e4ef239fe50936edc1147f37b395743bb981492a4",
+    "lemmas/invariants.m4": "1d495f4e0d9d294e71f41871c65e31875b824a57da7b0aa3e352a3f29f0d321c",
+    "lemmas/kem_chal.m4": "830473eae10797c8be32c64fd5586964286f0c87941a801cca7e291350eccafe",
+    "lemmas/secret_helpers.m4": "852a35a3f68ff9fc146887c6385cd6c1c73c29abff8b8be3ebf09a349150a77a",
+    "lemmas/sources.m4": "c85e0544e6ccafa5fd1fb533d8aeeedb1d0e26e235265ab58cf75c14a72bb7d1",
+    "lemmas/test.m4": "03443092c62e86083a428aac27a5d998c8bd2fc66cd5c49f177aed56e049b030",
+    "lemmas/uniqueness.m4": "98f8f057b31acadbebb67edf00b5384daa534c3c5255061b254af86ed59aca1b",
+    "model/actions.m4i": "3cae70ba3820ad787087f2e31a8916d71c5bb7b3b01b3f6368e4441dbdd21e84",
+    "model/adversary.m4i": "31c635ddec3fcfc8a222998fe42e13e45a8bb0b93ff6bdeacea61d5f5ac29e70",
+    "model/client_basic.m4i": "dda13a8b87e342eaf32006b9e82dffcd74af9d09ad66f4ae6a3aaf56a0c6a350",
+    "model/client_pdk.m4i": "98f81e245fe08adafb898839617b634947c2944ac2ca8b7385978469694c8ee4",
+    "model/client_psk.m4i": "3041195657ff886d87a23b5d3cfd4872934443a18be28d38cf8962ecc80632ed",
+    "model/crypto.m4i": "b9de003beab07770fcf1f05f3bbfe253821489dd52b0142b4c8a0bddf8c7d66a",
+    "model/header.m4i": "5edf4bf0f93c3c7845a845712bdd74fb633ed7216cfd0f477078f972e8e3a7ec",
+    "model/model.m4i": "aa48f49cdbb3a4ee8988f45646b59b98161d27e36b2b456e7781969982721f04",
+    "model/msgs.m4i": "0b29acd2916559241d2cca2539bf847f815addc66b733a5c7c86350d58f4145d",
+    "model/pki.m4i": "c12cbf9e00ef1d1ed25f82715e5a94b17f48300c80b6e8d7b3a183bda422bf4e",
+    "model/post_hs.m4i": "685966c0b024c20ddc6b516f723b4fa958fe8492ef5022b173accd0c15f88245",
+    "model/record.m4i": "f4b5c0c11aa344e75204be46694a1ef898e5861666d8e242156dbea7377cfa13",
+    "model/server_basic.m4i": "dc6f94be866e6cafd0a693f3b853f5c93e3da925b8a3b54ad7dd76f30fbdd33e",
+    "model/server_common.m4i": "a625c5e9797662b617bd1437427689c36bd4fd04422c881e7414cfbc147d29b9",
+    "model/server_pdk.m4i": "bafefcfc825bc887cc84093850d75650a7ae3116efcaa827b1ac86d7039544df",
+    "model/server_psk.m4i": "424f8c2314d692a8dbdcbc9ce93f6d48b39bf167506667d5d6cbb6ca8b9b9516",
+    "model/state.m4i": "5539586ef254db48ce10c758264078ff06368e144eb79a3c547558b5e9ec7ecf",
+    "model/zero_rtt.m4i": "f3c74d3559b8aebfb956cf8b4766b6e43b4c34f61f426575094957af6c432832",
+    "properties.m4": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/reachability.m4": "89a1f9077350b4dffc9761c9228f5dc4007a869679c03c4eae2729c85cf354f7",
+    "tests/sanity-check.m4": "5732cc5a03430f9b8b3618dbace3f8ae8d8dabbe8dc3e28b2c1654ed38627f8f"
+  },
+  "changed": {
+    "baseline": {},
+    "structured": {
+      "model/client_basic.m4i": "a015976bde1cf43de4390da40e87c6a027d4edcf0da4b9da0221fbedcfef3870",
+      "model/server_basic.m4i": "3dfb82a87001f1526d875cd9a4bc5b447aa890f0b9fc7f883b3a66ba496afe3c",
+      "model/state.m4i": "a771b2f662eda6b161576cc8875b3191f6b8334b29ffd3f55a1327e9e7c16174"
+    },
+    "client_flat": {
+      "model/client_basic.m4i": "cb37846405ce11e772e52cd101083a8df10f681e05629ba51bfbb27ce5a00280"
+    },
+    "client_structured": {
+      "model/client_basic.m4i": "a015976bde1cf43de4390da40e87c6a027d4edcf0da4b9da0221fbedcfef3870",
+      "model/state.m4i": "a771b2f662eda6b161576cc8875b3191f6b8334b29ffd3f55a1327e9e7c16174"
+    },
+    "server_flat": {
+      "model/server_basic.m4i": "1cf02d2ebb2a06712df5f9bbb0f35766b9068ff1df2add5205be08d51cc8e5ce"
+    },
+    "server_structured": {
+      "model/server_basic.m4i": "3dfb82a87001f1526d875cd9a4bc5b447aa890f0b9fc7f883b3a66ba496afe3c",
+      "model/state.m4i": "a771b2f662eda6b161576cc8875b3191f6b8334b29ffd3f55a1327e9e7c16174"
+    }
+  },
+  "rules": [
+    "C0",
+    "C1_retry",
+    "S1",
+    "C1",
+    "S2a",
+    "S2b",
+    "S2c",
+    "S2c_req",
+    "S2d",
+    "C2a",
+    "C2b",
+    "C2c",
+    "C2c_req",
+    "C2d",
+    "S2e",
+    "C3_skip_cert",
+    "C3_cert",
+    "C3a",
+    "C3b",
+    "S3",
+    "S3_cert",
+    "S3a",
+    "S3fin",
+    "Send",
+    "Recv",
+    "C0_PDK",
+    "C1_PDK_cert",
+    "C1_PDK_skip_cert",
+    "C1a_PDK",
+    "C2a_PDK",
+    "C2b_PDK",
+    "C2c_PDK",
+    "C2c_PDK_skip_ct",
+    "C2d_PDK",
+    "C3_PDK",
+    "S0_PDK",
+    "S1_PDK_cert",
+    "S1_PDK_no_cert",
+    "S2a_PDK",
+    "S2b_PDK",
+    "S2c_PDK_no_cert",
+    "S2c_PDK_cert",
+    "S2d_PDK",
+    "S3_PDK"
+  ],
+  "sanity": [
+    "exists_pdk_works_nocert",
+    "exists_pdk_works_cert",
+    "exists_reject_pdk"
+  ],
+  "security_sha256": {
+    "baseline": "3df69c018ed1abd16f17f0a89489ad3a6e41414acaf4f4d5bd3cbd1e345e0cff",
+    "structured": "686a379c93a14356c5110f090135965450fd9c2516426fd8a6950c21ab1888ec"
+  },
+  "plan_sha256": "167108f953a56ece639ad18bd6b72115f29eaf651dd1c59ec774c261239faaa8",
+  "oracle_sha256": {
+    "ku_rms.py": "4a869bc8aa2479a57ea405172046a0f2754888b7cd2cfebbebc38236074b700d",
+    "kem_encaps_ordering.py": "934eec7efc67fd99a85920006bef74d21b04725fa157156987dfdf0f825b27fd",
+    "transcript_agreement.py": "b9a1bb017ae93762cb37fcb3de732f2a0a49d285331930aa6948a60f705dc85b"
+  }
+}

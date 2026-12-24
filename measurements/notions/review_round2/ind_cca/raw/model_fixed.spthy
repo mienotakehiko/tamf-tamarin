@@ -1,0 +1,52 @@
+// Reviewed IND-CCA scaffold for Tamarin executability.
+// Revision round 1: raw condition.
+theory INDCCA_asymmetric_encryption_raw_v2
+begin
+builtins: asymmetric-encryption
+
+rule Setup:
+  [Fr(~ltk)]
+  --[OnlyOnce(), Setup($A, pk(~ltk))]->
+  [!Ltk($A, ~ltk), !Pk($A, pk(~ltk))]
+
+rule Get_pk:
+  [!Pk(A, pkA)] --> [Out(pkA)]
+
+rule Attacker_make_ciphertext:
+  [Fr(~m_o), !Pk($A, pkA)]
+  --[OracleSeed(~m_o)]->
+  [Out(aenc(<$O, ~m_o>, pkA)), Raw_OracleSeedCipher(aenc(<$O, ~m_o>, pkA), ~m_o, pkA)]
+
+rule Sender_encrypt:
+  [Fr(~m_s), !Pk($A, pkA)]
+  --[Send($A, aenc(<$A, ~m_s>, pkA)), Secret(~m_s), Role('Sender')]->
+  [Out(aenc(<$A, ~m_s>, pkA)), Raw_ChallengePlain(~m_s), Raw_ChallengeCipher(aenc(<$A, ~m_s>, pkA), ~m_s, pkA)]
+
+rule Encrypt_attacker_query:
+  [Raw_OracleSeedCipher(c_o, m_o, pkA)]
+  --[OracleQueryCipher(c_o)]->
+  [Out(c_o), Raw_OracleCipher(c_o, m_o, pkA)]
+
+rule Decryption_Oracle:
+  [In(c_o), Raw_OracleCipher(c_o, m_o, pkA)]
+  --[OracleDecrypt(c_o)]->
+  [Raw_OracleDecrypt(c_o, m_o, pkA)]
+
+rule Cca_witness:
+  [Raw_ChallengeCipher(c_ch, m_s, pkA), Raw_OracleDecrypt(c_o, m_o, pkA)]
+  --[Notequalvalue(<m_s, m_o>), Secretmessage(m_s), DistinctCipherPair(<c_ch, c_o>)]->
+  []
+
+restriction OnlyOnceRestriction:
+  "All #i #j. OnlyOnce() @ #i & OnlyOnce() @ #j ==> #i = #j"
+
+lemma indcca_value_notequal:
+  "All #i #j x. Notequalvalue(x)@#i & Notequalvalue(x)@#j ==> #i = #j"
+
+lemma cca_sender_secret:
+  "All n #i. Secret(n)@#i ==> not (Ex #j. K(n)@#j)"
+
+lemma cca_challenge_plaintext_secret:
+  "All m #i. Secretmessage(m)@#i ==> not (Ex #j. K(m)@#j)"
+
+end

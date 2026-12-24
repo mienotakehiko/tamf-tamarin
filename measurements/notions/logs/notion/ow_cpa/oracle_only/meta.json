@@ -1,0 +1,31 @@
+{
+  "suite": "notion",
+  "benchmark": "ow_cpa",
+  "condition": "oracle_only",
+  "status": "verified",
+  "spthy_path": "./review_round2/ow_cpa/oracle_only/model_fixed.spthy",
+  "lemma_list_path": "./review_round2/ow_cpa/oracle_only/lemmas.txt",
+  "oracle_path": "oracles/ow_cpa/myoracle.py",
+  "timeout_sec": 3600,
+  "command": "/usr/bin/time -v timeout 3600s tamarin-prover ./review_round2/ow_cpa/oracle_only/model_fixed.spthy --heuristic=O --oraclename=oracles/ow_cpa/myoracle.py --prove=ow_value_notequal --prove=secret_sender_message --prove=ow_m_secret",
+  "returncode": 0,
+  "peak_memory_mb": 35.39,
+  "wall_clock": "17.36",
+  "stdout_log": "./logs/notion/ow_cpa/oracle_only/stdout.log",
+  "stderr_log": "./logs/notion/ow_cpa/oracle_only/stderr.log",
+  "time_log": "./logs/notion/ow_cpa/oracle_only/time.log",
+  "lemma_results": [
+    {
+      "lemma": "ow_value_notequal",
+      "status": "verified"
+    },
+    {
+      "lemma": "secret_sender_message",
+      "status": "verified"
+    },
+    {
+      "lemma": "ow_m_secret",
+      "status": "verified"
+    }
+  ]
+}

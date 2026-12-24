@@ -1,0 +1,163 @@
+maude tool: 'maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory INDCPA_asymmetric_encryption_oracle_only_v2] Theory loaded
+[Theory INDCPA_asymmetric_encryption_oracle_only_v2] Theory translated
+[Theory INDCPA_asymmetric_encryption_oracle_only_v2] Derivation checks started
+[Theory INDCPA_asymmetric_encryption_oracle_only_v2] Derivation checks ended
+[Theory INDCPA_asymmetric_encryption_oracle_only_v2] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Pk( $A, pkA ) ▶₂ #i
+1: !KU( ~m0_s ) @ #vk.1
+2: !KU( ~m1_s ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (#i < #j)  ∥ (#j < #i)
+1: Raw_ChallengePairPk( m0_s, m1_s, pkA ) ▶₀ #i
+2: Raw_OraclePair( m0_o, m1_o, pkA ) ▶₁ #i
+3: Raw_ChallengePairPk( m0_s, m1_s, pkA.1 ) ▶₀ #j
+4: Raw_OraclePair( m0_o, m1_o, pkA.1 ) ▶₁ #j
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+3
+2
+4
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: Raw_ChallengePairPk( m0_s, m1_s, pkA ) ▶₀ #i
+1: Raw_OraclePair( m0_o, m1_o, pkA ) ▶₁ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~m0_s ) @ #vk.1
+1: !KU( ~m1_s ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (#i < #j)  ∥ (#j < #i)
+1: Raw_OraclePair( m0_o, m1_o, pk(~ltk) ) ▶₁ #i
+2: Raw_ChallengePairPk( ~m0_s, ~m1_s, pkA ) ▶₀ #j
+3: Raw_OraclePair( m0_o, m1_o, pkA ) ▶₁ #j
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+1
+3
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: Raw_OraclePair( m0_o, m1_o, pk(~ltk) ) ▶₁ #i
+1: !KU( ~m0_s ) @ #vk.1
+2: !KU( ~m1_s ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~ltk ) @ #vk.3
+1: !KU( ~m1_s ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~m0_s ) @ #vk.1
+1: !KU( ~m1_s ) @ #vk.2
+2: !KU( ~m0_o ) @ #vk.5
+3: !KU( ~m1_o ) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~ltk ) @ #vk.9
+1: !KU( ~m1_s ) @ #vk.2
+2: !KU( ~m0_o ) @ #vk.5
+3: !KU( ~m1_o ) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+	Command being timed: "timeout 3600s tamarin-prover ./review_round2/ind_cpa/oracle_only/model_fixed.spthy --heuristic=O --oraclename=oracles/ind_cpa/myoracle.py --prove=ind_value_notequal --prove=ind_sender_pair_secret --prove=ind_pair_secret"
+	User time (seconds): 0.90
+	System time (seconds): 0.16
+	Percent of CPU this job got: 8%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 37480
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 25041
+	Voluntary context switches: 2302
+	Involuntary context switches: 199
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,13 @@
+experiment=B1_resource_bounded
+started_utc=2026-07-24T09:22:46Z
+tamarin=Compiled at: 2026-03-08 10:05:47.616272992 UTC
+plan=$HOME/rev092-work/phase2_B1_resource_bounded_v8/plans/stageB_core_repetitions.tsv
+plan_sha256=d20adee805310a52b8ec2f7743e7bb33b2841ac4523330b4467dce73f8aec1a6
+budget_s=14400
+derivcheck_s=30
+heuristic=s
+rts_cores=1
+rts_max_heap_gib=40
+rts_compaction_threshold=20
+d20adee805310a52b8ec2f7743e7bb33b2841ac4523330b4467dce73f8aec1a6  $HOME/rev092-work/phase2_B1_resource_bounded_v8/plans/stageB_core_repetitions.tsv
+6e5b1750fd9af95a5a41180157abe842b67e0686202e818820b6de24813bd9af  $HOME/rev092-work/phase2_B1_resource_bounded_v8/scripts/run_B1_resource_bounded.sh

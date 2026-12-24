@@ -1,0 +1,41 @@
+Derivation checks timed out.
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 10:05:47.616272992 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: $HOME/rev078-work/rev078-artifact-kit/measurements/pl1-variants/client_structured.spthy
+
+  processing time: 36.48s
+  
+  WARNING: 1 wellformedness check failed!
+           The analysis results might be wrong!
+  
+  cert_req_origin (all-traces): verified (6 steps)
+  ekem_source (all-traces): analysis incomplete (1 steps)
+  revltk_source (all-traces): analysis incomplete (1 steps)
+  ephemeral_isnt_ltk (all-traces): analysis incomplete (1 steps)
+  kemencapsulation_origin (all-traces): analysis incomplete (1 steps)
+  kemencap_source (all-traces): analysis incomplete (1 steps)
+  kemencap_source_pk (all-traces): analysis incomplete (1 steps)
+  kemdecap_source_ct (all-traces): analysis incomplete (1 steps)
+  kemdecap_source_sk (all-traces): analysis incomplete (1 steps)
+  client_finished_running (all-traces): analysis incomplete (1 steps)
+  server_finished_running (all-traces): analysis incomplete (1 steps)
+  source_recvstream (all-traces): analysis incomplete (1 steps)
+  source_sendstream (all-traces): analysis incomplete (1 steps)
+  source_auth_status (all-traces): analysis incomplete (1 steps)
+  source_auth_status_peer (all-traces): analysis incomplete (1 steps)
+  unique_nonces_source (all-traces): analysis incomplete (1 steps)
+  unique_running_nonces_source (all-traces): analysis incomplete (1 steps)
+  unique_transcripts (all-traces): analysis incomplete (1 steps)
+  unique_transcripts_running (all-traces): analysis incomplete (1 steps)
+
+==============================================================================

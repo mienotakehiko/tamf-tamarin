@@ -46,6 +46,6 @@ separation appears under `s` and under no other tested ranking.
 The recorded reports use the wording of July 2026. Where their wording of the
 decision rule differs from the table of the plan, the plan holds.
 
-The logs of the single runs are not in this tree.
+All 30 sets of per-trial logs are in [recovered](recovered/coverage.tsv). Each .meta file is accompanied by gzipped stdout and stderr. The legacy proof_search_started field detects output on stdout. See the [interpretation](../../docs/benchmark_audit.md). Use the v3 tables.
 
 `tests/test_tools.py` recomputes the medians above from `runs/summary.tsv`.

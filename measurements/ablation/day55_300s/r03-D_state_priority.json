@@ -1,0 +1,28 @@
+{
+  "repeat": 3,
+  "position": 3,
+  "condition": "D_state_priority",
+  "model": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/D_state_priority.spthy",
+  "status": "completed",
+  "proof_result": "verified",
+  "exit_code": 0,
+  "wall_clock_s": 76.993265694,
+  "maximum_rss_kib": 1328424,
+  "reported_processing_time_s": 79.17,
+  "verified_steps": 1129,
+  "command": [
+    "tamarin-prover",
+    "--diff",
+    "--prove",
+    "--derivcheck-timeout=30",
+    "--heuristic=s",
+    "--stop-on-trace=dfs",
+    "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/D_state_priority.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r03-D_state_priority.stdout",
+  "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r03-D_state_priority.stderr",
+  "time_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r03-D_state_priority.time.txt"
+}

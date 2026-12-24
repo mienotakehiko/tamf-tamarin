@@ -1,3 +1,5 @@
+> Historical plan. See [the label provenance](../measurements/labels/README.md) before interpreting the results. This file contains the answers and must stay out of any second review.
+
 # Blind Labeling Protocol (audit-tool validation)
 
 **Purpose.** Validate the R1–R4 audit classifier against an independent,

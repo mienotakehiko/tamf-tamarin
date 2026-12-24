@@ -1,34 +1,17 @@
-# Records of the dynamic experiments
+# Dynamic evidence
 
-This directory is the place for the records of the runs that need Tamarin.
-A record of one run consists of the command line, the standard output, the
-standard error, the report of GNU time and one line of a summary table.
+Each directory has a runs.tsv ledger. [Source mapping and caveats](../docs/coverage.md) explain the summary excerpts.
 
-| Directory | Experiment | Configuration | Runs | Records in this tree |
-|---|---|---|---|---|
-| `PL-1/` | Four helper lemmas on five model variants | Tamarin 1.12.0 (60 runs) and 1.10.0 (30 runs), derivation check limit 30 s | 90 | not yet |
-| `P2-G/` | Variants A and C with a trace of the garbage collector | time limit 300 s, runtime option `-S` | 9 | not yet |
-| `P2-K/` | Four security lemmas of KEMTLS, baseline and structured variant | heuristic `s`, time limit 4 h, `-N1 -M40G -c20` | 16 | not yet |
-| `P2-T/` | Two security lemmas of draft 21, baseline and structured variant | heuristic `s`, time limit 6 h, `-N1 -M40G -c20`, renaming of `sg` | 8 | not yet |
-| `matched-config/` | M-A1 and M-A2 | as P2-K and P2-T with the time limits exchanged | 8 | not yet |
+| Group | Attempts | Observations |
+|---|---:|---|
+| PL-1 | 90 | 60 on 1.12.0 and 30 on 1.10.0. Selected helper verified in each run with a derivation warning. |
+| P2-G | 9 | One verified and eight timeouts with GHC per-collection traces. |
+| P2-K | 16 | 14 verified with warnings, two heap limits. |
+| P2-T | 8 | Six verified with warnings, two heap limits. |
+| matched-config | 8 | M-A1 two and M-A2 six, all verified with warnings. |
 
-The static outputs of experiment P2-A are in `measurements/audit/`.
+The [five diagnostics](PL-1/derivcheck180/) use an internal 180 s budget with no proof request and are separate from the 90 PL-1 trials. See [the trial directory](../measurements/ablation/runs.tsv) for Table 6.
 
-## Outcome classes
+For the lemma runs, run_id identifies a log stem in logs/. The theory_key refers to the generated file in work/variants/generated/. Per-trial stdout summaries omit the upstream model text. PL-1 has JSON timing and command metadata. The bounded series have GNU time, .meta and stage reports. Heap exhaustion requires both exit 251 and the runtime diagnostic. Do not interpret an inconclusive resource-bound result as verification or falsification.
 
-`VERIFIED`, `FALSIFIED`, `HEAP_LIMIT` and `TIMEOUT`. Earlier records use the
-label `INCONCLUSIVE_RESOURCE_BOUND` for a lemma that reaches the heap limit in
-every repetition. A lemma with this label is open. It is neither proved nor
-refuted.
-
-## What every record set should state
-
-- the Tamarin version and the Maude version,
-- the theory file, the m4 flags and the commit of the model,
-- the selected lemma and the number of earlier `reuse` lemmas in effect
-  (`scripts/lemma_inventory.py`),
-- the heuristic, the limit of the derivation check, the time limit and the
-  runtime options,
-- the host: processor, memory and operating system.
-
-`scripts/run_bounded.py` writes records in this form.
+[Run settings](../docs/artifact-metadata.md) and [medians](../docs/lemma_medians.tsv) supplement these ledgers. The audit P2-A is static. New analyses planned in next23, next14 and next3 have separate outputs.

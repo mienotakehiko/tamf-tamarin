@@ -1,68 +1,76 @@
 #!/usr/bin/env python3
-"""Checks before a release.
-
-The paper names, for every experiment, the directory that holds its records.
-This script lists the directories that are still empty, checks that the
-external sources carry full commit hashes, and checks that SHA256SUMS exists.
-It exits with status 1 as long as a record directory is empty.
-
-Usage:
-    python3 scripts/release_check.py
-"""
-from __future__ import annotations
-
-import pathlib
-import re
-import sys
-
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-RECORDS = {
-    "measurements/ablation": "state ablation over four time limits (48 runs) and correspondence check",
-    "measurements/robustness-battery": "heuristic experiment (30 runs)",
-    "measurements/audit": "audit rules and rule name detector",
-    "measurements/inventory": "lemma inventory",
-    "measurements/adaptation": "distance between draft 21 and KEMTLS",
-    "measurements/labels": "manual classification of the 48 KEMTLS files",
-    "measurements/notions": "five easy notions under four conditions",
-    "patches": "flat and structured patches",
-    "evidence/PL-1": "helper lemma regression (90 runs)",
-    "evidence/P2-G": "trace of the garbage collector (9 runs)",
-    "evidence/P2-K": "KEMTLS security lemmas (16 runs)",
-    "evidence/P2-T": "draft 21 security lemmas (8 runs)",
-    "evidence/matched-config": "M-A1 and M-A2 (8 runs)",
-}
-ONLY_DOCS = {".gitkeep", "README.md"}
-RUN_FILES = {"measurements/ablation": "runs.tsv"}
-
-
-def main() -> int:
-    missing = []
-    for rel, what in RECORDS.items():
-        directory = ROOT / rel
-        files = [p for p in directory.rglob("*") if p.is_file() and p.name not in ONLY_DOCS] \
-            if directory.is_dir() else []
-        needed = RUN_FILES.get(rel)
-        if not files or (needed and not (directory / needed).exists()):
-            missing.append((rel, what))
-    pins = (ROOT / "external" / "frozen-commits.txt").read_text()
-    rows = [line.split() for line in pins.splitlines() if line and not line.startswith("#")]
-    bad_pins = [row[0] for row in rows if not re.fullmatch(r"[0-9a-f]{40}", row[2])]
-    problems = 0
-    if missing:
-        problems += 1
-        print("Record directories without records:")
-        for rel, what in missing:
-            print(f"  {rel:34s} {what}")
-    if bad_pins:
-        problems += 1
-        print("External sources without a full commit hash:", ", ".join(bad_pins))
-    if not (ROOT / "SHA256SUMS").exists():
-        problems += 1
-        print("SHA256SUMS is missing. Run scripts/pin_digests.sh.")
-    if problems == 0:
-        print("release check passed")
-    return 1 if problems else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+"""Verify this candidate offline. Use --integrity-only to check the recovered subset."""
+from pathlib import Path
+import argparse,csv,hashlib,itertools,re,subprocess,sys
+from check_records import check,historical,require,rows
+R=Path(__file__).resolve().parents[1]
+def safe(path,base):
+    p=(base/path).resolve()
+    require(base in p.parents and p.is_file() and not (base/path).is_symlink(),path)
+    return p
+def manifest():
+    listed=set()
+    for line in (R/'SHA256SUMS').read_text().splitlines():
+        h,n=line.split('  ',1)
+        require(n not in listed and re.fullmatch('[a-f0-9]{64}',h),n)
+        listed.add(n)
+        require(hashlib.sha256(safe(n,R).read_bytes()).hexdigest()==h,'bad digest '+n)
+    from pin_files import files
+    actual={str(p.relative_to(R)) for p in files()}
+    require(actual==listed,'manifest coverage '+repr(sorted(actual^listed)[:10]))
+    pins=[x.split() for x in (R/'external/frozen-commits.txt').read_text().splitlines() if x.strip() and not x.startswith('#')]
+    require([p[2] for p in pins]==['627744491482c497f853f69681dc67135ffa5e30','67262370672b2cbcc461179e9d3e87eddcfcb999','82780bbaf3328a45f624ddb41e51bf75425f851c'],'unexpected external pins')
+    print(len(listed),'file digests and three source pins matched.',flush=True)
+def notions():
+    d=R/'measurements/notions'
+    if not (d/'runs.tsv').is_file():return False
+    records=rows(d/'runs.tsv')
+    need=set(itertools.product(['OW-CPA','IND-CPA','IND-CCA','INT-CTXT','EUF-CMA'],['raw','state_only','oracle_only','full']))
+    seen=set();logs=set()
+    for x in records:
+        key=x['notion'],x['condition']
+        require(key in need and x['rep'].isdigit() and int(x['rep'])>0 and (key,x['rep']) not in seen,'notion key')
+        seen.add((key,x['rep']))
+        require(x['outcome']=='VERIFIED' and float(x['wall_s'])>0 and x['rc']=='0','review Table 19 outcome')
+        for n in ('model','stdout','stderr','timing'):
+            f=safe(x[n],d)
+            require(hashlib.sha256(f.read_bytes()).hexdigest()==x[n+'_sha256'],str(f))
+            if n!='stderr':require(f.stat().st_size>0,str(f))
+            if n=='stdout':
+                require(f not in logs and re.search(r'\bverified\s*\(',f.read_text(errors='replace')),str(f))
+                logs.add(f)
+        if key[1] in ('oracle_only','full'):
+            require(safe(x['oracle'],d).stat().st_size>0,'missing oracle')
+    require({k for k,rep in seen}==need,'20 easy-notion cells required')
+    return True
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--integrity-only',action='store_true')
+    a=ap.parse_args()
+    manifest()
+    for script in ['tests/test_tools.py','scripts/check_records.py','scripts/check_history.py'] + (['scripts/check_benchmark.py'] if a.integrity_only else []):
+        subprocess.run([sys.executable,'-B',script],cwd=R,check=True)
+    gaps=[]
+    if not (R/'measurements/ablation/runs.tsv').is_file():
+        gaps.append('Table 6: measurements/ablation/runs.tsv (48 original trials)')
+    if not notions():
+        gaps.append('Table 19: measurements/notions (20 model/log cells and runs.tsv)')
+    else:
+        subprocess.run([sys.executable,'-B','scripts/check_notions.py'],cwd=R,check=True)
+    if not a.integrity_only:
+        subprocess.run([sys.executable,'-B','scripts/check_benchmark.py','--strict'],cwd=R,check=True,
+                       stdout=subprocess.DEVNULL)
+    if a.integrity_only:
+        print('Recovered subset integrity passed. This does not certify a release.')
+        return 0
+    if gaps:
+        for g in gaps:print('MISSING',g)
+        print('Release blocked. See docs/coverage.md for follow-up and additional record gaps.')
+        return 1
+    print('release check passed')
+    print('Review provenance, actual publication permissions, warnings and manuscript scope separately.')
+    return 0
+if __name__=='__main__':
+    try:sys.exit(main())
+    except (OSError,ValueError,IndexError,KeyError,TypeError,subprocess.CalledProcessError) as e:
+        print('Integrity check failed:',e,file=sys.stderr);sys.exit(2)

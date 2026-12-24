@@ -1,4 +1,4 @@
 # The static tools and the self tests need only the Python 3 standard library
-# (Python 3.8 or later).
+# (Python 3.10 or later).
 # scripts/run_battery.sh, scripts/run_ablation.py and scripts/run_bounded.py
 # read the peak resident set size from GNU time (/usr/bin/time -v).

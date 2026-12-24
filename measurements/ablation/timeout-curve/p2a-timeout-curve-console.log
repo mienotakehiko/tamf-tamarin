@@ -1,0 +1,123 @@
+=== model hash verification ===
+A_raw.spthy: OK
+B_raw_priority.spthy: OK
+C_state_carrier.spthy: OK
+D_state_priority.spthy: OK
+[1/48 run ] A_raw-60s-rep1
+  status=timeout exit=124 wall=61.404s rss_kib=1762680
+[2/48 run ] B_raw_priority-60s-rep1
+  status=timeout exit=124 wall=61.383s rss_kib=1835504
+[3/48 run ] C_state_carrier-60s-rep1
+  status=timeout exit=124 wall=61.375s rss_kib=1487376
+[4/48 run ] D_state_priority-60s-rep1
+  status=timeout exit=124 wall=61.270s rss_kib=1112672
+[5/48 run ] D_state_priority-60s-rep2
+  status=timeout exit=124 wall=61.254s rss_kib=1140340
+[6/48 run ] C_state_carrier-60s-rep2
+  status=timeout exit=124 wall=61.277s rss_kib=1426024
+[7/48 run ] B_raw_priority-60s-rep2
+  status=timeout exit=124 wall=61.314s rss_kib=1935732
+[8/48 run ] A_raw-60s-rep2
+  status=timeout exit=124 wall=61.295s rss_kib=1806844
+[9/48 run ] C_state_carrier-60s-rep3
+  status=timeout exit=124 wall=61.319s rss_kib=1404476
+[10/48 run ] A_raw-60s-rep3
+  status=timeout exit=124 wall=61.379s rss_kib=2067944
+[11/48 run ] D_state_priority-60s-rep3
+  status=timeout exit=124 wall=61.345s rss_kib=1441396
+[12/48 run ] B_raw_priority-60s-rep3
+  status=timeout exit=124 wall=61.428s rss_kib=2035156
+[13/48 run ] A_raw-120s-rep1
+  status=timeout exit=124 wall=122.710s rss_kib=2216352
+[14/48 run ] B_raw_priority-120s-rep1
+  status=timeout exit=124 wall=122.061s rss_kib=2291120
+[15/48 run ] C_state_carrier-120s-rep1
+  status=verified exit=0 wall=70.707s rss_kib=1036568
+[16/48 run ] D_state_priority-120s-rep1
+  status=verified exit=0 wall=74.816s rss_kib=1239260
+[17/48 run ] D_state_priority-120s-rep2
+  status=verified exit=0 wall=75.580s rss_kib=1202404
+[18/48 run ] C_state_carrier-120s-rep2
+  status=verified exit=0 wall=70.221s rss_kib=1143360
+[19/48 run ] B_raw_priority-120s-rep2
+  status=timeout exit=124 wall=122.660s rss_kib=2458020
+[20/48 run ] A_raw-120s-rep2
+  status=timeout exit=124 wall=122.680s rss_kib=2236932
+[21/48 run ] C_state_carrier-120s-rep3
+  status=verified exit=0 wall=70.959s rss_kib=1355272
+[22/48 run ] A_raw-120s-rep3
+  status=timeout exit=124 wall=122.724s rss_kib=2161152
+[23/48 run ] D_state_priority-120s-rep3
+  status=verified exit=0 wall=75.347s rss_kib=1134188
+[24/48 run ] B_raw_priority-120s-rep3
+  status=timeout exit=124 wall=122.686s rss_kib=2146744
+[25/48 run ] A_raw-300s-rep1
+  status=timeout exit=124 wall=306.779s rss_kib=3496412
+[26/48 run ] B_raw_priority-300s-rep1
+  status=timeout exit=124 wall=306.038s rss_kib=3488160
+[27/48 run ] C_state_carrier-300s-rep1
+  status=verified exit=0 wall=71.034s rss_kib=1335308
+[28/48 run ] D_state_priority-300s-rep1
+  status=verified exit=0 wall=75.606s rss_kib=1190220
+[29/48 run ] D_state_priority-300s-rep2
+  status=verified exit=0 wall=75.079s rss_kib=1416356
+[30/48 run ] C_state_carrier-300s-rep2
+  status=verified exit=0 wall=71.677s rss_kib=1253600
+[31/48 run ] B_raw_priority-300s-rep2
+  status=timeout exit=124 wall=305.920s rss_kib=3673528
+[32/48 run ] A_raw-300s-rep2
+  status=timeout exit=124 wall=306.170s rss_kib=3399052
+[33/48 run ] C_state_carrier-300s-rep3
+  status=verified exit=0 wall=71.753s rss_kib=1351152
+[34/48 run ] A_raw-300s-rep3
+  status=timeout exit=124 wall=306.122s rss_kib=3943924
+[35/48 run ] D_state_priority-300s-rep3
+  status=verified exit=0 wall=76.192s rss_kib=1248444
+[36/48 run ] B_raw_priority-300s-rep3
+  status=timeout exit=124 wall=305.724s rss_kib=3656660
+[37/48 run ] A_raw-600s-rep1
+  status=timeout exit=124 wall=610.964s rss_kib=6205996
+[38/48 run ] B_raw_priority-600s-rep1
+  status=timeout exit=124 wall=610.731s rss_kib=6014992
+[39/48 run ] C_state_carrier-600s-rep1
+  status=verified exit=0 wall=76.323s rss_kib=1417576
+[40/48 run ] D_state_priority-600s-rep1
+  status=verified exit=0 wall=78.833s rss_kib=1396808
+[41/48 run ] D_state_priority-600s-rep2
+  status=verified exit=0 wall=75.460s rss_kib=1354124
+[42/48 run ] C_state_carrier-600s-rep2
+  status=verified exit=0 wall=71.308s rss_kib=1232092
+[43/48 run ] B_raw_priority-600s-rep2
+  status=timeout exit=124 wall=610.647s rss_kib=6109136
+[44/48 run ] A_raw-600s-rep2
+  status=timeout exit=124 wall=609.550s rss_kib=6228460
+[45/48 run ] C_state_carrier-600s-rep3
+  status=verified exit=0 wall=72.264s rss_kib=1049612
+[46/48 run ] A_raw-600s-rep3
+  status=timeout exit=124 wall=600.127s rss_kib=5718992
+[47/48 run ] D_state_priority-600s-rep3
+  status=verified exit=0 wall=77.070s rss_kib=1163760
+[48/48 run ] B_raw_priority-600s-rep3
+  status=timeout exit=124 wall=600.171s rss_kib=5852104
+=== aggregate ===
+runs=48 cells=16
+A_raw                  budget= 60s verified=0/3 timeout=3/3 median=61.379s
+A_raw                  budget=120s verified=0/3 timeout=3/3 median=122.710s
+A_raw                  budget=300s verified=0/3 timeout=3/3 median=306.170s
+A_raw                  budget=600s verified=0/3 timeout=3/3 median=609.550s
+B_raw_priority         budget= 60s verified=0/3 timeout=3/3 median=61.383s
+B_raw_priority         budget=120s verified=0/3 timeout=3/3 median=122.660s
+B_raw_priority         budget=300s verified=0/3 timeout=3/3 median=305.920s
+B_raw_priority         budget=600s verified=0/3 timeout=3/3 median=610.647s
+C_state_carrier        budget= 60s verified=0/3 timeout=3/3 median=61.319s
+C_state_carrier        budget=120s verified=3/3 timeout=0/3 median=70.707s
+C_state_carrier        budget=300s verified=3/3 timeout=0/3 median=71.677s
+C_state_carrier        budget=600s verified=3/3 timeout=0/3 median=72.264s
+D_state_priority       budget= 60s verified=0/3 timeout=3/3 median=61.270s
+D_state_priority       budget=120s verified=3/3 timeout=0/3 median=75.347s
+D_state_priority       budget=300s verified=3/3 timeout=0/3 median=75.606s
+D_state_priority       budget=600s verified=3/3 timeout=0/3 median=77.070s
+
+P2-a timeout curve completed.
+  $HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/summary.json
+  $HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/summary-detailed.json

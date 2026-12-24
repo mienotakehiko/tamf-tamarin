@@ -29,7 +29,7 @@ Usage:
     python3 scripts/run_bounded.py --label P2-K --variant baseline \
         --theory external/kemtls-tls13tamarin/src/kemtls/lemmas/all.spthy \
         --lemma secret_session_keys --lemma mutual_entity_authentication \
-        --time-limit-h 4 --heap-gib 40 --reps 3 --out-dir evidence/P2-K
+        --time-limit-h 4 --heap-gib 40 --reps 3 --out-dir work/new-P2-K
     python3 scripts/run_bounded.py ... --dry-run
 """
 from __future__ import annotations
@@ -48,14 +48,19 @@ GHC_HEAP_EXIT = 251
 
 def command(tamarin: str, theory: str, lemma: str, heap_gib: int, heuristic: str) -> list[str]:
     return [tamarin, f"--prove={lemma}", f"--heuristic={heuristic}",
-            "--derivcheck-timeout=30", theory,
-            "+RTS", "-N1", f"-M{heap_gib}G", "-c20", "-RTS"]
+            "--stop-on-trace=dfs", "--derivcheck-timeout=30", theory,
+            "+RTS", "-N1", f"-M{heap_gib}G", "-c20", "-s", "-RTS"]
 
 
 def classify(lemma: str, stdout: str, stderr: str, returncode: int, timed_out: bool) -> dict:
     """Outcome class of one run, read from the summary line of the selected lemma."""
     if timed_out:
         return {"outcome": "TIMEOUT"}
+    heap = re.search(r"heap exhausted|heap overflow", stderr, re.I)
+    if returncode == GHC_HEAP_EXIT and heap:
+        return {"outcome": "HEAP_LIMIT"}
+    if returncode or heap:
+        return {"outcome": "ERROR"}
     line = re.search(
         rf"^\s*{re.escape(lemma)} \((all-traces|exists-trace)\):\s*"
         r"(verified|falsified|analysis incomplete)(?:[^(\n]*)\((\d+) steps\)",
@@ -64,8 +69,6 @@ def classify(lemma: str, stdout: str, stderr: str, returncode: int, timed_out: b
         return {"outcome": "VERIFIED", "steps": int(line.group(3))}
     if line and line.group(2) == "falsified":
         return {"outcome": "FALSIFIED", "steps": int(line.group(3))}
-    if returncode == GHC_HEAP_EXIT or re.search(r"heap exhausted|heap overflow", stderr, re.I):
-        return {"outcome": "HEAP_LIMIT"}
     return {"outcome": "ERROR"}
 
 
@@ -91,6 +94,8 @@ def main() -> int:
 
     limit_s = int(args.time_limit_h * 3600)
     out_dir = pathlib.Path(args.out_dir)
+    if limit_s < 1 or args.reps < 1 or args.heap_gib < 1:
+        sys.exit("Positive limits and repetitions required.")
     if args.dry_run:
         for lemma in args.lemma:
             print(" ".join(command(args.tamarin, args.theory, lemma, args.heap_gib, args.heuristic)),
@@ -99,34 +104,34 @@ def main() -> int:
     if shutil.which(args.tamarin) is None:
         sys.exit(f"{args.tamarin} is not on the PATH. Use --dry-run to print the commands.")
     use_time = pathlib.Path("/usr/bin/time").exists()
-    out_dir.mkdir(parents=True, exist_ok=True)
+    if not all(re.fullmatch(r"[a-zA-Z0-9_.-]+", s) for s in [args.variant,*args.lemma]) or len(set(args.lemma))!=len(args.lemma):
+        sys.exit("Use unique simple lemma identifiers and a simple variant name.")
+    out_dir.mkdir(parents=True, exist_ok=False)
 
     records = []
     for lemma in args.lemma:
         for rep in range(1, args.reps + 1):
             stem = out_dir / f"{args.variant}__{lemma}__rep{rep}"
             cmd = command(args.tamarin, args.theory, lemma, args.heap_gib, args.heuristic)
-            full = (["/usr/bin/time", "-v", "-o", f"{stem}.time"] if use_time else []) + cmd
+
             start = time.time()
             timed_out = False
-            try:
-                done = subprocess.run(full, capture_output=True, text=True, timeout=limit_s)
-                stdout, stderr, code = done.stdout, done.stderr, done.returncode
-            except subprocess.TimeoutExpired as exc:
-                stdout = (exc.stdout or b"").decode(errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-                stderr = (exc.stderr or b"").decode(errors="replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
-                code, timed_out = -1, True
+            launch = ["timeout", "--kill-after=30s", str(limit_s)+"s", *cmd]
+            full = (["/usr/bin/time","-v","-o",f"{stem}.time"] if use_time else [])+launch
+            done = subprocess.run(full, capture_output=True, text=True)
+            stdout, stderr, code = done.stdout, done.stderr, done.returncode
+            timed_out = code==124
             wall = round(time.time() - start, 2)
             pathlib.Path(f"{stem}.stdout").write_text(stdout)
             pathlib.Path(f"{stem}.stderr").write_text(stderr)
             record = {
                 "label": args.label, "variant": args.variant, "theory": args.theory,
                 "lemma": lemma, "repetition": rep, "wall_s": wall, "returncode": code,
-                "command": " ".join(cmd),
+                "command": " ".join(full), "derivation_timeout": "Derivation checks timed out." in stdout,
                 "configuration": {
                     "heuristic": args.heuristic, "derivcheck_timeout_s": 30,
                     "time_limit_s": limit_s, "heap_limit_gib": args.heap_gib,
-                    "runtime_options": f"-N1 -M{args.heap_gib}G -c20",
+                    "runtime_options": f"-N1 -M{args.heap_gib}G -c20 -s",
                 },
             }
             record.update(classify(lemma, stdout, stderr, code, timed_out))

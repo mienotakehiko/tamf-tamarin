@@ -1,0 +1,169 @@
+theory INDCPA_asymmetric_encryption_raw_v2
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, pair/2, pk/1, snd/1
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+rule (modulo E) Setup:
+   [ Fr( ~ltk ) ]
+  --[ OnlyOnce( ), Setup( $A, pk(~ltk) ) ]->
+   [ !Ltk( $A, ~ltk ), !Pk( $A, pk(~ltk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Get_pk:
+   [ !Pk( A, pkA ) ] --> [ Out( pkA ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Attacker_make_pair:
+   [ Fr( ~m0_o ), Fr( ~m1_o ) ]
+  -->
+   [ Out( <$L, ~m0_o> ), Out( <$R, ~m1_o> ), Raw_PairSeed( ~m0_o, ~m1_o ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Sender_encrypt:
+   [ Fr( ~m0_s ), Fr( ~m1_s ), !Pk( $A, pkA ) ]
+  --[
+  LeftMessage( ~m0_s ), RightMessage( ~m1_s ), Role( 'Sender' ),
+  LRChallenge( ~m0_s, ~m1_s )
+  ]->
+   [
+   Out( aenc(<$A, ~m0_s, ~m1_s>, pkA) ), Raw_ChallengePair( ~m0_s, ~m1_s ),
+   Raw_ChallengePairPk( ~m0_s, ~m1_s, pkA )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Encrypt_attacker_query:
+   [
+   !Pk( $A, pkA ), In( <$L, m0_o> ), In( <$R, m1_o> ),
+   Raw_PairSeed( m0_o, m1_o )
+   ]
+  --[ OracleQueryPair( m0_o, m1_o ), Attacker_send_pair( m0_o, m1_o ) ]->
+   [ Out( aenc(<$O, m0_o, m1_o>, pkA) ), Raw_OraclePair( m0_o, m1_o, pkA ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Ind_witness:
+   [
+   Raw_ChallengePairPk( m0_s, m1_s, pkA ), Raw_OraclePair( m0_o, m1_o, pkA )
+   ]
+  --[
+  Notequalvalue( <<m0_s, m1_s>, m0_o, m1_o> ), SecretPair( <m0_s, m1_s> )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+restriction OnlyOnceRestriction:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma ind_value_notequal:
+  all-traces
+  "∀ #i #j x.
+    ((Notequalvalue( x ) @ #i) ∧ (Notequalvalue( x ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ #i #j x.
+  (Notequalvalue( x ) @ #i) ∧ (Notequalvalue( x ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+solve( (#i < #j)  ∥ (#j < #i) )
+  case case_1
+  solve( Raw_ChallengePairPk( m0_s, m1_s, pkA ) ▶₀ #i )
+    case Sender_encrypt
+    solve( Raw_OraclePair( m0_o, m1_o, pk(~ltk) ) ▶₁ #i )
+      case Encrypt_attacker_query
+      solve( Raw_ChallengePairPk( ~m0_s, ~m1_s, pkA ) ▶₀ #j )
+        case Sender_encrypt
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+next
+  case case_2
+  solve( Raw_ChallengePairPk( m0_s, m1_s, pkA ) ▶₀ #i )
+    case Sender_encrypt
+    solve( Raw_OraclePair( m0_o, m1_o, pk(~ltk) ) ▶₁ #i )
+      case Encrypt_attacker_query
+      solve( Raw_ChallengePairPk( ~m0_s, ~m1_s, pkA ) ▶₀ #j )
+        case Sender_encrypt
+        by contradiction /* cyclic */
+      qed
+    qed
+  qed
+qed
+
+lemma ind_sender_pair_secret:
+  all-traces
+  "∀ m0 m1 #i.
+    (LRChallenge( m0, m1 ) @ #i) ⇒ (¬(∃ #j. K( <m0, m1> ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m0 m1 #i. (LRChallenge( m0, m1 ) @ #i) ∧ ∃ #j. (K( <m0, m1> ) @ #j)"
+*/
+simplify
+solve( !Pk( $A, pkA ) ▶₂ #i )
+  case Setup
+  solve( !KU( ~m0_s ) @ #vk.1 )
+    case Sender_encrypt
+    by solve( !KU( ~ltk ) @ #vk.3 )
+  qed
+qed
+
+lemma ind_pair_secret:
+  all-traces "∀ p #i. (SecretPair( p ) @ #i) ⇒ (¬(∃ #j. K( p ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p #i. (SecretPair( p ) @ #i) ∧ ∃ #j. (K( p ) @ #j)"
+*/
+simplify
+solve( Raw_ChallengePairPk( m0_s, m1_s, pkA ) ▶₀ #i )
+  case Sender_encrypt
+  solve( Raw_OraclePair( m0_o, m1_o, pk(~ltk) ) ▶₁ #i )
+    case Encrypt_attacker_query
+    solve( !KU( ~m0_s ) @ #vk.1 )
+      case Sender_encrypt
+      by solve( !KU( ~ltk ) @ #vk.9 )
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.4
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: ./review_round2/ind_cpa/raw/model_fixed.spthy
+
+  processing time: 0.50s
+  
+  ind_value_notequal (all-traces): verified (10 steps)
+  ind_sender_pair_secret (all-traces): verified (4 steps)
+  ind_pair_secret (all-traces): verified (5 steps)
+
+==============================================================================

@@ -4,3 +4,11 @@ __pycache__/
 .DS_Store
 # Clones of the public repositories, fetched by scripts/fetch_external.sh.
 external/*/
+/work/
+/private/
+/runs/
+.venv/
+
+Table19_candidates_*.txt
+selected_records.zip
+local.json

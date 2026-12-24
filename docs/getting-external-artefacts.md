@@ -35,7 +35,7 @@ The bounded runs compare the baseline of each model with a structured
 variant. The structured variant results from the structured patch of
 `patches/`. For the draft 21 model both variants also receive the renaming of
 the term `sg` of the client state to `ClientSgState(sg)`, which the manuscript
-describes. The patch files and the renaming are not yet in this tree.
+describes. Run `python3 scripts/materialize_variants.py` to apply the hash-checked edits and the historical normalization in a fresh local directory.
 
 ## Licences
 

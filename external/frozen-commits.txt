@@ -11,4 +11,4 @@ tamarin-prover           https://github.com/tamarin-prover/tamarin-prover.git   
 # authors before you redistribute any part of these two repositories.
 #
 # Tools for the dynamic runs, installed by the user and not fetched here:
-#   Tamarin Prover 1.12.0 (and 1.10.0 for one regression check), Maude 3.4
+#   Tamarin Prover 1.12.0 (and 1.10.0 for one regression check), Maude 3.5.1 for A2/A3. Archived Table 19 used Maude 3.4.
