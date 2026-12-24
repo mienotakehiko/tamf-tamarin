@@ -1,0 +1,155 @@
+theory INDCCA_asymmetric_encryption_oracle_only_v2
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, pair/2, pk/1, snd/1
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+rule (modulo E) Setup:
+   [ Fr( ~ltk ) ]
+  --[ OnlyOnce( ), Setup( $A, pk(~ltk) ) ]->
+   [ !Ltk( $A, ~ltk ), !Pk( $A, pk(~ltk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Get_pk:
+   [ !Pk( A, pkA ) ] --> [ Out( pkA ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Attacker_make_ciphertext:
+   [ Fr( ~m_o ), !Pk( $A, pkA ) ]
+  --[ OracleSeed( ~m_o ) ]->
+   [
+   Out( aenc(<$O, ~m_o>, pkA) ),
+   Raw_OracleSeedCipher( aenc(<$O, ~m_o>, pkA), ~m_o, pkA )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Sender_encrypt:
+   [ Fr( ~m_s ), !Pk( $A, pkA ) ]
+  --[ Send( $A, aenc(<$A, ~m_s>, pkA) ), Secret( ~m_s ), Role( 'Sender' )
+  ]->
+   [
+   Out( aenc(<$A, ~m_s>, pkA) ), Raw_ChallengePlain( ~m_s ),
+   Raw_ChallengeCipher( aenc(<$A, ~m_s>, pkA), ~m_s, pkA )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Encrypt_attacker_query:
+   [ Raw_OracleSeedCipher( c_o, m_o, pkA ) ]
+  --[ OracleQueryCipher( c_o ) ]->
+   [ Out( c_o ), Raw_OracleCipher( c_o, m_o, pkA ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Decryption_Oracle:
+   [ In( c_o ), Raw_OracleCipher( c_o, m_o, pkA ) ]
+  --[ OracleDecrypt( c_o ) ]->
+   [ Raw_OracleDecrypt( c_o, m_o, pkA ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Cca_witness:
+   [
+   Raw_ChallengeCipher( c_ch, m_s, pkA ), Raw_OracleDecrypt( c_o, m_o, pkA )
+   ]
+  --[
+  Notequalvalue( <m_s, m_o> ), Secretmessage( m_s ),
+  DistinctCipherPair( <c_ch, c_o> )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+restriction OnlyOnceRestriction:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma indcca_value_notequal:
+  all-traces
+  "∀ #i #j x.
+    ((Notequalvalue( x ) @ #i) ∧ (Notequalvalue( x ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ #i #j x.
+  (Notequalvalue( x ) @ #i) ∧ (Notequalvalue( x ) @ #j) ∧ ¬(#i = #j)"
+*/
+simplify
+solve( Raw_ChallengeCipher( c_ch, m_s, pkA ) ▶₀ #i )
+  case Sender_encrypt
+  solve( Raw_ChallengeCipher( c_ch, ~m_s, pkA ) ▶₀ #j )
+    case Sender_encrypt
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma cca_sender_secret:
+  all-traces "∀ n #i. (Secret( n ) @ #i) ⇒ (¬(∃ #j. K( n ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ n #i. (Secret( n ) @ #i) ∧ ∃ #j. (K( n ) @ #j)"
+*/
+simplify
+solve( !Pk( $A, pkA ) ▶₁ #i )
+  case Setup
+  solve( !KU( ~m_s ) @ #vk )
+    case Sender_encrypt
+    by solve( !KU( ~ltk ) @ #vk.1 )
+  qed
+qed
+
+lemma cca_challenge_plaintext_secret:
+  all-traces "∀ m #i. (Secretmessage( m ) @ #i) ⇒ (¬(∃ #j. K( m ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m #i. (Secretmessage( m ) @ #i) ∧ ∃ #j. (K( m ) @ #j)"
+*/
+simplify
+solve( Raw_ChallengeCipher( c_ch, m, pkA ) ▶₀ #i )
+  case Sender_encrypt
+  solve( Raw_OracleDecrypt( c_o, m_o, pk(~ltk) ) ▶₁ #i )
+    case Decryption_Oracle
+    solve( !KU( ~m_s ) @ #vk )
+      case Sender_encrypt
+      by solve( !KU( ~ltk ) @ #vk.2 )
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.4
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: ./review_round2/ind_cca/oracle_only/model_fixed.spthy
+
+  processing time: 10.03s
+  
+  indcca_value_notequal (all-traces): verified (4 steps)
+  cca_sender_secret (all-traces): verified (4 steps)
+  cca_challenge_plaintext_secret (all-traces): verified (5 steps)
+
+==============================================================================

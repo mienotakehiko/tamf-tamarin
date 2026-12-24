@@ -1,0 +1,176 @@
+theory EUFCMA_signing_oracle_only_v2
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, getMessage/1, pair/2, pk/1,
+           revealSign/2, revealVerify/3, sign/2, snd/1, true/0, verify/3
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    getMessage(revealSign(x.1, x.2)) = x.1,
+    revealVerify(revealSign(x.1, x.2), x.1, pk(x.2)) = true,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) Setup:
+   [ Fr( ~sk ) ]
+  --[ OnlyOnce( ), Setup( $A, pk(~sk) ) ]->
+   [ !Sk( $A, ~sk ), !Pk( $A, pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Get_pk:
+   [ !Pk( A, pkA ) ] --> [ Out( pkA ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Attacker_make_message:
+   [ Fr( ~m_o ) ] --> [ Out( <$O, ~m_o> ), Raw_OracleMessage( ~m_o ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Sender_messages_signs:
+   [ Fr( ~m_s ), !Sk( $A, skA ) ]
+  --[
+  Send( $A, ~m_s ), Signed( $A, ~m_s ), Secret( ~m_s ), Role( 'Sender' )
+  ]->
+   [ Out( <$A, ~m_s, sign(~m_s, skA)> ), Raw_SignedMessage( $A, ~m_s ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Signing_Oracle:
+   [ In( <$A, m_o> ), !Sk( $A, skA ), Raw_OracleMessage( m_o ) ]
+  --[ OracleSign( $A, m_o ), Role( 'Oracle' ) ]->
+   [ Out( <$A, m_o, sign(m_o, skA)> ), Raw_OracleSignature( $A, m_o ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Receiver_verify_sender:
+   [
+   In( <$A, m_s, sign(m_s, skA)> ), !Sk( $A, skA ),
+   Raw_SignedMessage( $A, m_s )
+   ]
+  --[
+  Eq( verify(sign(m_s, skA), m_s, pk(skA)), true ), Authentic( $A, m_s ),
+  Verified( $A, $B, m_s )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Receiver_verify_sender:
+     [
+     In( <$A, m_s, sign(m_s, skA)> ), !Sk( $A, skA ),
+     Raw_SignedMessage( $A, m_s )
+     ]
+    --[ Eq( true, true ), Authentic( $A, m_s ), Verified( $A, $B, m_s ) ]->
+     [ ]
+  */
+
+rule (modulo E) Receiver_verify_oracle:
+   [
+   In( <$A, m_o, sign(m_o, skA)> ), !Sk( $A, skA ),
+   Raw_OracleSignature( $A, m_o )
+   ]
+  --[
+  Eq( verify(sign(m_o, skA), m_o, pk(skA)), true ),
+  OracleVerified( $A, m_o )
+  ]->
+   [ ]
+
+  /*
+  rule (modulo AC) Receiver_verify_oracle:
+     [
+     In( <$A, m_o, sign(m_o, skA)> ), !Sk( $A, skA ),
+     Raw_OracleSignature( $A, m_o )
+     ]
+    --[ Eq( true, true ), OracleVerified( $A, m_o ) ]->
+     [ ]
+  */
+
+restriction OnlyOnceRestriction:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+restriction EqualityRestriction:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+lemma existential_unforgeability:
+  all-traces
+  "∀ X Y m #i.
+    (Verified( X, Y, m ) @ #i) ⇒ (∃ #j. (Signed( X, m ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ X Y m #i.
+  (Verified( X, Y, m ) @ #i) ∧ ∀ #j. (Signed( X, m ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( Raw_SignedMessage( $A, m ) ▶₂ #i )
+  case Sender_messages_signs
+  by contradiction /* from formulas */
+qed
+
+lemma messages_authentication:
+  all-traces
+  "∀ X M #i.
+    (Authentic( X, M ) @ #i) ⇒ (∃ #j. (Send( X, M ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ X M #i.
+  (Authentic( X, M ) @ #i) ∧ ∀ #j. (Send( X, M ) @ #j) ⇒ ¬(#j < #i)"
+*/
+simplify
+solve( !Sk( $A, skA ) ▶₁ #i )
+  case Setup
+  solve( Raw_SignedMessage( $A, M ) ▶₂ #i )
+    case Sender_messages_signs
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma sign_verify:
+  all-traces
+  "∀ X B M #i. (Verified( X, B, M ) @ #i) ⇒ (Authentic( X, M ) @ #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ X B M #i. (Verified( X, B, M ) @ #i) ∧ ¬(Authentic( X, M ) @ #i)"
+*/
+simplify
+by contradiction /* from formulas */
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.4
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: ./review_round2/euf_cma/oracle_only/model_fixed.spthy
+
+  processing time: 7.75s
+  
+  existential_unforgeability (all-traces): verified (3 steps)
+  messages_authentication (all-traces): verified (4 steps)
+  sign_verify (all-traces): verified (2 steps)
+
+==============================================================================

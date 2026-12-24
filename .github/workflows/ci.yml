@@ -1,0 +1,37 @@
+name: static-checks
+on: [push, pull_request]
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Self tests of the static tools
+        run: |
+          python3 tests/test_tools.py
+          python3 -B next23/test_a23.py
+          python3 -B next3/test_b3.py
+          python3 -B next14/B1/test_agreement.py
+          python3 -B next14/B4/test_comparison.py
+      - name: Digests
+        run: sha256sum --quiet -c SHA256SUMS
+      - name: Full archived record check
+        run: python3 scripts/release_check.py
+      - name: Fetch the public sources at the pinned commits
+        run: bash scripts/fetch_external.sh
+      - name: Regenerate the static numbers and compare
+        run: |
+          sudo apt-get install -y --no-install-recommends m4
+          cp -r measurements /tmp/measurements-before
+          bash scripts/reproduce_static.sh
+          diff -r /tmp/measurements-before measurements
+          python3 scripts/materialize_variants.py
+          python3 next23/a23.py prepare --variants work/variants --out work/plan
+          cmp next23/targets.tsv work/plan/plan.tsv
+          python3 next14/B4/compare_audits.py --variants work/variants --preflight
+      - name: Commands of the dynamic runs
+        run: |
+          python3 scripts/run_ablation.py --dry-run > /tmp/commands
+          test "$(wc -l < /tmp/commands)" -eq 48
+          python3 scripts/run_bounded.py --label P2-K --variant baseline --theory all.spthy --lemma secret_session_keys --time-limit-h 4 --out-dir /tmp/p2k --dry-run

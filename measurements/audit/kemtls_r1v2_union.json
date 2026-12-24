@@ -1,0 +1,274 @@
+{
+  "R1_v2_files": 4,
+  "excluded_dirs": [],
+  "files": [
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "at_most_of.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "attack/MAA-contradiction.spthy"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "attack/auth_mismatch.m4"
+    },
+    {
+      "R1_v2": true,
+      "matched_rules": [
+        "Reveal_Ltk"
+      ],
+      "path": "attack/auth_mismatch.spthy"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "attack/mutual_auth.m4"
+    },
+    {
+      "R1_v2": true,
+      "matched_rules": [
+        "Reveal_Ltk"
+      ],
+      "path": "attack/mutual_auth.spthy"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/all.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/all_lemmas.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/auth_helpers.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/authentication.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/derive.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/experiments.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/invariants.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/kems.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/ku.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/matching.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/nonces.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/properties.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/secrets.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/sources.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/includes/uniqueness.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/invariants.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/kem_chal.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/secret_helpers.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/sources.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/test.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "lemmas/uniqueness.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/actions.m4i"
+    },
+    {
+      "R1_v2": true,
+      "matched_rules": [
+        "Reveal_PSK",
+        "Reveal_KemSk"
+      ],
+      "path": "model/adversary.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/client_basic.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/client_pdk.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/client_psk.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/crypto.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/header.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/model.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/msgs.m4i"
+    },
+    {
+      "R1_v2": true,
+      "matched_rules": [
+        "Reveal_Ltk"
+      ],
+      "path": "model/pki.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/post_hs.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/record.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/server_basic.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/server_common.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/server_pdk.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/server_psk.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/state.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "model/zero_rtt.m4i"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "properties.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "tests/reachability.m4"
+    },
+    {
+      "R1_v2": false,
+      "matched_rules": [],
+      "path": "tests/sanity-check.m4"
+    }
+  ],
+  "n_files": 48,
+  "patterns": [
+    "^Reveal_",
+    "^Corrupt_",
+    "^Leak_",
+    "Compromise",
+    "^reveal_",
+    "^Rev_",
+    "^leak_",
+    "_compromised_(in|out)$"
+  ],
+  "registries": [
+    "tls_family.json",
+    "5g_aka_family.json"
+  ],
+  "root": "kemtls",
+  "strip_comments": false,
+  "tool_sha256": "c071e3b4dcd746fe3572ee9402d4d7dc4e07b1c5799c739d6ad8a999d8971f95",
+  "tool_version": "2.1.0"
+}

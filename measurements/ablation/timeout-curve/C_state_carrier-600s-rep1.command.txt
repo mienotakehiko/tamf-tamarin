@@ -1,0 +1,1 @@
+/usr/bin/time -v -o $HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/C_state_carrier-600s-rep1.time.txt timeout --kill-after=5s 600s tamarin-prover --diff --prove --heuristic=s --stop-on-trace=dfs --derivcheck-timeout=30 $HOME/rev079-work/rev079-p2a-kit/models/C_state_carrier.spthy +RTS -N2 -RTS 

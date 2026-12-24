@@ -1,0 +1,76 @@
+{
+  "table7_rows": [
+    {
+      "benchmark": "OW-CPA",
+      "status_improvement": "none (verified->verified)",
+      "runtime_change": "+16.93 s (+3937.21%)",
+      "memory_change": "-0.76 MB (-2.10%)",
+      "oracle_note": "No status gain; oracle guidance adds large search overhead on a benchmark that already verifies immediately in raw form."
+    },
+    {
+      "benchmark": "IND-CPA",
+      "status_improvement": "none (verified->verified)",
+      "runtime_change": "+11.52 s (+2133.33%)",
+      "memory_change": "-2.16 MB (-5.57%)",
+      "oracle_note": "No status gain; the oracle preserves correctness but search guidance is not the bottleneck in this round2 instance."
+    },
+    {
+      "benchmark": "IND-CCA",
+      "status_improvement": "none (verified->verified)",
+      "runtime_change": "+9.56 s (+1874.51%)",
+      "memory_change": "-1.10 MB (-2.92%)",
+      "oracle_note": "No status gain; oracle guidance increases runtime markedly while slightly reducing memory."
+    },
+    {
+      "benchmark": "INT-CTXT",
+      "status_improvement": "none (verified->verified)",
+      "runtime_change": "+9.09 s (+1245.21%)",
+      "memory_change": "+0.91 MB (+2.23%)",
+      "oracle_note": "No status gain; this is the only case where oracle_only also raises peak memory, so the search heuristic is strictly costlier here."
+    },
+    {
+      "benchmark": "EUF-CMA",
+      "status_improvement": "none (verified->verified)",
+      "runtime_change": "+7.27 s (+1398.08%)",
+      "memory_change": "+0.04 MB (+0.11%)",
+      "oracle_note": "No status gain; runtime increases strongly while memory is essentially unchanged."
+    }
+  ],
+  "table8_rows": [
+    {
+      "benchmark": "OW-CPA",
+      "vs_raw": "same status; +9.62 s; -1.13 MB",
+      "vs_state_only": "same status; +9.62 s; -1.01 MB",
+      "vs_oracle_only": "same status; -7.31 s; -0.37 MB",
+      "interaction_note": "Positive interaction against oracle_only: full_tamf cuts 7.31 s, but it is still much slower than raw and state_only."
+    },
+    {
+      "benchmark": "IND-CPA",
+      "vs_raw": "same status; +10.36 s; -3.16 MB",
+      "vs_state_only": "same status; +10.43 s; -2.33 MB",
+      "vs_oracle_only": "same status; -1.16 s; -1.00 MB",
+      "interaction_note": "Mild positive interaction: full_tamf trims oracle cost by 1.16 s, yet the combined setup still does not beat the non-oracle baselines."
+    },
+    {
+      "benchmark": "IND-CCA",
+      "vs_raw": "same status; +12.31 s; -1.43 MB",
+      "vs_state_only": "same status; +12.34 s; -1.63 MB",
+      "vs_oracle_only": "same status; +2.75 s; -0.33 MB",
+      "interaction_note": "Negative interaction: adding state abstraction to oracle guidance makes the run 2.75 s slower than oracle_only."
+    },
+    {
+      "benchmark": "INT-CTXT",
+      "vs_raw": "same status; +9.47 s; -2.09 MB",
+      "vs_state_only": "same status; +9.34 s; +1.20 MB",
+      "vs_oracle_only": "same status; +0.38 s; -3.00 MB",
+      "interaction_note": "Near-neutral interaction: full_tamf and oracle_only behave almost the same in runtime, with lower memory for full_tamf."
+    },
+    {
+      "benchmark": "EUF-CMA",
+      "vs_raw": "same status; +5.60 s; -0.87 MB",
+      "vs_state_only": "same status; +5.62 s; -0.02 MB",
+      "vs_oracle_only": "same status; -1.67 s; -0.91 MB",
+      "interaction_note": "Positive interaction: full_tamf is 1.67 s faster than oracle_only and also slightly lighter in memory."
+    }
+  ]
+}

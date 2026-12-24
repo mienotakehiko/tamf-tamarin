@@ -1,0 +1,7 @@
+{
+  "variant": "raw",
+  "status": "timeout",
+  "exit_code": 124,
+  "wall_clock_s": 615.603032133,
+  "model": "$HOME/rev078-work/rev078-artifact-kit/models/ind_cca2_adaptive_raw.spthy"
+}

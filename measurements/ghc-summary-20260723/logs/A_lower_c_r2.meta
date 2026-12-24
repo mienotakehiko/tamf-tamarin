@@ -1,0 +1,10 @@
+complete=yes
+variant=A_raw
+heuristic=c
+rep=2
+budget=300
+derivcheck=30
+cores=2
+rc=124
+outcome=TIMEOUT
+date=2026-07-23T02:11:43Z

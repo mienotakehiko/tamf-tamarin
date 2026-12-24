@@ -1,0 +1,25 @@
+cell	variant	heuristic	rep	outcome	rc	wall_s	rss_peak_gib	max_residency_gib	allocated_gib	gc_time_s	mut_time_s	productivity_pct	file_stem
+A_raw_hC_rep1	A_raw	C	1	TIMEOUT	124	282.51	5.0224						logs/A_upper_C_r1
+A_raw_hC_rep2	A_raw	C	2	TIMEOUT	124	284.19	4.6112						logs/A_upper_C_r2
+A_raw_hC_rep3	A_raw	C	3	TIMEOUT	124	284.06	4.454						logs/A_upper_C_r3
+A_raw_hS_rep1	A_raw	S	1	TIMEOUT	124	290.64	4.6056						logs/A_upper_S_r1
+A_raw_hS_rep2	A_raw	S	2	TIMEOUT	124	284.61	5.0204						logs/A_upper_S_r2
+A_raw_hS_rep3	A_raw	S	3	TIMEOUT	124	284.66	4.5076						logs/A_upper_S_r3
+A_raw_hc_rep1	A_raw	c	1	TIMEOUT	124	284.47	4.7245						logs/A_lower_c_r1
+A_raw_hc_rep2	A_raw	c	2	TIMEOUT	124	284.55	4.9364						logs/A_lower_c_r2
+A_raw_hc_rep3	A_raw	c	3	TIMEOUT	124	284.25	4.912						logs/A_lower_c_r3
+A_raw_hs_rep1	A_raw	s	1	TIMEOUT	124	285.95	4.1569						logs/A_lower_s_r1
+A_raw_hs_rep2	A_raw	s	2	TIMEOUT	124	285.04	4.2528						logs/A_lower_s_r2
+A_raw_hs_rep3	A_raw	s	3	TIMEOUT	124	283.27	4.3612						logs/A_lower_s_r3
+C_state_carrier_hC_rep1	C_state_carrier	C	1	TIMEOUT	124	300.13	7.7363						logs/C_upper_C_r1
+C_state_carrier_hC_rep2	C_state_carrier	C	2	TIMEOUT	124	300.14	7.5986						logs/C_upper_C_r2
+C_state_carrier_hC_rep3	C_state_carrier	C	3	TIMEOUT	124	300.13	7.7666						logs/C_upper_C_r3
+C_state_carrier_hS_rep1	C_state_carrier	S	1	TIMEOUT	124	284.09	20.4267						logs/C_upper_S_r1
+C_state_carrier_hS_rep2	C_state_carrier	S	2	TIMEOUT	124	283.89	18.5976						logs/C_upper_S_r2
+C_state_carrier_hS_rep3	C_state_carrier	S	3	TIMEOUT	124	300.41	22.6053						logs/C_upper_S_r3
+C_state_carrier_hc_rep1	C_state_carrier	c	1	TIMEOUT	124	466.53	21.3739						logs/C_lower_c_r1
+C_state_carrier_hc_rep2	C_state_carrier	c	2	TIMEOUT	124	300.32	19.0429						logs/C_lower_c_r2
+C_state_carrier_hc_rep3	C_state_carrier	c	3	TIMEOUT	124	300.34	20.8075						logs/C_lower_c_r3
+C_state_carrier_hs_rep1	C_state_carrier	s	1	VERIFIED	0	57.18	1.029	0.3764	103.1258	18.866	56.175	74.8	logs/C_lower_s_r1
+C_state_carrier_hs_rep2	C_state_carrier	s	2	VERIFIED	0	56.66	1.0712	0.3957	103.1638	18.7	55.47	74.8	logs/C_lower_s_r2
+C_state_carrier_hs_rep3	C_state_carrier	s	3	VERIFIED	0	57.13	1.0947	0.421	103.2065	18.843	56.096	74.9	logs/C_lower_s_r3

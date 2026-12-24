@@ -1,0 +1,64 @@
+{
+  "schedule": [
+    {
+      "repeat": 1,
+      "position": 1,
+      "condition": "A_raw"
+    },
+    {
+      "repeat": 1,
+      "position": 2,
+      "condition": "B_raw_priority"
+    },
+    {
+      "repeat": 1,
+      "position": 3,
+      "condition": "C_state_carrier"
+    },
+    {
+      "repeat": 1,
+      "position": 4,
+      "condition": "D_state_priority"
+    },
+    {
+      "repeat": 2,
+      "position": 1,
+      "condition": "D_state_priority"
+    },
+    {
+      "repeat": 2,
+      "position": 2,
+      "condition": "C_state_carrier"
+    },
+    {
+      "repeat": 2,
+      "position": 3,
+      "condition": "B_raw_priority"
+    },
+    {
+      "repeat": 2,
+      "position": 4,
+      "condition": "A_raw"
+    },
+    {
+      "repeat": 3,
+      "position": 1,
+      "condition": "B_raw_priority"
+    },
+    {
+      "repeat": 3,
+      "position": 2,
+      "condition": "A_raw"
+    },
+    {
+      "repeat": 3,
+      "position": 3,
+      "condition": "D_state_priority"
+    },
+    {
+      "repeat": 3,
+      "position": 4,
+      "condition": "C_state_carrier"
+    }
+  ]
+}

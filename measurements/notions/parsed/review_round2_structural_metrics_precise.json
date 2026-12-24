@@ -1,0 +1,67 @@
+[
+  {
+    "benchmark": "ow_cpa",
+    "raw_loc": 32,
+    "state_only_loc": 30,
+    "loc_reduction_percent": 6.25,
+    "reuse_ratio_percent": 73.33,
+    "manual_edits": 6,
+    "adaptation_cost_minutes": 0.013,
+    "common_loc_lines": 22,
+    "parse_seconds": 0.33,
+    "proof_seconds": 0.43,
+    "method_note": "reuse ratio = common logical LOC between raw and state_only divided by state_only logical LOC; manual edits = non-equal diff blocks; adaptation cost = measured parse + prove wall-clock minutes for state_only."
+  },
+  {
+    "benchmark": "ind_cpa",
+    "raw_loc": 33,
+    "state_only_loc": 30,
+    "loc_reduction_percent": 9.09,
+    "reuse_ratio_percent": 76.67,
+    "manual_edits": 6,
+    "adaptation_cost_minutes": 0.015,
+    "common_loc_lines": 23,
+    "parse_seconds": 0.43,
+    "proof_seconds": 0.47,
+    "method_note": "reuse ratio = common logical LOC between raw and state_only divided by state_only logical LOC; manual edits = non-equal diff blocks; adaptation cost = measured parse + prove wall-clock minutes for state_only."
+  },
+  {
+    "benchmark": "ind_cca",
+    "raw_loc": 38,
+    "state_only_loc": 34,
+    "loc_reduction_percent": 10.53,
+    "reuse_ratio_percent": 70.59,
+    "manual_edits": 7,
+    "adaptation_cost_minutes": 0.016,
+    "common_loc_lines": 24,
+    "parse_seconds": 0.47,
+    "proof_seconds": 0.48,
+    "method_note": "reuse ratio = common logical LOC between raw and state_only divided by state_only logical LOC; manual edits = non-equal diff blocks; adaptation cost = measured parse + prove wall-clock minutes for state_only."
+  },
+  {
+    "benchmark": "int_ctxt",
+    "raw_loc": 57,
+    "state_only_loc": 37,
+    "loc_reduction_percent": 35.09,
+    "reuse_ratio_percent": 62.16,
+    "manual_edits": 8,
+    "adaptation_cost_minutes": 0.022,
+    "common_loc_lines": 23,
+    "parse_seconds": 0.46,
+    "proof_seconds": 0.86,
+    "method_note": "reuse ratio = common logical LOC between raw and state_only divided by state_only logical LOC; manual edits = non-equal diff blocks; adaptation cost = measured parse + prove wall-clock minutes for state_only."
+  },
+  {
+    "benchmark": "euf_cma",
+    "raw_loc": 46,
+    "state_only_loc": 34,
+    "loc_reduction_percent": 26.09,
+    "reuse_ratio_percent": 76.47,
+    "manual_edits": 8,
+    "adaptation_cost_minutes": 0.016,
+    "common_loc_lines": 26,
+    "parse_seconds": 0.44,
+    "proof_seconds": 0.5,
+    "method_note": "reuse ratio = common logical LOC between raw and state_only divided by state_only logical LOC; manual edits = non-equal diff blocks; adaptation cost = measured parse + prove wall-clock minutes for state_only."
+  }
+]

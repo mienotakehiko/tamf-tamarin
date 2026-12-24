@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import shlex
+import shutil
+import subprocess
+from pathlib import Path
+
+
+def ensure_parent(path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+
+def read_lemmas(path: Path):
+    if not path.exists():
+        return []
+    lemmas = []
+    for line in path.read_text(encoding='utf-8', errors='ignore').splitlines():
+        s = line.strip()
+        if s and not s.startswith('#'):
+            lemmas.append(s)
+    return lemmas
+
+
+def parse_time_log(text: str):
+    rss_mb = None
+    elapsed = None
+    m = re.search(r'Maximum resident set size \(kbytes\):\s+(\d+)', text)
+    if m:
+        rss_mb = round(int(m.group(1)) / 1024.0, 2)
+    m = re.search(r'Elapsed \(wall clock\) time .*: *([0-9:.]+)', text)
+    if m:
+        elapsed = m.group(1).strip()
+    return rss_mb, elapsed
+
+
+def parse_status(stdout_text: str, stderr_text: str, returncode: int):
+    text = (stdout_text + '\n' + stderr_text).lower()
+    if 'falsified' in text:
+        return 'falsified'
+    if 'verified' in text:
+        return 'verified'
+    if 'timeout' in text or 'timed out' in text or returncode == 124:
+        return 'timeout'
+    if 'wellformedness check failed' in text or 'parse error' in text or 'unexpected' in text:
+        return 'parse_error'
+    if returncode == 0:
+        return 'completed'
+    return 'unknown'
+
+
+def extract_lemma_summaries(text: str):
+    rows = []
+    patterns = [
+        re.compile(r'(?im)^\s*([A-Za-z0-9_\-]+)\s*\([^\n]*?\)\s*:\s*(verified|falsified)'),
+        re.compile(r'(?im)^\s*([A-Za-z0-9_\-]+)\s*:\s*(verified|falsified)')
+    ]
+    seen = set()
+    for pat in patterns:
+        for m in pat.finditer(text):
+            key = (m.group(1), m.group(2).lower())
+            if key not in seen:
+                rows.append({'lemma': m.group(1), 'status': m.group(2).lower()})
+                seen.add(key)
+    return rows
+
+
+def build_command(spthy_path: Path, lemmas, oracle_path: str, timeout_sec: int):
+    base = ['timeout', f'{timeout_sec}s', 'tamarin-prover', str(spthy_path)]
+    if oracle_path:
+        base.extend(['--heuristic=O', f'--oraclename={oracle_path}'])
+    if lemmas:
+        for lemma in lemmas:
+            base.append(f'--prove={lemma}')
+    else:
+        base.append('--prove')
+    return ['/usr/bin/time', '-v'] + base
+
+
+def write_meta(path: Path, obj: dict):
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding='utf-8')
+
+
+def run_one(row, root: Path, tamarin_path: str | None):
+    benchmark = row.get('benchmark') or row.get('case') or 'unknown'
+    condition = row.get('condition', 'single')
+    suite = row.get('suite', 'protocol')
+    spthy_path = root / row['spthy_path']
+    lemma_list_path = root / row['lemma_list_path'] if row.get('lemma_list_path') else None
+    oracle_path = row.get('oracle_path', '').strip()
+    timeout_sec = int(row.get('timeout_sec') or 3600)
+
+    logs_dir = root / 'logs' / suite / benchmark / condition
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    stdout_path = logs_dir / 'stdout.log'
+    stderr_path = logs_dir / 'stderr.log'
+    time_path = logs_dir / 'time.log'
+    meta_path = logs_dir / 'meta.json'
+
+    lemmas = read_lemmas(lemma_list_path) if lemma_list_path else []
+    cmd = build_command(spthy_path, lemmas, oracle_path, timeout_sec)
+    command_str = ' '.join(shlex.quote(x) for x in cmd)
+
+    if not spthy_path.exists():
+        result = {
+            'suite': suite, 'benchmark': benchmark, 'condition': condition,
+            'status': 'missing_input', 'spthy_path': str(spthy_path),
+            'lemma_list_path': str(lemma_list_path) if lemma_list_path else None,
+            'oracle_path': oracle_path or None, 'timeout_sec': timeout_sec,
+            'command': command_str, 'peak_memory_mb': None, 'wall_clock': None,
+            'lemma_results': []
+        }
+        stderr_path.write_text(f'Missing model file: {spthy_path}\n', encoding='utf-8')
+        write_meta(meta_path, result)
+        return result
+
+    if oracle_path and not (root / oracle_path).exists():
+        result = {
+            'suite': suite, 'benchmark': benchmark, 'condition': condition,
+            'status': 'missing_oracle', 'spthy_path': str(spthy_path),
+            'lemma_list_path': str(lemma_list_path) if lemma_list_path else None,
+            'oracle_path': oracle_path, 'timeout_sec': timeout_sec,
+            'command': command_str, 'peak_memory_mb': None, 'wall_clock': None,
+            'lemma_results': []
+        }
+        stderr_path.write_text(f'Missing oracle file: {root / oracle_path}\n', encoding='utf-8')
+        write_meta(meta_path, result)
+        return result
+
+    if not tamarin_path:
+        result = {
+            'suite': suite, 'benchmark': benchmark, 'condition': condition,
+            'status': 'tamarin_missing', 'spthy_path': str(spthy_path),
+            'lemma_list_path': str(lemma_list_path) if lemma_list_path else None,
+            'oracle_path': oracle_path or None, 'timeout_sec': timeout_sec,
+            'command': command_str, 'peak_memory_mb': None, 'wall_clock': None,
+            'lemma_results': []
+        }
+        stdout_path.write_text('', encoding='utf-8')
+        stderr_path.write_text('tamarin-prover executable not found in PATH.\n', encoding='utf-8')
+        time_path.write_text('', encoding='utf-8')
+        write_meta(meta_path, result)
+        return result
+
+    proc = subprocess.run(cmd, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    stdout_path.write_text(proc.stdout, encoding='utf-8', errors='ignore')
+    stderr_path.write_text(proc.stderr, encoding='utf-8', errors='ignore')
+    time_path.write_text(proc.stderr, encoding='utf-8', errors='ignore')
+
+    peak_memory_mb, wall_clock = parse_time_log(proc.stderr)
+    status = parse_status(proc.stdout, proc.stderr, proc.returncode)
+    lemma_results = extract_lemma_summaries(proc.stdout + '\n' + proc.stderr)
+
+    result = {
+        'suite': suite,
+        'benchmark': benchmark,
+        'condition': condition,
+        'status': status,
+        'spthy_path': str(spthy_path),
+        'lemma_list_path': str(lemma_list_path) if lemma_list_path else None,
+        'oracle_path': oracle_path or None,
+        'timeout_sec': timeout_sec,
+        'command': command_str,
+        'returncode': proc.returncode,
+        'peak_memory_mb': peak_memory_mb,
+        'wall_clock': wall_clock,
+        'stdout_log': str(stdout_path),
+        'stderr_log': str(stderr_path),
+        'time_log': str(time_path),
+        'lemma_results': lemma_results,
+    }
+    write_meta(meta_path, result)
+    return result
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--manifest', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--root', default='.')
+    args = ap.parse_args()
+
+    root = Path(args.root).resolve()
+    manifest = root / args.manifest if not Path(args.manifest).is_absolute() else Path(args.manifest)
+    out_path = root / args.out if not Path(args.out).is_absolute() else Path(args.out)
+    ensure_parent(out_path)
+
+    tamarin_path = shutil.which('tamarin-prover')
+    rows = list(csv.DictReader(manifest.open('r', encoding='utf-8', newline='')))
+    results = [run_one(row, root, tamarin_path) for row in rows]
+    out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding='utf-8')
+    print(f'Wrote {out_path}')
+
+
+if __name__ == '__main__':
+    main()

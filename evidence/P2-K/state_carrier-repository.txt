@@ -1,0 +1,10 @@
+variant=state_carrier
+source_root=$HOME/rev092-work/B1_KEMTLS/repos/state_carrier/src/kemtls
+repository_root=$HOME/rev092-work/B1_KEMTLS/repos/state_carrier
+commit=627744491482c497f853f69681dc67135ffa5e30
+remote=https://github.com/kemtls/KEMTLS-TLS13Tamarin.git
+status_begin
+ M src/kemtls/model/client_basic.m4i
+ M src/kemtls/model/server_basic.m4i
+ M src/kemtls/model/state.m4i
+status_end

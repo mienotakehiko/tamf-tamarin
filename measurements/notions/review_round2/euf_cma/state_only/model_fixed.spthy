@@ -1,0 +1,46 @@
+// Review round 2: reusable state abstraction for EUF-CMA.
+theory EUFCMA_signing_state_only_v3
+begin
+builtins: signing, revealing-signing, asymmetric-encryption
+
+rule Setup:
+  [Fr(~sk)]
+  --[OnlyOnce(), Setup($A, pk(~sk))]->
+  [!Sk($A, ~sk), !Pk($A, pk(~sk))]
+
+rule Get_pk:
+  [!Pk(A, pkA)] --> [Out(pkA)]
+
+rule Sender_messages_signs:
+  [Fr(~m_s), !Sk($A, skA)]
+  --[Send($A, ~m_s), Signed($A, ~m_s), Secret(~m_s), Role('Sender')]->
+  [Out(<$A, ~m_s, sign(~m_s, skA)>), St_SigState('Sender', $A, ~m_s, sign(~m_s, skA))]
+
+rule Signing_Oracle:
+  [In(<$A, m_o>), !Sk($A, skA)]
+  --[OracleSign($A, m_o), Role('Oracle')]->
+  [Out(<$A, m_o, sign(m_o, skA)>), St_SigState('Oracle', $A, m_o, sign(m_o, skA))]
+
+rule Receiver_verify_sender:
+  [In(<$A, m_s, sig>), St_SigState('Sender', $A, m_s, sig)]
+  --[Authentic($A, m_s), Verified($A, $B, m_s)]->
+  []
+
+rule Receiver_verify_oracle:
+  [In(<$A, m_o, sig_o>), St_SigState('Oracle', $A, m_o, sig_o)]
+  --[OracleVerified($A, m_o)]->
+  []
+
+restriction OnlyOnceRestriction:
+  "All #i #j. OnlyOnce() @ #i & OnlyOnce() @ #j ==> #i = #j"
+
+lemma existential_unforgeability:
+  "All X Y m #i. Verified(X, Y, m)@#i ==> (Ex #j. Signed(X, m)@#j & #j < #i)"
+
+lemma messages_authentication:
+  "All X M #i. Authentic(X, M)@#i ==> (Ex #j. Send(X, M)@#j & #j < #i)"
+
+lemma sign_verify:
+  "All X B M #i. Verified(X, B, M)@#i ==> Authentic(X, M)@#i"
+
+end

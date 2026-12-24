@@ -1,0 +1,42 @@
+experiment=MA2_TLS13_SSS_4H_40G
+started_utc=2026-07-27T04:01:16Z
+host=<HOST>
+kernel=5.15.153.1-microsoft-standard-WSL2
+tamarin_path=/home/linuxbrew/.linuxbrew/Cellar/tamarin-prover/1.12.0/bin/tamarin-prover
+tamarin_sha256=feb4a9edfc53dca19474aea24bc051e0620f60fe27a86f06e8cc99b8b482b419
+tamarin_version_begin
+maude tool: 'maude'
+ checking version: tamarin-prover 1.12.0, (C) David Basin, Cas Cremers, Jannik Dreier, Simon Meier, Ralf Sasse, Benedikt Schmidt, 2010-2023
+
+This program comes with ABSOLUTELY NO WARRANTY. It is free software, and you
+are welcome to redistribute it according to its LICENSE, see
+'https://github.com/tamarin-prover/tamarin-prover/blob/master/LICENSE'.
+
+3.5.1. OK.
+ checking installation: OK.
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 10:05:47.616272992 UTC
+tamarin_version_end
+plan=$HOME/rev092-work/phase2_MA1_MA2_matched_v2/plans/MA2_TLS13_sss_4h.tsv
+plan_sha256=f5d8b398c93b30e003072552fd512af9f3ef418825411bace1dc444c71ffb901
+budget_s=14400
+derivcheck_s=30
+heuristic=s
+rts_cores=1
+rts_max_heap_gib=40
+rts_compaction_threshold=20
+meminfo_begin
+MemTotal:       53465088 kB
+MemAvailable:   52510964 kB
+SwapTotal:      12582912 kB
+SwapFree:       12581364 kB
+meminfo_end
+model_sha256_begin
+af501962709deeabea2c563ac9726f6c0eaeaa1fc98c7c17cd5f043db9376b25  $HOME/rev092-work/phase2_MA1_MA2_matched_v2/models/tls13/baseline_security.spthy
+c4dcf7b1d6d6410420d8a74e3ec19c1f03755c4c75ccdf7a5a33517268bf1f2e  $HOME/rev092-work/phase2_MA1_MA2_matched_v2/models/tls13/state_carrier_security.spthy
+model_sha256_end
+f5d8b398c93b30e003072552fd512af9f3ef418825411bace1dc444c71ffb901  $HOME/rev092-work/phase2_MA1_MA2_matched_v2/plans/MA2_TLS13_sss_4h.tsv
+d49bb968d080a61c38d6201bfd78391c7896efc5544240259de8a8276d833d32  $HOME/rev092-work/phase2_MA1_MA2_matched_v2/scripts/run_matrix.sh

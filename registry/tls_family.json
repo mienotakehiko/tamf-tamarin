@@ -1,0 +1,10 @@
+{
+  "family": "tls",
+  "description": "Rule name patterns for attacker rules in the TLS 1.3 family of models (TLS13Tamarin and KEMTLS-TLS13Tamarin). Each entry is a Python regular expression that the detector R1_v2 searches in a rule name.",
+  "ATTACKER_RULE_PATTERNS": [
+    "^Reveal_",
+    "^Corrupt_",
+    "^Leak_",
+    "Compromise"
+  ]
+}

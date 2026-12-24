@@ -1,0 +1,85 @@
+maude tool: 'maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory EUFCMA_signing_oracle_only_v2] Theory loaded
+[Theory EUFCMA_signing_oracle_only_v2] Theory translated
+[Theory EUFCMA_signing_oracle_only_v2] Derivation checks started
+[Theory EUFCMA_signing_oracle_only_v2] Derivation checks ended
+[Theory EUFCMA_signing_oracle_only_v2] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Sk( $A, skA ) ▶₁ #i
+1: Raw_SignedMessage( $A, m ) ▶₂ #i
+2: !KU( sign(m, skA) ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Sk( $A, skA ) ▶₁ #i
+1: Raw_SignedMessage( $A, M ) ▶₂ #i
+2: !KU( sign(M, skA) ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: Raw_SignedMessage( $A, M ) ▶₂ #i
+1: !KU( sign(M, ~sk) ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+	Command being timed: "timeout 3600s tamarin-prover ./review_round2/euf_cma/oracle_only/model_fixed.spthy --heuristic=O --oraclename=oracles/euf_cma/myoracle.py --prove=existential_unforgeability --prove=messages_authentication --prove=sign_verify"
+	User time (seconds): 0.70
+	System time (seconds): 0.06
+	Percent of CPU this job got: 9%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 37668
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 15783
+	Voluntary context switches: 1551
+	Involuntary context switches: 261
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

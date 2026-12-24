@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# Clones of the public repositories, fetched by scripts/fetch_external.sh.
+external/*/
+/work/
+/private/
+/runs/
+.venv/
+
+Table19_candidates_*.txt
+selected_records.zip
+local.json
+
+# Local experiments and private packages
+/old/
+/TAMF_A1_PRIVATE/
+/TAMF_AUTHOR/
+/author-tools/
+TAMF_*PRIVATE*
+TAMF_*Author*
+TAMF_*share.zip

@@ -1,0 +1,5 @@
+id	group	variant	lemma	quantifier	heuristic_cli	sha256	outcome	review	seconds	returncode	rss_kib
+J0001	A2	baseline	exists_C3b	exists-trace	S	715faf9bc1f204d9e18b4936f9792dd3b2a3fc72baa1277dffe2abd9b35a7563	VERIFIED	derivcheck_timeout	77.024	0	2646704
+J0002	A2	structured	exists_C3b	exists-trace	S	90577a026b1d1fd36367d415456785de3a85137ea94e05c048fe4d9c68ddede7	VERIFIED	derivcheck_timeout	73.072	0	2763244
+J0003	A2	baseline	exists_S3fin	exists-trace	S	f688a6e9866abfc93d6f465084991aeb08d099b5296fb69bbeda6f94677c1a44	VERIFIED	derivcheck_timeout	91.393	0	2542028
+J0004	A2	structured	exists_S3fin	exists-trace	S	6cdd07dc700496192f14241e476dc8fc7f66a4b249fb00e8d1778966792d26a7	VERIFIED	derivcheck_timeout	91.612	0	2572712

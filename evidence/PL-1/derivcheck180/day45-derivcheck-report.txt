@@ -1,0 +1,32 @@
+Day 4.5 derivation-check audit
+
+Decision: PASS_BASELINE_LIMITATION
+Interpretation: The same derivation-check warning persisted in the baseline and all four variants. Treat it as a baseline limitation; retain only the designated-lemma preservation claim.
+
+variant              exec             exit validation            same warning  same counts    wall(s)
+baseline             completed           0 warning_persisted             True         True    185.673
+client_flat          completed           0 warning_persisted             True         True    186.299
+client_structured    completed           0 warning_persisted             True         True    184.794
+server_flat          completed           0 warning_persisted             True         True    183.830
+server_structured    completed           0 warning_persisted             True         True    184.423
+
+Baseline warning block:
+  WARNING: the following wellformedness checks failed!
+  
+  Derivation Checks
+  =================
+  
+  Derivation checks timed out.
+  Use --derivcheck-timeout=INT to configure timeout.
+  Set to 0 to deactivate for no timeout.
+  */
+  
+  /*
+  Generated from:
+  Tamarin version 1.12.0
+  Maude version 3.5.1
+  Git revision: UNKNOWN, branch: UNKNOWN
+  Compiled at: 2026-03-08 10:05:47.616272992 UTC
+  */
+  
+  end

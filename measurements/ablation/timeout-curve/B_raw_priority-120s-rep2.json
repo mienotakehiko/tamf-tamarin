@@ -1,0 +1,17 @@
+{
+  "variant": "B_raw_priority",
+  "budget_s": 120,
+  "rep": 2,
+  "status": "timeout",
+  "verified": false,
+  "falsified": false,
+  "exit_code": 124,
+  "elapsed_s": 122.659628813,
+  "maxrss_kib": 2458020,
+  "proof_steps": null,
+  "spthy": "$HOME/rev079-work/rev079-p2a-kit/models/B_raw_priority.spthy",
+  "stdout_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/B_raw_priority-120s-rep2.stdout",
+  "stderr_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/B_raw_priority-120s-rep2.stderr",
+  "time_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/B_raw_priority-120s-rep2.time.txt",
+  "command_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/B_raw_priority-120s-rep2.command.txt"
+}

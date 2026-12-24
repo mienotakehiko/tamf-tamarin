@@ -1,0 +1,17 @@
+{
+  "variant": "D_state_priority",
+  "budget_s": 600,
+  "rep": 3,
+  "status": "verified",
+  "verified": true,
+  "falsified": false,
+  "exit_code": 0,
+  "elapsed_s": 77.069767433,
+  "maxrss_kib": 1163760,
+  "proof_steps": 1129,
+  "spthy": "$HOME/rev079-work/rev079-p2a-kit/models/D_state_priority.spthy",
+  "stdout_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/D_state_priority-600s-rep3.stdout",
+  "stderr_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/D_state_priority-600s-rep3.stderr",
+  "time_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/D_state_priority-600s-rep3.time.txt",
+  "command_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/D_state_priority-600s-rep3.command.txt"
+}

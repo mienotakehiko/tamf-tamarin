@@ -1,0 +1,13 @@
+complete=yes
+variant=C_state_carrier
+heuristic=s
+rep=1
+rc=0
+outcome=VERIFIED
+budget=300
+derivcheck=30
+cores=2
+gc_log=$HOME/rev092-work/phase2_results/B4_targeted_gc/runs/C_state_carrier_hs_rep1.gc.log
+gc_log_bytes=1814986
+gc_rows=21855
+date=2026-07-25T01:57:50Z

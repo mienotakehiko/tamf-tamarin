@@ -1,0 +1,43 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory TLS_13_all_lemmas] Theory loaded
+[Theory TLS_13_all_lemmas] Theory translated
+[Theory TLS_13_all_lemmas] Derivation checks started
+[Theory TLS_13_all_lemmas] Derivation checks ended
+[Theory TLS_13_all_lemmas] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Step 3 (Max 5)
+[Saturating Sources] Done
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+tamarin-prover: Heap exhausted;
+tamarin-prover: Current maximum heap size is 42949672960 bytes (40960 MB).
+tamarin-prover: Use `+RTS -M<size>' to increase it.
+4,417,811,290,552 bytes allocated in the heap
+1,073,824,451,248 bytes copied during GC
+  42,040,372,512 bytes maximum residency (799 sample(s))
+      83,665,632 bytes maximum slop
+           41594 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     1058647 colls,     0 par   530.841s  536.023s     0.0005s    0.0066s
+  Gen  1       799 colls,     0 par   10456.771s  10549.471s     13.2033s    113.3167s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 13237 (174 converted, 0 overflowed, 0 dud, 4630 GC'd, 8433 fizzled)
+
+  INIT    time    0.001s  (  0.000s elapsed)
+  MUT     time  1010.535s  (1004.201s elapsed)
+  GC      time  10987.612s  (11085.494s elapsed)
+  EXIT    time    0.007s  (  0.006s elapsed)
+  Total   time  11998.155s  (12089.700s elapsed)
+
+  Alloc rate    4,371,755,522 bytes per MUT second
+
+  Productivity   8.4% of total user, 8.3% of total elapsed
+

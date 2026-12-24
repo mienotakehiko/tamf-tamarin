@@ -1,0 +1,25 @@
+{
+  "release": "1.12.0",
+  "release_tag": "1120",
+  "row": "baseline",
+  "lemma": "server_finished_running",
+  "repeat": 2,
+  "status": "verified",
+  "return_code": 0,
+  "wall_clock_s": 35.24575159799997,
+  "timeout_s": 180.0,
+  "derivcheck_timeout_s": 30,
+  "rts_cores": 2,
+  "model": "$HOME/rev078-work/rev078-artifact-kit/measurements/pl1-variants/baseline.spthy",
+  "command": [
+    "/home/linuxbrew/.linuxbrew/Cellar/tamarin-prover/1.12.0/bin/tamarin-prover",
+    "--prove=server_finished_running",
+    "--derivcheck-timeout=30",
+    "$HOME/rev078-work/rev078-artifact-kit/measurements/pl1-variants/baseline.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/pl1-1120-baseline-server_finished_running-r2.stdout",
+  "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/pl1-1120-baseline-server_finished_running-r2.stderr"
+}

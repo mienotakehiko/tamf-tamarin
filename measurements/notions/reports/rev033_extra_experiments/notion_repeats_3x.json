@@ -1,0 +1,442 @@
+[
+  {
+    "benchmark": "euf_cma",
+    "condition": "full_tamf",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 35.88,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      35.75,
+      35.46,
+      35.16
+    ],
+    "repeat_peak_memory_mean_mb": 35.46,
+    "repeat_peak_memory_stdev_mb": 0.24
+  },
+  {
+    "benchmark": "euf_cma",
+    "condition": "oracle_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 36.79,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      36.23,
+      36.44,
+      36.52
+    ],
+    "repeat_peak_memory_mean_mb": 36.4,
+    "repeat_peak_memory_stdev_mb": 0.12
+  },
+  {
+    "benchmark": "euf_cma",
+    "condition": "raw",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 36.75,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      36.16,
+      35.73,
+      36.09
+    ],
+    "repeat_peak_memory_mean_mb": 35.99,
+    "repeat_peak_memory_stdev_mb": 0.19
+  },
+  {
+    "benchmark": "euf_cma",
+    "condition": "state_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 35.9,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      35.83,
+      35.51,
+      35.36
+    ],
+    "repeat_peak_memory_mean_mb": 35.57,
+    "repeat_peak_memory_stdev_mb": 0.2
+  },
+  {
+    "benchmark": "ind_cca",
+    "condition": "full_tamf",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 36.26,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      35.11,
+      36.19,
+      35.51
+    ],
+    "repeat_peak_memory_mean_mb": 35.6,
+    "repeat_peak_memory_stdev_mb": 0.45
+  },
+  {
+    "benchmark": "ind_cca",
+    "condition": "oracle_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 36.59,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      36.85,
+      35.64,
+      35.25
+    ],
+    "repeat_peak_memory_mean_mb": 35.91,
+    "repeat_peak_memory_stdev_mb": 0.68
+  },
+  {
+    "benchmark": "ind_cca",
+    "condition": "raw",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 37.69,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      37.5,
+      36.98,
+      37.11
+    ],
+    "repeat_peak_memory_mean_mb": 37.2,
+    "repeat_peak_memory_stdev_mb": 0.22
+  },
+  {
+    "benchmark": "ind_cca",
+    "condition": "state_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 37.89,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      35.88,
+      35.3,
+      37.09
+    ],
+    "repeat_peak_memory_mean_mb": 36.09,
+    "repeat_peak_memory_stdev_mb": 0.75
+  },
+  {
+    "benchmark": "ind_cpa",
+    "condition": "full_tamf",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 35.6,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      34.99,
+      35.25,
+      36.05
+    ],
+    "repeat_peak_memory_mean_mb": 35.43,
+    "repeat_peak_memory_stdev_mb": 0.45
+  },
+  {
+    "benchmark": "ind_cpa",
+    "condition": "oracle_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 36.6,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      36.12,
+      36.2,
+      36.64
+    ],
+    "repeat_peak_memory_mean_mb": 36.32,
+    "repeat_peak_memory_stdev_mb": 0.23
+  },
+  {
+    "benchmark": "ind_cpa",
+    "condition": "raw",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 38.76,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      37.34,
+      36.98,
+      37.28
+    ],
+    "repeat_peak_memory_mean_mb": 37.2,
+    "repeat_peak_memory_stdev_mb": 0.16
+  },
+  {
+    "benchmark": "ind_cpa",
+    "condition": "state_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 37.93,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      38.09,
+      36.46,
+      36.21
+    ],
+    "repeat_peak_memory_mean_mb": 36.92,
+    "repeat_peak_memory_stdev_mb": 0.83
+  },
+  {
+    "benchmark": "int_ctxt",
+    "condition": "full_tamf",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 38.79,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      38.48,
+      38.29,
+      38.18
+    ],
+    "repeat_peak_memory_mean_mb": 38.32,
+    "repeat_peak_memory_stdev_mb": 0.12
+  },
+  {
+    "benchmark": "int_ctxt",
+    "condition": "oracle_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 41.79,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      40.04,
+      40.11,
+      39.66
+    ],
+    "repeat_peak_memory_mean_mb": 39.94,
+    "repeat_peak_memory_stdev_mb": 0.2
+  },
+  {
+    "benchmark": "int_ctxt",
+    "condition": "raw",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 40.88,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      40.04,
+      39.88,
+      40.36
+    ],
+    "repeat_peak_memory_mean_mb": 40.09,
+    "repeat_peak_memory_stdev_mb": 0.2
+  },
+  {
+    "benchmark": "int_ctxt",
+    "condition": "state_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 37.59,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      39.0,
+      37.39,
+      38.16
+    ],
+    "repeat_peak_memory_mean_mb": 38.18,
+    "repeat_peak_memory_stdev_mb": 0.66
+  },
+  {
+    "benchmark": "ow_cpa",
+    "condition": "full_tamf",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 35.02,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      34.55,
+      34.67,
+      35.18
+    ],
+    "repeat_peak_memory_mean_mb": 34.8,
+    "repeat_peak_memory_stdev_mb": 0.27
+  },
+  {
+    "benchmark": "ow_cpa",
+    "condition": "oracle_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 35.39,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      34.94,
+      35.18,
+      34.23
+    ],
+    "repeat_peak_memory_mean_mb": 34.78,
+    "repeat_peak_memory_stdev_mb": 0.4
+  },
+  {
+    "benchmark": "ow_cpa",
+    "condition": "raw",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 36.15,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      35.28,
+      35.72,
+      35.95
+    ],
+    "repeat_peak_memory_mean_mb": 35.65,
+    "repeat_peak_memory_stdev_mb": 0.28
+  },
+  {
+    "benchmark": "ow_cpa",
+    "condition": "state_only",
+    "original_wall_clock_s": null,
+    "original_peak_memory_mb": 36.03,
+    "statuses": [
+      "verified",
+      "verified",
+      "verified"
+    ],
+    "status_consistent": true,
+    "repeat_wall_clock_s": [],
+    "repeat_wall_clock_mean_s": null,
+    "repeat_wall_clock_stdev_s": 0.0,
+    "repeat_peak_memory_mb": [
+      36.41,
+      36.03,
+      35.32
+    ],
+    "repeat_peak_memory_mean_mb": 35.92,
+    "repeat_peak_memory_stdev_mb": 0.45
+  }
+]

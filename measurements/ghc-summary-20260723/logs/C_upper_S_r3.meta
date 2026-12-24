@@ -1,0 +1,10 @@
+complete=yes
+variant=C_state_carrier
+heuristic=S
+rep=3
+budget=300
+derivcheck=30
+cores=2
+rc=124
+outcome=TIMEOUT
+date=2026-07-23T02:47:58Z
