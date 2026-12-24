@@ -1,0 +1,96 @@
+{
+  "old": "rev21",
+  "new": "kemtls",
+  "layers": {
+    "model": {
+      "files_old": 15,
+      "files_new": 18,
+      "shared": 15,
+      "shared_changed": 13,
+      "only_in_new": 3,
+      "only_in_old": 0,
+      "changed_lines": 1036
+    },
+    "lemmas": {
+      "files_old": 10,
+      "files_new": 32,
+      "shared": 7,
+      "shared_changed": 7,
+      "only_in_new": 25,
+      "only_in_old": 3,
+      "changed_lines": 837
+    },
+    "tests": {
+      "files_old": 3,
+      "files_new": 4,
+      "shared": 3,
+      "shared_changed": 3,
+      "only_in_new": 1,
+      "only_in_old": 0,
+      "changed_lines": 216
+    },
+    "attack": {
+      "files_old": 4,
+      "files_new": 6,
+      "shared": 4,
+      "shared_changed": 1,
+      "only_in_new": 2,
+      "only_in_old": 0,
+      "changed_lines": 4
+    }
+  },
+  "model_files": [
+    {
+      "file": "client_basic.m4i",
+      "changed_lines": 328
+    },
+    {
+      "file": "server_basic.m4i",
+      "changed_lines": 297
+    },
+    {
+      "file": "crypto.m4i",
+      "changed_lines": 92
+    },
+    {
+      "file": "state.m4i",
+      "changed_lines": 84
+    },
+    {
+      "file": "client_psk.m4i",
+      "changed_lines": 83
+    },
+    {
+      "file": "server_psk.m4i",
+      "changed_lines": 53
+    },
+    {
+      "file": "post_hs.m4i",
+      "changed_lines": 30
+    },
+    {
+      "file": "msgs.m4i",
+      "changed_lines": 22
+    },
+    {
+      "file": "pki.m4i",
+      "changed_lines": 14
+    },
+    {
+      "file": "model.m4i",
+      "changed_lines": 13
+    },
+    {
+      "file": "adversary.m4i",
+      "changed_lines": 11
+    },
+    {
+      "file": "header.m4i",
+      "changed_lines": 8
+    },
+    {
+      "file": "actions.m4i",
+      "changed_lines": 1
+    }
+  ]
+}

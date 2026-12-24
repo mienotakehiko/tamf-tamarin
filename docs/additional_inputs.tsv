@@ -1,0 +1,16 @@
+archive	bytes	sha256	status	use
+B1_KEMTLS_v8_combined.zip	3922	2cb3ca698e7ee06f8ee8015790328ba7220609bd8f2cc3a30b59c231da06a9a5	reference	P2-K summary only, no additional trial
+B2-TLS13-v1_1-final-evidence-20260726T032048Z.tar.gz	782878	a651e375cb5bd713b1c416a21e3aedb025d1c3499bcb41a62d317557e87e607f	identical	P2-T
+day2_v257_internal_tactic_fix.zip	13729	98ff23a7ece132e41dd748a059067fe1f7a4765be265314d4bd60e9c277c5452	excluded	adaptive IND-CCA2, unrelated to Table 19
+day3-hotspot-results.tar.gz	7682	38eb88c8a5bba5f35abfd845bb3fb069b0ac156c6d642d066baf50fc1d6cbdd0	added	Table 15, patch hashes and change counts
+day4-pl1-measurement-results.tar.gz	1122408	71062c2f34adb72a64c59b25746c5ee6f886310ab735c08dcffe11a8ab15ea3e	identical	PL-1
+day45-derivcheck-results.tar.gz	66982	46d18cda0216c2eb018790a4c4161a5dfaeb0a359999640545fc7565350f729f	added	Section 7.5 and Table 20 F7, five diagnostic runs
+day5-trace-results-final.tar.gz	4070758	e61bce9784379d6c1577506de3b9fead52ab67db47dccdca04fc89aa48536974	identical	Section 5.3 limited precomputation
+day55-ablation-results.tar.gz	940479	c5c84a9954b2dc9657ce84f199829c8042b8d104944651ebea5f04cf5b561f42	identical	separate 12-run session
+p2a-results.tar.gz	6912124	cb47dc468ab53297af9f087219df0897bbd169d9f3143df55d5313faa1b6a626	added	Table 6, 48 trials and model hashes
+p2b-kemtls-inventory.tar.gz	3161	55e307c8decaee756182b04291bce9490bdc9e6430cfb804649e7d7feedaba90	added	KEMTLS pinned revision and file inventory
+p3a-final-labels-v2.tar.gz	1593	ba9908e02b9f6d39420782a08380221f402c2e06d9285998ea7e7f2abb8c833f	identical	48 assisted labels
+phase2-B1-final-evidence-20260726T121030Z.tar.gz	52179412	4f6683b1610662ac126075c5edbf8230a36af07e1352701b5020b146c648850e	repack	275/277 equal, package manifest and checksums changed only
+phase2-B4-targeted-gc-20260725T023712Z.tar.gz	22525945	fd6dd82a8609c938903da6ecb08e810b96b91fa093335e04fed3d6571184b777	identical	Table 8, nine GC traces
+rev079_p2_execution_helpers.zip	5235	bed09b23af7d6a8dbd0204fbb7675cf5cae4e674dbbfb1cc3351b48146954e4e	added	P2-a measurement driver for timing and schedule, private archive
+robustness-battery-results-v3-20260721T082226Z.tar.gz	3440800	0ba35f28ecd82d16033f2e88d4be62832d6015ff60c87cf70d897da114115c62	added	Table 7, complete 30 stream sets including six invalid attempts

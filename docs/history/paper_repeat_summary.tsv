@@ -1,0 +1,5 @@
+condition	mean_s	avg_row_cv_pct	basis
+raw	0.81	27.51	manuscript_only
+state_only	0.70	20.12	manuscript_only
+oracle_only	13.52	9.29	manuscript_only
+full_tamf	13.44	9.17	manuscript_only

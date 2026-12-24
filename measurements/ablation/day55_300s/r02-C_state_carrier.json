@@ -1,0 +1,28 @@
+{
+  "repeat": 2,
+  "position": 2,
+  "condition": "C_state_carrier",
+  "model": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/C_state_carrier.spthy",
+  "status": "completed",
+  "proof_result": "verified",
+  "exit_code": 0,
+  "wall_clock_s": 77.01418197300518,
+  "maximum_rss_kib": 1453592,
+  "reported_processing_time_s": 78.37,
+  "verified_steps": 1081,
+  "command": [
+    "tamarin-prover",
+    "--diff",
+    "--prove",
+    "--derivcheck-timeout=30",
+    "--heuristic=s",
+    "--stop-on-trace=dfs",
+    "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/C_state_carrier.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r02-C_state_carrier.stdout",
+  "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r02-C_state_carrier.stderr",
+  "time_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r02-C_state_carrier.time.txt"
+}

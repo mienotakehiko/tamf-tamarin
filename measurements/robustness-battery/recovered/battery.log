@@ -1,0 +1,147 @@
+========================================================
+Robustness Battery v2 run
+started_utc: 2026-07-21T06:05:06Z
+hostname:    HOST
+tamarin:     1.12.0
+tamarin_bin: $HOME/.local/bin/tamarin-prover
+maude:       3.5.1
+kernel:      Linux 5.15.153.1-microsoft-standard-WSL2 x86_64
+cores_avail: 20
+mem_total:   32717168 kB
+mem_avail:   31880544 kB
+swap_total:  8388608 kB
+budget_s:    300
+derivcheck:  30
+rts_cores:   2
+heuristics:  s S c C p
+reps:        3
+manifest:    $HOME/rev084-work/robustness_battery_kit_v2/runs/run-manifest.txt
+========================================================
+-- C_hs_r1 start=06:05:06Z
+   C_hs_r1: VERIFIED wall=62.30s rss=1056856kB rc=0 oom_delta=NA
+-- A_hs_r1 start=06:06:08Z
+   A_hs_r1: TIMEOUT wall=300.10s rss=5012416kB rc=124 oom_delta=NA
+-- C_hS_r1 start=06:11:08Z
+   C_hS_r1: TIMEOUT wall=300.37s rss=21481772kB rc=124 oom_delta=NA
+-- A_hS_r1 start=06:16:08Z
+   A_hS_r1: TIMEOUT wall=300.11s rss=5395284kB rc=124 oom_delta=NA
+-- C_hc_r1 start=06:21:09Z
+   C_hc_r1: TIMEOUT wall=300.39s rss=23155576kB rc=124 oom_delta=NA
+-- A_hc_r1 start=06:26:09Z
+   A_hc_r1: TIMEOUT wall=299.70s rss=5169028kB rc=124 oom_delta=NA
+-- C_hC_r1 start=06:31:09Z
+   C_hC_r1: TIMEOUT wall=299.59s rss=8624004kB rc=124 oom_delta=NA
+-- A_hC_r1 start=06:36:08Z
+   A_hC_r1: TIMEOUT wall=298.53s rss=5237628kB rc=124 oom_delta=NA
+-- C_hp_r1 start=06:41:07Z
+   C_hp_r1: ERROR wall=2.14s rss=38252kB rc=1 oom_delta=NA
+-- A_hp_r1 start=06:41:09Z
+   A_hp_r1: ERROR wall=3.63s rss=38568kB rc=1 oom_delta=NA
+-- A_hs_r2 start=06:41:13Z
+   A_hs_r2: TIMEOUT wall=297.81s rss=5129104kB rc=124 oom_delta=NA
+-- C_hs_r2 start=06:46:10Z
+   C_hs_r2: VERIFIED wall=58.40s rss=1065364kB rc=0 oom_delta=NA
+-- A_hS_r2 start=06:47:09Z
+   A_hS_r2: TIMEOUT wall=298.07s rss=5387128kB rc=124 oom_delta=NA
+-- C_hS_r2 start=06:52:07Z
+   C_hS_r2: TIMEOUT wall=297.22s rss=22254468kB rc=124 oom_delta=NA
+-- A_hc_r2 start=06:57:04Z
+   A_hc_r2: TIMEOUT wall=296.43s rss=5019500kB rc=124 oom_delta=NA
+-- C_hc_r2 start=07:02:01Z
+   C_hc_r2: TIMEOUT wall=295.63s rss=22472620kB rc=124 oom_delta=NA
+-- A_hC_r2 start=07:06:56Z
+   A_hC_r2: TIMEOUT wall=295.39s rss=5408620kB rc=124 oom_delta=NA
+-- C_hC_r2 start=07:11:52Z
+   C_hC_r2: TIMEOUT wall=294.87s rss=8344444kB rc=124 oom_delta=NA
+-- A_hp_r2 start=07:16:46Z
+   A_hp_r2: ERROR wall=3.64s rss=38580kB rc=1 oom_delta=NA
+-- C_hp_r2 start=07:16:50Z
+   C_hp_r2: ERROR wall=2.43s rss=37096kB rc=1 oom_delta=NA
+-- C_hs_r3 start=07:16:53Z
+   C_hs_r3: VERIFIED wall=57.97s rss=1340684kB rc=0 oom_delta=NA
+-- A_hs_r3 start=07:17:51Z
+   A_hs_r3: TIMEOUT wall=295.21s rss=5132220kB rc=124 oom_delta=NA
+-- C_hS_r3 start=07:22:46Z
+   C_hS_r3: TIMEOUT wall=295.49s rss=23882580kB rc=124 oom_delta=NA
+-- A_hS_r3 start=07:27:41Z
+   A_hS_r3: TIMEOUT wall=294.75s rss=5101412kB rc=124 oom_delta=NA
+-- C_hc_r3 start=07:32:36Z
+   C_hc_r3: TIMEOUT wall=295.34s rss=24003568kB rc=124 oom_delta=NA
+-- A_hc_r3 start=07:37:31Z
+   A_hc_r3: TIMEOUT wall=294.97s rss=5108624kB rc=124 oom_delta=NA
+-- C_hC_r3 start=07:42:26Z
+   C_hC_r3: TIMEOUT wall=294.96s rss=8458180kB rc=124 oom_delta=NA
+-- A_hC_r3 start=07:47:21Z
+   A_hC_r3: TIMEOUT wall=294.78s rss=5335932kB rc=124 oom_delta=NA
+-- C_hp_r3 start=07:52:16Z
+   C_hp_r3: ERROR wall=2.17s rss=40000kB rc=1 oom_delta=NA
+-- A_hp_r3 start=07:52:18Z
+   A_hp_r3: ERROR wall=3.17s rss=39556kB rc=1 oom_delta=NA
+-- all runs complete, finished_utc=2026-07-21T07:52:22Z
+[extract_phase_timing] 30 runs parsed -> $HOME/rev084-work/robustness_battery_kit_v2/runs/phase_timing.tsv
+
+=== Battery summary ===
+variant  heuristic  rep  outcome   wall_s  rss_kb    rc   tamarin_version  oom_kill_delta
+C        s          1    VERIFIED  62.30   1056856   0    1.12.0           NA
+A        s          1    TIMEOUT   300.10  5012416   124  1.12.0           NA
+C        S          1    TIMEOUT   300.37  21481772  124  1.12.0           NA
+A        S          1    TIMEOUT   300.11  5395284   124  1.12.0           NA
+C        c          1    TIMEOUT   300.39  23155576  124  1.12.0           NA
+A        c          1    TIMEOUT   299.70  5169028   124  1.12.0           NA
+C        C          1    TIMEOUT   299.59  8624004   124  1.12.0           NA
+A        C          1    TIMEOUT   298.53  5237628   124  1.12.0           NA
+C        p          1    ERROR     2.14    38252     1    1.12.0           NA
+A        p          1    ERROR     3.63    38568     1    1.12.0           NA
+A        s          2    TIMEOUT   297.81  5129104   124  1.12.0           NA
+C        s          2    VERIFIED  58.40   1065364   0    1.12.0           NA
+A        S          2    TIMEOUT   298.07  5387128   124  1.12.0           NA
+C        S          2    TIMEOUT   297.22  22254468  124  1.12.0           NA
+A        c          2    TIMEOUT   296.43  5019500   124  1.12.0           NA
+C        c          2    TIMEOUT   295.63  22472620  124  1.12.0           NA
+A        C          2    TIMEOUT   295.39  5408620   124  1.12.0           NA
+C        C          2    TIMEOUT   294.87  8344444   124  1.12.0           NA
+A        p          2    ERROR     3.64    38580     1    1.12.0           NA
+C        p          2    ERROR     2.43    37096     1    1.12.0           NA
+C        s          3    VERIFIED  57.97   1340684   0    1.12.0           NA
+A        s          3    TIMEOUT   295.21  5132220   124  1.12.0           NA
+C        S          3    TIMEOUT   295.49  23882580  124  1.12.0           NA
+A        S          3    TIMEOUT   294.75  5101412   124  1.12.0           NA
+C        c          3    TIMEOUT   295.34  24003568  124  1.12.0           NA
+A        c          3    TIMEOUT   294.97  5108624   124  1.12.0           NA
+C        C          3    TIMEOUT   294.96  8458180   124  1.12.0           NA
+A        C          3    TIMEOUT   294.78  5335932   124  1.12.0           NA
+C        p          3    ERROR     2.17    40000     1    1.12.0           NA
+A        p          3    ERROR     3.17    39556     1    1.12.0           NA
+
+=== Phase evidence ===
+variant  heuristic  rep  derivcheck_s  main_s  total_s
+C        s          1    NA            NA      62.29
+A        s          1    NA            NA      300.09
+C        S          1    NA            NA      300.36
+A        S          1    NA            NA      300.10
+C        c          1    NA            NA      300.38
+A        c          1    NA            NA      299.70
+C        C          1    NA            NA      299.59
+A        C          1    NA            NA      298.52
+C        p          1    NA            NA      2.14
+A        p          1    NA            NA      3.63
+C        s          2    NA            NA      58.39
+A        s          2    NA            NA      297.80
+C        S          2    NA            NA      297.21
+A        S          2    NA            NA      298.06
+C        c          2    NA            NA      295.62
+A        c          2    NA            NA      296.43
+C        C          2    NA            NA      294.87
+A        C          2    NA            NA      295.39
+C        p          2    NA            NA      2.43
+A        p          2    NA            NA      3.64
+C        s          3    NA            NA      57.97
+A        s          3    NA            NA      295.21
+C        S          3    NA            NA      295.48
+A        S          3    NA            NA      294.74
+C        c          3    NA            NA      295.33
+A        c          3    NA            NA      294.96
+C        C          3    NA            NA      294.96
+A        C          3    NA            NA      294.77
+C        p          3    NA            NA      2.17
+A        p          3    NA            NA      3.16

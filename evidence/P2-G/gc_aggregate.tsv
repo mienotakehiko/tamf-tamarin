@@ -1,0 +1,6 @@
+variant	heuristic	n	outcomes	peak_rss_gib_median	max_observed_live_gib_median	max_oldest_gen_live_gib_median	captured_alloc_gib_median	captured_gc_elapsed_pct_median	gc_events_median
+A_raw	s	1	TIMEOUT	3.9628	2.6478	1.3333	1546.589	22.4	269525.0
+C_state_carrier	C	1	TIMEOUT	7.288	4.6903	2.4263	569.5554	33.27	96873.0
+C_state_carrier	S	3	TIMEOUT,TIMEOUT,TIMEOUT	16.1738	11.7122	6.0375	675.8856	32.2	109278.0
+C_state_carrier	c	3	TIMEOUT,TIMEOUT,TIMEOUT	18.5507	11.2846	6.8819	743.4105	30.66	117876.0
+C_state_carrier	s	1	VERIFIED	1.0596	0.7873	0.3953	103.1622	20.26	21849.0

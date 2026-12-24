@@ -1,0 +1,9 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory TLS_13_sources] Theory loaded
+[Theory TLS_13_sources] Theory translated
+[Theory TLS_13_sources] Derivation checks started
+[Open Chains] Too many chain constraints, stopping precomputation. Open Chains limits (can be changed with -c=): 10
+[Theory TLS_13_sources] Derivation checks ended
+[Theory TLS_13_sources] Theory closed

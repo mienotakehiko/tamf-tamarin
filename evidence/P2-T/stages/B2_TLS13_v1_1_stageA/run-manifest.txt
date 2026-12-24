@@ -1,0 +1,17 @@
+experiment=B2_TLS13_resource_bounded_v1_1
+started_utc=2026-07-25T11:04:31Z
+tamarin=Compiled at: 2026-03-08 10:05:47.616272992 UTC
+plan=$HOME/rev092-work/phase2_B2_tls13_resource_bounded_v1_1/plans/stageA.tsv
+plan_sha256=5c0852d76c9e9323465b754ab3e4b948f49e72804ac1902f38343f7d536d3771
+budget_s=21600
+derivcheck_s=30
+heuristic=s
+rts_cores=1
+rts_max_heap_gib=40
+rts_compaction_threshold=20
+source_commit=67262370672b2cbcc461179e9d3e87eddcfcb999
+compatibility_map=sg <-> ClientSgState(sg)
+5c0852d76c9e9323465b754ab3e4b948f49e72804ac1902f38343f7d536d3771  $HOME/rev092-work/phase2_B2_tls13_resource_bounded_v1_1/plans/stageA.tsv
+badbf67eeeb4874372c01150045e52b6d3d34f6e5500a1aa83031122e3dce4c4  $HOME/rev092-work/phase2_B2_tls13_resource_bounded_v1_1/scripts/run_B2_resource_bounded.sh
+af501962709deeabea2c563ac9726f6c0eaeaa1fc98c7c17cd5f043db9376b25  $HOME/rev092-work/B2_TLS13_v1_1/models/baseline_security.spthy
+c4dcf7b1d6d6410420d8a74e3ec19c1f03755c4c75ccdf7a5a33517268bf1f2e  $HOME/rev092-work/B2_TLS13_v1_1/models/state_carrier_security.spthy

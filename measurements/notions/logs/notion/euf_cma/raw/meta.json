@@ -1,0 +1,31 @@
+{
+  "suite": "notion",
+  "benchmark": "euf_cma",
+  "condition": "raw",
+  "status": "verified",
+  "spthy_path": "./review_round2/euf_cma/raw/model_fixed.spthy",
+  "lemma_list_path": "./review_round2/euf_cma/raw/lemmas.txt",
+  "oracle_path": null,
+  "timeout_sec": 3600,
+  "command": "/usr/bin/time -v timeout 3600s tamarin-prover ./review_round2/euf_cma/raw/model_fixed.spthy --prove=existential_unforgeability --prove=messages_authentication --prove=sign_verify",
+  "returncode": 0,
+  "peak_memory_mb": 36.75,
+  "wall_clock": "00.52",
+  "stdout_log": "./logs/notion/euf_cma/raw/stdout.log",
+  "stderr_log": "./logs/notion/euf_cma/raw/stderr.log",
+  "time_log": "./logs/notion/euf_cma/raw/time.log",
+  "lemma_results": [
+    {
+      "lemma": "existential_unforgeability",
+      "status": "verified"
+    },
+    {
+      "lemma": "messages_authentication",
+      "status": "verified"
+    },
+    {
+      "lemma": "sign_verify",
+      "status": "verified"
+    }
+  ]
+}

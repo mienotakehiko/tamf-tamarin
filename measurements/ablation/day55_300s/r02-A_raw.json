@@ -1,0 +1,28 @@
+{
+  "repeat": 2,
+  "position": 4,
+  "condition": "A_raw",
+  "model": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/A_raw.spthy",
+  "status": "timeout",
+  "proof_result": "timeout",
+  "exit_code": 124,
+  "wall_clock_s": 300.08857948300283,
+  "maximum_rss_kib": 3447208,
+  "reported_processing_time_s": null,
+  "verified_steps": null,
+  "command": [
+    "tamarin-prover",
+    "--diff",
+    "--prove",
+    "--derivcheck-timeout=30",
+    "--heuristic=s",
+    "--stop-on-trace=dfs",
+    "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/A_raw.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r02-A_raw.stdout",
+  "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r02-A_raw.stderr",
+  "time_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r02-A_raw.time.txt"
+}

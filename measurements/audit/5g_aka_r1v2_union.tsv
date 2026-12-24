@@ -1,0 +1,8 @@
+path	R1_v2	matched_rules
+5G-AKA-bindingChannel/5G_AKA.spthy	1	secureChannel_compromised_out reveal_Ltk_Sym reveal_Ltk_Sqn reveal_Ltk_supi reveal_sk_HN
+5G-AKA-bindingChannel/5G_AKA_fix.spthy	1	secureChannel_compromised_out reveal_Ltk_Sym reveal_Ltk_Sqn reveal_Ltk_supi reveal_sk_HN
+5G-AKA-nonBindingChannel/5G_AKA.spthy	1	secureChannel_compromised_out reveal_Ltk_Sym reveal_Ltk_Sqn reveal_Ltk_supi reveal_sk_HN
+5G-AKA-nonBindingChannel/5G_AKA_fix.spthy	1	secureChannel_compromised_out reveal_Ltk_Sym reveal_Ltk_Sqn reveal_Ltk_supi reveal_sk_HN
+5G-AKA-untraceability/5G_AKA_passive_privacy_game.spthy	0	
+5G-AKA-untraceability/5G_AKA_priv.spthy	1	secureChannel_compromised_out reveal_Ltk_Sym reveal_Ltk_Sqn reveal_Ltk_supi reveal_sk_HN
+5G-AKA-untraceability/5G_AKA_simplified_privacy_active.spthy	0	

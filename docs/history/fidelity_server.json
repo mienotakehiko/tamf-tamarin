@@ -1,0 +1,31 @@
+{
+  "L1_semantic_obligation": {
+    "flat_has_tuple": true,
+    "pass": true,
+    "structured_has_tuple": true
+  },
+  "L2_flat_fact_threading": {
+    "kdfcontext_fact_occurrences": 21,
+    "pass": true
+  },
+  "L2_structured_state_field": {
+    "continuation_prev_to_cur": true,
+    "default_init_in_state": true,
+    "field_declaration_in_state": true,
+    "pass": true,
+    "prev_field_in_state": true,
+    "tuple_defined_in_hotspot": true
+  },
+  "L3_adversary_interface_flat": {
+    "genuinely_new_network_facts": [],
+    "pass": true
+  },
+  "L3_adversary_interface_structured": {
+    "genuinely_new_network_facts": [],
+    "pass": true
+  },
+  "flat_patch_sha256": "88639feff1fffe216c126e53f422cec183db196b1d65e198e023f616a3d733ae",
+  "hotspot": "server",
+  "overall": "PASS",
+  "structured_patch_sha256": "539700eee6fa122eab8cdcd7c679f0dca3cc37d1d1c5787fb5aea683cd259bd0"
+}

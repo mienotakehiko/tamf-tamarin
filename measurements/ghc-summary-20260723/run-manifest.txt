@@ -1,0 +1,14 @@
+phase2_step=B4
+started_utc=2026-07-23T01:33:40Z
+hostname=HOST
+tamarin=Compiled at: 2026-03-08 10:05:47.616272992 UTC
+tamarin_bin=$HOME/.local/bin/tamarin-prover
+budget_s=300
+derivcheck_s=30
+rts_cores=2
+heuristics=s S c C
+reps=1 2 3
+models_dir=$HOME/rev092-work/phase2_execution_kit_v2/models
+36df99c9f789af730b61b2d3ae4c9b12cf3a918fd808454dd7a5767040df515a  $HOME/rev092-work/phase2_execution_kit_v2/models/A_raw.spthy
+2cd6fb98e5cb9d3508ee4e4fd6d91432bbae6a1f662327ecfc214233d14f36b4  $HOME/rev092-work/phase2_execution_kit_v2/models/C_state_carrier.spthy
+be917d8214bfff897e1bce084b848a04ddaf16980d562b32580b2a03134512c7  scripts/run_B4_ghc_stats_v2.sh

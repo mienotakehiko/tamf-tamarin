@@ -1,0 +1,145 @@
+maude tool: 'maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory INTCTXT_symmetric_aead_oracle_only_v2] Theory loaded
+[Theory INTCTXT_symmetric_aead_oracle_only_v2] Theory translated
+[Theory INTCTXT_symmetric_aead_oracle_only_v2] Derivation checks started
+[Theory INTCTXT_symmetric_aead_oracle_only_v2] Derivation checks ended
+[Theory INTCTXT_symmetric_aead_oracle_only_v2] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Kenc( $A, kE ) ▶₂ #i
+1: !Ktag( $A, kT ) ▶₃ #i
+2: !KU( ~m_s ) @ #vk.1
+3: !KU( ~n_s ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Ktag( $A, kT ) ▶₁ #i
+1: Raw_IssuedCipher( c, payload, tag(payload, kT) ) ▶₂ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (#i < #j)  ∥ (#j < #i)
+1: Raw_IssuedCipher( c_s, payload_s, tg_s ) ▶₀ #i
+2: Raw_OracleIssuedCipher( c_o, payload_o, tg_o ) ▶₁ #i
+3: OracleVerifiedState( c_o ) ▶₂ #i
+4: Raw_IssuedCipher( c_s, payload_s.1, tg_s.1 ) ▶₀ #j
+5: Raw_OracleIssuedCipher( c_o, payload_o.1, tg_o.1 ) ▶₁ #j
+6: OracleVerifiedState( c_o ) ▶₂ #j
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+4
+0
+2
+3
+5
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Ktag( $A, kT ) ▶₃ #i
+1: !KU( ~m_s ) @ #vk.1
+2: !KU( ~n_s ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~m_s ) @ #vk.1
+1: !KU( ~n_s ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (#i < #j)  ∥ (#j < #i)
+1: Raw_OracleIssuedCipher( c_o, payload_o, tg_o ) ▶₁ #i
+2: OracleVerifiedState( c_o ) ▶₂ #i
+3: Raw_IssuedCipher( senc(<<~m_s, ~n_s>, tag(<~m_s, ~n_s>, ~kT)>,                       ~kE),                  payload_s, tg_s) ▶₀ #j
+4: Raw_OracleIssuedCipher( c_o, payload_o.1, tg_o.1 ) ▶₁ #j
+5: OracleVerifiedState( c_o ) ▶₂ #j
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~kE ) @ #vk.3
+1: !KU( ~n_s ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+	Command being timed: "timeout 3600s tamarin-prover ./review_round2/int_ctxt/oracle_only/model_fixed.spthy --heuristic=O --oraclename=oracles/int_ctxt/myoracle.py --prove=intctxt_value_notequal --prove=ciphertext_integrity --prove=payload_secrecy"
+	User time (seconds): 1.03
+	System time (seconds): 0.09
+	Percent of CPU this job got: 11%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 42796
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 23262
+	Voluntary context switches: 2387
+	Involuntary context switches: 221
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

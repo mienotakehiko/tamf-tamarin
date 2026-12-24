@@ -1,0 +1,31 @@
+{
+  "suite": "notion",
+  "benchmark": "int_ctxt",
+  "condition": "state_only",
+  "status": "verified",
+  "spthy_path": "./review_round2/int_ctxt/state_only/model_fixed.spthy",
+  "lemma_list_path": "./review_round2/int_ctxt/state_only/lemmas.txt",
+  "oracle_path": null,
+  "timeout_sec": 3600,
+  "command": "/usr/bin/time -v timeout 3600s tamarin-prover ./review_round2/int_ctxt/state_only/model_fixed.spthy --prove=intctxt_value_notequal --prove=ciphertext_integrity --prove=payload_secrecy",
+  "returncode": 0,
+  "peak_memory_mb": 37.59,
+  "wall_clock": "00.86",
+  "stdout_log": "./logs/notion/int_ctxt/state_only/stdout.log",
+  "stderr_log": "./logs/notion/int_ctxt/state_only/stderr.log",
+  "time_log": "./logs/notion/int_ctxt/state_only/time.log",
+  "lemma_results": [
+    {
+      "lemma": "intctxt_value_notequal",
+      "status": "verified"
+    },
+    {
+      "lemma": "ciphertext_integrity",
+      "status": "verified"
+    },
+    {
+      "lemma": "payload_secrecy",
+      "status": "verified"
+    }
+  ]
+}

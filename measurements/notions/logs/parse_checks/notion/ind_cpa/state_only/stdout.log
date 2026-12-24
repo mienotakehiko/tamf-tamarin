@@ -1,0 +1,121 @@
+theory INDCPA_asymmetric_encryption_state_only_v3
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, pair/2, pk/1, snd/1
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2
+
+rule (modulo E) Setup:
+   [ Fr( ~ltk ) ]
+  --[ OnlyOnce( ), Setup( $A, pk(~ltk) ) ]->
+   [ !Pk( $A, pk(~ltk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Get_pk:
+   [ !Pk( A, pkA ) ] --> [ Out( pkA ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Sender_encrypt:
+   [ Fr( ~m0_s ), Fr( ~m1_s ), !Pk( $A, pkA ) ]
+  --[
+  LeftMessage( ~m0_s ), RightMessage( ~m1_s ), Role( 'Sender' ),
+  LRChallenge( ~m0_s, ~m1_s )
+  ]->
+   [
+   Out( aenc(<$A, ~m0_s, ~m1_s>, pkA) ),
+   St_LRState( 'challenge', ~m0_s, ~m1_s, pkA )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Oracle_encrypt:
+   [ !Pk( $A, pkA ), In( <m0_o, m1_o> ) ]
+  --[ OracleQueryPair( m0_o, m1_o ), Attacker_send_pair( m0_o, m1_o ) ]->
+   [
+   Out( aenc(<$O, m0_o, m1_o>, pkA) ),
+   St_LRState( 'oracle', m0_o, m1_o, pkA )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Ind_witness:
+   [
+   St_LRState( 'challenge', m0_s, m1_s, pkA ),
+   St_LRState( 'oracle', m0_o, m1_o, pkA )
+   ]
+  --[
+  Notequalvalue( <<m0_s, m1_s>, m0_o, m1_o> ), SecretPair( <m0_s, m1_s> )
+  ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+restriction OnlyOnceRestriction:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma ind_value_notequal:
+  all-traces
+  "∀ #i #j x.
+    ((Notequalvalue( x ) @ #i) ∧ (Notequalvalue( x ) @ #j)) ⇒ (#i = #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ #i #j x.
+  (Notequalvalue( x ) @ #i) ∧ (Notequalvalue( x ) @ #j) ∧ ¬(#i = #j)"
+*/
+by sorry
+
+lemma ind_sender_pair_secret:
+  all-traces
+  "∀ m0 m1 #i.
+    (LRChallenge( m0, m1 ) @ #i) ⇒ (¬(∃ #j. K( <m0, m1> ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ m0 m1 #i. (LRChallenge( m0, m1 ) @ #i) ∧ ∃ #j. (K( <m0, m1> ) @ #j)"
+*/
+by sorry
+
+lemma ind_pair_secret:
+  all-traces "∀ p #i. (SecretPair( p ) @ #i) ⇒ (¬(∃ #j. K( p ) @ #j))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ p #i. (SecretPair( p ) @ #i) ∧ ∃ #j. (K( p ) @ #j)"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.4
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: ./review_round2/ind_cpa/state_only/model_fixed.spthy
+
+  processing time: 0.39s
+  
+  ind_value_notequal (all-traces): analysis incomplete (1 steps)
+  ind_sender_pair_secret (all-traces): analysis incomplete (1 steps)
+  ind_pair_secret (all-traces): analysis incomplete (1 steps)
+
+==============================================================================

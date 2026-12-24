@@ -1,0 +1,107 @@
+{
+  "baseline_commit": "627744491482c497f853f69681dc67135ffa5e30",
+  "variants": [
+    {
+      "hotspot": "client",
+      "encoding": "flat",
+      "baseline_commit": "627744491482c497f853f69681dc67135ffa5e30",
+      "patch_file": "kdf_context_client_flat.patch",
+      "patch_sha256": "f8046946ef897b84b46cef105bba8c51420379ab91133cdda8e6451693c8f273",
+      "files": 1,
+      "file_details": [
+        {
+          "path": "src/kemtls/model/client_basic.m4i",
+          "additions": 38,
+          "deletions": 19
+        }
+      ],
+      "additions": 38,
+      "deletions": 19,
+      "lines": 57,
+      "hunks_git_numstat": 21,
+      "hunks_gnu_diff_u3": 16,
+      "changed_lines": 57,
+      "hunks_u0": 21,
+      "hunks_u3": 16
+    },
+    {
+      "hotspot": "client",
+      "encoding": "structured",
+      "baseline_commit": "627744491482c497f853f69681dc67135ffa5e30",
+      "patch_file": "kdf_context_client_structured.patch",
+      "patch_sha256": "43436dfd46e48cf0db3e6758a87d1948d6920947689d1407f9a1233595151ade",
+      "files": 2,
+      "file_details": [
+        {
+          "path": "src/kemtls/model/client_basic.m4i",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "path": "src/kemtls/model/state.m4i",
+          "additions": 4,
+          "deletions": 0
+        }
+      ],
+      "additions": 5,
+      "deletions": 0,
+      "lines": 5,
+      "hunks_git_numstat": 5,
+      "hunks_gnu_diff_u3": 5,
+      "changed_lines": 5,
+      "hunks_u0": 5,
+      "hunks_u3": 5
+    },
+    {
+      "hotspot": "server",
+      "encoding": "flat",
+      "baseline_commit": "627744491482c497f853f69681dc67135ffa5e30",
+      "patch_file": "kdf_context_server_flat.patch",
+      "patch_sha256": "88639feff1fffe216c126e53f422cec183db196b1d65e198e023f616a3d733ae",
+      "files": 1,
+      "file_details": [
+        {
+          "path": "src/kemtls/model/server_basic.m4i",
+          "additions": 44,
+          "deletions": 21
+        }
+      ],
+      "additions": 44,
+      "deletions": 21,
+      "lines": 65,
+      "hunks_git_numstat": 21,
+      "hunks_gnu_diff_u3": 17,
+      "changed_lines": 65,
+      "hunks_u0": 21,
+      "hunks_u3": 17
+    },
+    {
+      "hotspot": "server",
+      "encoding": "structured",
+      "baseline_commit": "627744491482c497f853f69681dc67135ffa5e30",
+      "patch_file": "kdf_context_server_structured.patch",
+      "patch_sha256": "539700eee6fa122eab8cdcd7c679f0dca3cc37d1d1c5787fb5aea683cd259bd0",
+      "files": 2,
+      "file_details": [
+        {
+          "path": "src/kemtls/model/server_basic.m4i",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "path": "src/kemtls/model/state.m4i",
+          "additions": 4,
+          "deletions": 0
+        }
+      ],
+      "additions": 5,
+      "deletions": 0,
+      "lines": 5,
+      "hunks_git_numstat": 5,
+      "hunks_gnu_diff_u3": 5,
+      "changed_lines": 5,
+      "hunks_u0": 5,
+      "hunks_u3": 5
+    }
+  ]
+}

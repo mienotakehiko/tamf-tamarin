@@ -1,0 +1,1 @@
+/usr/bin/time -v -o $HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r01-C_state_carrier.time.txt timeout --foreground 300s tamarin-prover --diff --prove --derivcheck-timeout=30 --heuristic=s --stop-on-trace=dfs $HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/C_state_carrier.spthy +RTS -N2 -RTS

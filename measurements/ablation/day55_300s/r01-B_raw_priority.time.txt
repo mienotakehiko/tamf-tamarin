@@ -1,0 +1,24 @@
+Command exited with non-zero status 124
+	Command being timed: "timeout --foreground 300s tamarin-prover --diff --prove --derivcheck-timeout=30 --heuristic=s --stop-on-trace=dfs $HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/B_raw_priority.spthy +RTS -N2 -RTS"
+	User time (seconds): 522.82
+	System time (seconds): 20.65
+	Percent of CPU this job got: 177%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:06.45
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3831208
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4820979
+	Voluntary context switches: 829841
+	Involuntary context switches: 301
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 124

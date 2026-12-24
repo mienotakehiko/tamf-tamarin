@@ -1,0 +1,9 @@
+{
+  "variant": "baseline",
+  "model": "$HOME/rev078-work/rev078-artifact-kit/measurements/pl1-variants/baseline.spthy",
+  "execution_status": "completed",
+  "exit_code": 0,
+  "wall_clock_s": 185.673316924,
+  "stdout_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day45-derivcheck/derivcheck-baseline.stdout",
+  "stderr_file": "$HOME/rev078-work/rev078-artifact-kit/measurements/day45-derivcheck/derivcheck-baseline.stderr"
+}

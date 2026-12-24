@@ -1,0 +1,15 @@
+complete=yes
+experiment=MA1_KEMTLS_MEA_6H_40G
+variant=baseline
+lemma=mutual_entity_authentication
+rep=1
+model=$HOME/rev092-work/phase2_MA1_MA2_matched_v2/work/models/kemtls/baseline_security.spthy
+model_sha256=3df69c018ed1abd16f17f0a89489ad3a6e41414acaf4f4d5bd3cbd1e345e0cff
+rc=0
+outcome=VERIFIED
+budget=21600
+derivcheck=30
+heuristic=s
+cores=1
+heap_gib=40
+date=2026-07-27T03:09:57Z

@@ -1,0 +1,65 @@
+{
+  "raw": "B_raw_priority.spthy",
+  "carrier": "D_state_priority.spthy",
+  "rules_compared": 11,
+  "rules_only_in_raw": [],
+  "rules_only_in_carrier": [],
+  "overall": "PASS",
+  "per_rule": [
+    {
+      "rule": "DecryptPost1",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "DecryptPost2",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "DecryptPre1",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "DecryptPre2",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "Finish",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "IssueChallenge",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "RegisterPost1",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "RegisterPost2",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "RegisterPre1",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "RegisterPre2",
+      "differences": [],
+      "status": "PASS"
+    },
+    {
+      "rule": "Setup",
+      "differences": [],
+      "status": "PASS"
+    }
+  ]
+}

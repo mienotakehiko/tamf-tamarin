@@ -1,0 +1,128 @@
+theory EUFCMA_signing_state_only_v3
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: adec/2, aenc/2, fst/1, getMessage/1, pair/2, pk/1,
+           revealSign/2, revealVerify/3, sign/2, snd/1, true/0, verify/3
+equations:
+    adec(aenc(x.1, pk(x.2)), x.2) = x.1,
+    fst(<x.1, x.2>) = x.1,
+    getMessage(revealSign(x.1, x.2)) = x.1,
+    revealVerify(revealSign(x.1, x.2), x.1, pk(x.2)) = true,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) Setup:
+   [ Fr( ~sk ) ]
+  --[ OnlyOnce( ), Setup( $A, pk(~sk) ) ]->
+   [ !Sk( $A, ~sk ), !Pk( $A, pk(~sk) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Get_pk:
+   [ !Pk( A, pkA ) ] --> [ Out( pkA ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Sender_messages_signs:
+   [ Fr( ~m_s ), !Sk( $A, skA ) ]
+  --[
+  Send( $A, ~m_s ), Signed( $A, ~m_s ), Secret( ~m_s ), Role( 'Sender' )
+  ]->
+   [
+   Out( <$A, ~m_s, sign(~m_s, skA)> ),
+   St_SigState( 'Sender', $A, ~m_s, sign(~m_s, skA) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Signing_Oracle:
+   [ In( <$A, m_o> ), !Sk( $A, skA ) ]
+  --[ OracleSign( $A, m_o ), Role( 'Oracle' ) ]->
+   [
+   Out( <$A, m_o, sign(m_o, skA)> ),
+   St_SigState( 'Oracle', $A, m_o, sign(m_o, skA) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Receiver_verify_sender:
+   [ In( <$A, m_s, sig> ), St_SigState( 'Sender', $A, m_s, sig ) ]
+  --[ Authentic( $A, m_s ), Verified( $A, $B, m_s ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Receiver_verify_oracle:
+   [ In( <$A, m_o, sig_o> ), St_SigState( 'Oracle', $A, m_o, sig_o ) ]
+  --[ OracleVerified( $A, m_o ) ]->
+   [ ]
+
+  /* has exactly the trivial AC variant */
+
+restriction OnlyOnceRestriction:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((OnlyOnce( ) @ #i) ∧ (OnlyOnce( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+lemma existential_unforgeability:
+  all-traces
+  "∀ X Y m #i.
+    (Verified( X, Y, m ) @ #i) ⇒ (∃ #j. (Signed( X, m ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ X Y m #i.
+  (Verified( X, Y, m ) @ #i) ∧ ∀ #j. (Signed( X, m ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma messages_authentication:
+  all-traces
+  "∀ X M #i.
+    (Authentic( X, M ) @ #i) ⇒ (∃ #j. (Send( X, M ) @ #j) ∧ (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ X M #i.
+  (Authentic( X, M ) @ #i) ∧ ∀ #j. (Send( X, M ) @ #j) ⇒ ¬(#j < #i)"
+*/
+by sorry
+
+lemma sign_verify:
+  all-traces
+  "∀ X B M #i. (Verified( X, B, M ) @ #i) ⇒ (Authentic( X, M ) @ #i)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ X B M #i. (Verified( X, B, M ) @ #i) ∧ ¬(Authentic( X, M ) @ #i)"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.4
+Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master
+Compiled at: 2026-03-07 14:22:39.174278293 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: ./review_round2/euf_cma/state_only/model_fixed.spthy
+
+  processing time: 0.41s
+  
+  existential_unforgeability (all-traces): analysis incomplete (1 steps)
+  messages_authentication (all-traces): analysis incomplete (1 steps)
+  sign_verify (all-traces): analysis incomplete (1 steps)
+
+==============================================================================

@@ -1,0 +1,17 @@
+{
+  "variant": "C_state_carrier",
+  "budget_s": 600,
+  "rep": 3,
+  "status": "verified",
+  "verified": true,
+  "falsified": false,
+  "exit_code": 0,
+  "elapsed_s": 72.264041992,
+  "maxrss_kib": 1049612,
+  "proof_steps": 1081,
+  "spthy": "$HOME/rev079-work/rev079-p2a-kit/models/C_state_carrier.spthy",
+  "stdout_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/C_state_carrier-600s-rep3.stdout",
+  "stderr_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/C_state_carrier-600s-rep3.stderr",
+  "time_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/C_state_carrier-600s-rep3.time.txt",
+  "command_file": "$HOME/rev079-work/rev079-p2a-kit/measurements/timeout-curve/C_state_carrier-600s-rep3.command.txt"
+}

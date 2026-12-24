@@ -1,0 +1,1 @@
+timeout --foreground --kill-after=15s 600s /usr/bin/time -v tamarin-prover --diff --precompute-only --open-chains=1 --saturation=1 --derivcheck-timeout=0 $HOME/rev078-work/rev078-artifact-kit/models/ind_cca2_adaptive_state_only.spthy +RTS -N1 -RTS 

@@ -1,0 +1,11 @@
+complete=yes
+variant=state_carrier
+lemma=injective_mutual_entity_authentication
+rep=1
+rc=0
+outcome=VERIFIED
+budget=14400
+heuristic=s
+cores=1
+heap_gib=40
+date=2026-07-24T05:58:27Z

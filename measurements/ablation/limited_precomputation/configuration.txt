@@ -1,0 +1,7 @@
+mode=limited-precomputation diagnostic
+open_chains=1
+saturation=1
+derivcheck_timeout=0
+outer_timeout=600
+rts_cores=1
+important=This diagnostic configuration is not the Day-2 timing configuration.
