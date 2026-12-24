@@ -1,5 +1,0 @@
-condition	notions	timing_observations	mean_of_means_s	avg_row_cv_pct	rss_observations
-raw	5	10	0.810	27.51	15
-state_only	5	10	0.697	20.12	15
-oracle_only	5	10	13.519	9.29	15
-full_tamf	5	10	13.435	9.17	15

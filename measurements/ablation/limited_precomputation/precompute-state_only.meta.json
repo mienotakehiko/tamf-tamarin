@@ -1,7 +1,0 @@
-{
-  "variant": "state_only",
-  "status": "completed",
-  "exit_code": 0,
-  "wall_clock_s": 172.157831616,
-  "model": "$HOME/rev078-work/rev078-artifact-kit/models/ind_cca2_adaptive_state_only.spthy"
-}

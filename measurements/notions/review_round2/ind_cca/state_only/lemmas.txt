@@ -1,3 +1,0 @@
-indcca_value_notequal
-cca_sender_secret
-cca_challenge_plaintext_secret

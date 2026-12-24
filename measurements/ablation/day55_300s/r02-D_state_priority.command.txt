@@ -1,1 +1,0 @@
-/usr/bin/time -v -o $HOME/rev078-work/rev078-artifact-kit/measurements/day55-ablation/r02-D_state_priority.time.txt timeout --foreground 300s tamarin-prover --diff --prove --derivcheck-timeout=30 --heuristic=s --stop-on-trace=dfs $HOME/rev078-work/rev078-artifact-kit/measurements/day55-variants/D_state_priority.spthy +RTS -N2 -RTS

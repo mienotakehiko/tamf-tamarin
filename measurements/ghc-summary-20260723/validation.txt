@@ -1,4 +1,0 @@
-VALIDATION: PASS
-rows=24/24
-technical_failures=0
-ghc_stats_rows=3/24

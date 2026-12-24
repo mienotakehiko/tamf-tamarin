@@ -1,6 +1,0 @@
-VERDICT: SECONDARY
-SCOPE: corrected supported-diff-ranking analysis {s,S,c,C}
-REASON: original severe-flip absolute threshold reached on supported diff rankings: A_verified=0, C_timeout=9
-A(raw): verified=0, timeout=12, falsified=0, total=12
-C(carrier): verified=3, timeout=9, falsified=0, total=12
-Excluded factor: p (Tamarin rejected it before main proof search)

@@ -1,5 +1,0 @@
-condition,label,outcome,repeats,verified,timeout,killed,falsified,median_wall_clock_s,min_wall_clock_s,max_wall_clock_s,median_maximum_rss_kib
-A_raw,A. Raw,timeout,3,0,3,0,0,300.088579,300.086304,300.090951,3455428
-B_raw_priority,B. Raw+priority,timeout,3,0,3,0,0,300.088518,300.086051,300.104455,3370420
-C_state_carrier,C. State carrier,verified,3,3,0,0,0,73.213369,71.328780,77.014182,1425444
-D_state_priority,D. State+priority,verified,3,3,0,0,0,81.793674,76.993266,82.291001,1334596
